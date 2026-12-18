@@ -1,0 +1,3 @@
+creator_id,post_date,views,likes,comments,shares,is_pinned,is_sponsored
+demo_creator,2026-11-02,120000,5400,210,90,false,false
+demo_creator,2026-11-09,98000,4100,160,60,false,true

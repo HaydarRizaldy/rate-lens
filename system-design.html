@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Quote Fairness Checker system design</title><style>
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#171717);font-family:var(--font-sans,system-ui,sans-serif);font-size:13px;line-height:1.45}
+h2{font-size:15px;margin:22px 0 4px}h2:first-of-type{margin-top:0}
+.sub{color:var(--muted-foreground,#737373);margin:0 0 10px}
+.box{border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);padding:16px;background:var(--card,#fff);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border,#e5e5e5);vertical-align:top}
+th{color:var(--muted-foreground,#737373);font-weight:600}
+code{font-family:var(--font-mono,monospace);font-size:11.5px;background:var(--muted,#f5f5f5);padding:1px 4px;border-radius:4px}
+.mermaid{display:flex;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.meta{color:var(--muted-foreground,#737373);font-size:12px;margin-bottom:14px}
+</style></head><body>
+<div class="meta">Quote Fairness Checker · system design for PRD v0.5 · 2026-12-18 · three lenses</div>
+
+<h2>1 · System architecture</h2>
+<p class="sub">A static site. Everything runs in the browser: no server, database, API keys or scraping. Each lens has its own input, and only the quote and reach are shared.</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  U([User]) --> UI
+  subgraph B["Browser (everything runs here)"]
+    UI["Next.js static UI<br/>Single check · Batch · Calibration · Methodology"] --> P["Input layer<br/>CSV parser + form validation"]
+    D[("Synthetic demo<br/>posts + deals")] --> P
+    P --> RE["Reach engine<br/>clean · sponsored · P25/P50/P75"]
+    RE --> L1["Lens 1<br/>Target CPM"]
+    RE --> L3["Lens 3<br/>Market band"]
+    P -->|past deals| L2["Lens 2<br/>Rate history"]
+    T[("Target CPM<br/>user input")] --> L1
+    BJ[("benchmarks.json<br/>cited, optional")] --> L3
+    L1 --> AG["Results<br/>3 verdicts · agreement · confidence"]
+    L2 --> AG
+    L3 --> AG
+    AG --> CO["Fair rate + counteroffer"]
+    AG --> X["Export CSV"]
+    RE --> CAL["Calibration panel<br/>leave-newest-out"]
+    S[("Settings<br/>localStorage, optional")] -.-> RE
+  end
+  subgraph DEV["Build & hosting (free tier)"]
+    GH["GitHub public repo"] -->|push main| CI["GitHub Actions<br/>lint · test · build"]
+    CI -->|green| V["Vercel Hobby<br/>static files"]
+  end
+  V -. serves .-> UI
+  classDef lens fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef opt fill:#f3f4f6,stroke:#9ca3af,color:#374151,stroke-dasharray:4 3
+  class L1 lens
+  class L2,L3 opt
+</pre></div>
+
+<h2>2 · Reach engine</h2>
+<p class="sub">Shared by Lens 1, Lens 3, the fair rate and calibration. Full mode uses posts; quick mode uses summary stats.</p>
+<div class="box"><pre class="mermaid">
+flowchart TD
+  IN{"Input mode?"} -- "full: posts CSV" --> V{"Valid?"}
+  IN -- "quick: median / low / high" --> Q["P25 = low · P50 = median · P75 = high<br/>missing low/high → range collapses to median<br/>confidence = LOW"]
+  V -- no --> VE["Row-level errors<br/>nothing computed"]
+  V -- yes --> C["Clean<br/>drop pinned · drop posts &lt; 7 days (C3)<br/>flag IQR outliers · keep 12 newest"]
+  C --> SP{"≥ 3 clean sponsored posts?"}
+  SP -- yes --> SA["Use sponsored posts only"]
+  SP -- no --> SB["Organic posts × branded factor<br/>default 1.0 = off · labelled assumption (C2)"]
+  SA --> N{"≥ 6 posts?"}
+  SB --> N
+  N -- no --> NL["Continue, confidence = LOW"]
+  N -- yes --> R
+  NL --> R["Expected reach<br/>views + engagements at P25 / P50 / P75"]
+  Q --> PR
+  R --> PR["Implied prices<br/>CPV = rate ÷ views · CPM = CPV × 1000 · CPE = rate ÷ engagements<br/>P25 = 0 → Unrated"]
+</pre></div>
+
+<h2>3 · The three lenses</h2>
+<p class="sub">Each lens gives its own verdict. Lens 1 is the headline. No blended score; an agreement line summarises them.</p>
+<div class="box"><pre class="mermaid">
+flowchart TD
+  PR["Quote + implied CPM range<br/>best = rate ÷ P75 × 1000 · worst = rate ÷ P25 × 1000"]
+  PR --> L1
+  PR --> L3
+  DEALS["Past deals (user's own)"] --> L2
+  QT["Quote rate"] --> L2
+  subgraph L1["Lens 1 · Target CPM (primary, C1)"]
+    T1["Band = user's CPM range<br/>or single target ± 15%"] --> R1["CPM verdict rule"]
+  end
+  subgraph L2["Lens 2 · Rate history (optional, C11)"]
+    T2["Drop deals whose notes say<br/>bundle / boost / discount / visit"] --> H2["Own history<br/>latest clean rate, same deliverable<br/>change between periods"]
+    T2 --> P2["Peer price range<br/>P25–P75, same platform × tier × deliverable<br/>needs ≥ 5 peers"]
+  end
+  subgraph L3["Lens 3 · Market band (optional)"]
+    T3["Cited band from benchmarks.json<br/>or user's own · stale after 18 months"] --> R3["CPM verdict rule"]
+  end
+  R1 --> AG
+  H2 --> AG
+  P2 --> AG
+  R3 --> AG
+  AG["Result panel<br/>3 verdicts side by side · '2 of 3 say Overpriced' · confidence"]
+  AG --> FR["Fair rate = band × P50 views ÷ 1000<br/>Lens 1 band, else Lens 3"]
+  FR --> CO["Counteroffer text<br/>EN / ID template, cites own history if known (C9)"]
+  classDef primary fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef opt fill:#f3f4f6,stroke:#9ca3af,color:#374151
+  class L1 primary
+  class L2,L3 opt
+</pre></div>
+
+<div class="grid" style="margin-top:10px">
+<div class="box"><pre class="mermaid">
+flowchart TD
+  S["CPM verdict rule<br/>(Lens 1 and Lens 3)"] --> B0{"Band set?"}
+  B0 -- no --> UR["UNRATED"]
+  B0 -- yes --> O{"best CPM &gt; band high?"}
+  O -- yes --> OV["OVERPRICED"]
+  O -- no --> U{"worst CPM &lt; band low?"}
+  U -- yes --> UN["UNDERPRICED"]
+  U -- no --> W{"P50 CPM in band?"}
+  W -- yes --> FA["FAIR"]
+  W -- no --> BO["BORDERLINE<br/>leans over / under by P50"]
+  classDef over fill:#fde2e1,stroke:#dc2626,color:#7f1d1d
+  classDef under fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef fair fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef bord fill:#fef3c7,stroke:#d97706,color:#78350f
+  class OV over
+  class UN under
+  class FA fair
+  class BO bord
+</pre></div>
+<div class="box"><pre class="mermaid">
+flowchart TD
+  S["Lens 2 rules"] --> P{"≥ 5 clean peer deals?"}
+  P -- no --> NP["Peers: NOT ENOUGH PEERS"]
+  P -- yes --> PQ{"Quote vs peer P25–P75"}
+  PQ -- "&gt; P75" --> PO["OVERPRICED"]
+  PQ -- "&lt; P25" --> PU["UNDERPRICED"]
+  PQ -- inside --> PF["FAIR"]
+  S --> H{"Own past rate,<br/>same deliverable?"}
+  H -- no --> HN["No own history"]
+  H -- yes --> HC{"Quote vs latest clean rate"}
+  HC -- "&gt; +30%" --> HA["Flag: ABOVE OWN HISTORY"]
+  HC -- "&lt; −30%" --> HB["Flag: BELOW OWN HISTORY"]
+  HC -- within --> HW["In line with history"]
+  classDef over fill:#fde2e1,stroke:#dc2626,color:#7f1d1d
+  classDef under fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef fair fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef bord fill:#fef3c7,stroke:#d97706,color:#78350f
+  class PO over
+  class PU under
+  class PF,HW fair
+  class HA,HB bord
+</pre></div>
+</div>
+
+<h2>4 · User flows</h2>
+<div class="grid">
+<div class="box"><pre class="mermaid">
+sequenceDiagram
+  actor U as User
+  participant UI
+  participant E as Engine
+  Note over U,E: Single check
+  U->>UI: Quote + target CPM
+  U->>UI: Posts CSV or quick stats
+  U->>UI: Past deals CSV (optional)
+  UI->>E: validated input
+  E-->>UI: reach, 3 lens verdicts, fair rate
+  UI-->>U: Result panel + CPM vs band chart
+  U->>UI: Edit target / factor / tolerance
+  UI->>E: recompute
+  E-->>UI: updated verdicts
+  U->>UI: Copy counteroffer (EN / ID)
+</pre></div>
+<div class="box"><pre class="mermaid">
+sequenceDiagram
+  actor U as User
+  participant UI
+  participant E as Engine
+  Note over U,E: Batch shortlist
+  U->>UI: Posts CSV (+ deals CSV) + target CPM
+  UI->>UI: group by creator_id
+  loop each creator
+    UI->>E: reach + lenses
+    E-->>UI: result
+  end
+  UI-->>U: Ranked by value score
+  U->>UI: Export
+  UI-->>U: results.csv
+</pre></div>
+</div>
+
+<h2>5 · Calibration panel (C6)</h2>
+<p class="sub">Runs on the user's own data in the browser. On the synthetic demo, it is labelled a code check, not proof of real-world accuracy.</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  A["Creators with ≥ 7 clean posts"] --> B["Hide newest post"]
+  B --> C["Predict P25–P75<br/>from the older posts"]
+  C --> D{"Hidden post's views<br/>inside P25–P75?"}
+  D -- yes --> H["hit"]
+  D -- no --> M["miss + error %"]
+  H --> R["Coverage % per platform<br/>target ≈ 50% · median error %"]
+  M --> R
+</pre></div>
+
+<h2>6 · Data contracts</h2>
+<div class="box"><table>
+<tr><th>Object</th><th>Fields</th><th>Used by</th></tr>
+<tr><td>Quote</td><td><code>platform</code> · <code>followers</code> · <code>deliverable</code> · <code>rate_idr</code></td><td>All lenses</td></tr>
+<tr><td>Target</td><td><code>target_cpm_low</code> · <code>target_cpm_high</code>, or <code>target_cpm</code> ± tolerance (15%)</td><td>Lens 1, fair rate, value score</td></tr>
+<tr><td>Post (full mode)</td><td><code>creator_id</code> · <code>post_date</code> · <code>views</code> · <code>likes</code> · <code>comments</code> · <code>shares</code> · <code>is_pinned</code> · <code>is_sponsored</code>?</td><td>Reach engine, calibration</td></tr>
+<tr><td>Summary (quick mode)</td><td><code>median_views</code> · <code>low_views</code>? · <code>high_views</code>? · <code>median_engagements</code>?</td><td>Reach engine</td></tr>
+<tr><td>Past deal</td><td><code>creator_id</code> · <code>platform</code> · <code>deliverable</code> · <code>rate_idr</code> · <code>period</code> · <code>brand</code> · <code>notes</code> · <code>followers</code>?</td><td>Lens 2</td></tr>
+<tr><td>Market band</td><td><code>platform</code> · <code>tier</code> · <code>deliverable</code> · <code>cpm_low</code> · <code>cpm_high</code> · <code>source</code> · <code>year</code> · <code>url</code></td><td>Lens 3</td></tr>
+<tr><td>Result</td><td>reach P25/50/75 · CPV/CPM/CPE ranges · <code>lens1</code> · <code>lens2_peer</code> · <code>lens2_own</code> · <code>lens3</code> · agreement · confidence · fair rate · counteroffer · excluded posts and deals</td><td>UI, export</td></tr>
+<tr><td>Value score (batch)</td><td><code>band_mid_cpm ÷ P50 CPM</code> (&gt; 1 = better value)</td><td>Batch ranking</td></tr>
+</table></div>
+
+<h2>7 · Build plan with approval gates</h2>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  P1["1 · Reach engine + Lens 1<br/>C2 · C3 · quick mode · tests"] --> G1{{"Tests green"}}
+  G1 --> P2["2 · Single-check UI<br/>counteroffer · demo data"]
+  P2 --> R2{{"Preview review"}}
+  R2 --> P3["3 · Lens 2 + batch<br/>+ export"]
+  P3 --> R3{{"Preview review"}}
+  R3 --> P4["4 · Calibration +<br/>methodology page"]
+  P4 --> R4{{"Preview review"}}
+  R4 --> P5["5 · Lens 3 research<br/>optional"]
+  P5 --> G5{{"Owner approves bands"}}
+  R4 --> P6["6 · Deploy + case study"]
+  G5 --> P6
+  P6 --> G6{{"'commit n push'"}}
+</pre></div>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+mermaid.initialize({startOnLoad:false, theme: dark ? 'dark' : 'neutral', securityLevel:'strict', flowchart:{htmlLabels:true, curve:'basis'}, fontFamily:'system-ui,sans-serif'});
+await mermaid.run({querySelector:'.mermaid'});
+</script>
+</body></html>

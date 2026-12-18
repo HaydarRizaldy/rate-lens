@@ -1,0 +1,200 @@
+# Quote Fairness Checker — PRD
+
+- **Status:** v0.5 (2026-12-18). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Name:** Quote Fairness Checker (renamed from "Rate Card Checker" on 2026-12-18 to keep it clearly distinct from any employer tooling; the method and code are the owner's own)
+- **Owner:** Haydar Rizaldy
+- **Type:** Personal portfolio project (standalone app, linked from the portfolio)
+- **Diagrams:** `system-design.html` (architecture, reach engine, three lenses, verdict rules, user flows, calibration, data contracts, build plan — matches v0.3)
+
+## 1. Problem
+
+Brands and agencies receive KOL quotes (e.g. "IDR X for one TikTok video") and must decide whether to accept, negotiate or pass. The decision is usually made by gut feel or by a single "average views" number, which hides how uncertain a creator's reach is. There is no simple, transparent, free tool that turns a quote plus a creator's recent posts into an implied price per view and a clear, explained verdict.
+
+## 2. Goal
+
+Answer one question with evidence: **is this KOL's quoted rate fair for the reach they are likely to deliver?**
+
+Output a verdict per lens (Underpriced / Fair / Borderline / Overpriced / Unrated), the price ranges behind it, a suggested fair rate with a ready-to-send counteroffer, and the working that produced it. The tool must work **without any external benchmark**, using the user's own target and the user's own deal history.
+
+## 3. Non-goals (v1)
+
+- No scraping, no platform APIs (TikTok, Instagram, YouTube) — input is CSV or manual entry only.
+- No backend, accounts, database or stored user data.
+- No fraud or fake-follower flags (v2, C8).
+- No audience-geography adjustment (v2, C4) and no bootstrap intervals (v2, C5).
+- No pricing of bundles, usage rights, exclusivity or paid-ads whitelisting (C10 — documented limitation).
+- No blended "overall score" across lenses (avoids false precision).
+- No real creator handles, real rate cards, real deal history, client or employer data anywhere in the repo or demo.
+
+## 4. Users
+
+| User | Need |
+|---|---|
+| Brand / agency marketer | Check one quote before replying; get a counteroffer to send |
+| Campaign planner | Rank a shortlist of KOLs by value for money |
+| Portfolio reviewer (recruiter, hiring manager) | See sound estimation thinking, self-testing, clean code, honest assumptions |
+
+## 5. Constraints
+
+- **Zero cost:** GitHub (public repo), GitHub Actions, Vercel Hobby (personal account `haydarrizaldy`, `vercel-hr`), `*.vercel.app` domain, MIT-licensed libraries only.
+- **Safety:** all computation in the browser; pasted data never leaves the device.
+- **Honesty:** estimates labelled as estimates; verdicts shown as ranges with a confidence level; any default factor or benchmark is cited or ships switched off. No invented numbers.
+- **Confidentiality:** do not name the employer; no internal data, field names, IDs or screenshots.
+
+## 6. Scope
+
+### v1
+1. **Single check** — quote + posts (full mode) or summary stats (quick mode, C7) → verdict per lens, CPV/CPM/CPE ranges, suggested fair rate, counteroffer text (C9), excluded posts, formulas used.
+2. **Lens 1 — Target CPM** (primary, C1): the user's own acceptable CPM range.
+3. **Lens 2 — Rate history** (optional, C11): the user's own past deals → creator history and peer price range.
+4. **Lens 3 — Market bands** (optional): cited bands, only if research finds credible public sources; the app ships and works without them.
+5. **Sponsored-post handling** (C2) and **7-day maturity window** (C3).
+6. **Batch shortlist** — one CSV with many creators → ranked table by value score → export CSV.
+7. **Calibration panel** (C6) — leave-newest-out check on the user's own data, in the browser.
+8. **Demo mode** — ~10 synthetic creators with synthetic posts and synthetic deal history (seeded generator, labelled "synthetic").
+9. **Methodology page** — formulas, lens rules, defaults, limitations (incl. C10).
+
+### v2 candidates
+- C4 audience-in-target-country adjustment.
+- C5 bootstrap interval for the median.
+- C8 neutral quality flags.
+- YouTube Data API lookup (official API only).
+- Add-ons pricing (bundles, usage rights, exclusivity).
+
+## 7. Functional requirements
+
+### 7.1 Inputs
+| Object | Fields | Rules |
+|---|---|---|
+| Quote | `platform` (tiktok, instagram_reels, instagram_feed, youtube), `followers`, `deliverable`, `rate_idr` | All required; numbers > 0 |
+| Target (Lens 1) | `target_cpm_low`, `target_cpm_high` — or a single `target_cpm` expanded by an editable tolerance (default ±15%) | Required for a Lens 1 verdict; otherwise Lens 1 = Unrated |
+| Post (full mode) | `creator_id`, `post_date`, `views`, `likes`, `comments`, `shares`, `is_pinned`, `is_sponsored` (optional) | `creator_id` required in batch; numbers ≥ 0; dates parseable |
+| Summary (quick mode, C7) | `median_views`, optional `low_views`, `high_views`, optional `median_engagements` | median > 0; low ≤ median ≤ high |
+| Past deal (Lens 2, C11) | `creator_id`, `platform`, `deliverable`, `rate_idr`, `period` (YYYY-MM), `brand`, `notes`, optional `followers` | User's own records only |
+| Market band (Lens 3) | `platform`, `tier`, `deliverable`, `cpm_low`, `cpm_high`, `source`, `year`, `url` | Shipped in `benchmarks.json` only if cited; user may override |
+
+CSV templates and synthetic example files ship in the repo (`/public/templates`).
+
+### 7.2 Reach engine (pure TypeScript, no UI dependencies)
+1. **Validate** — row-level errors; nothing computed if invalid.
+2. **Clean** — drop pinned posts; drop posts younger than **7 days** (C3, editable) measured against an **as-of date** (default: today; fixed in tests); drop exact duplicate rows. Show each post's age.
+3. **Choose the pool (C2)**
+   - If `is_sponsored` marks **≥ 3** clean sponsored posts → the pool is the sponsored posts and no factor is applied.
+   - Otherwise → the pool is the non-sponsored posts (all posts when the column is absent), and reach is multiplied by the **branded discount factor**. Default **1.0 (off)** until a cited source is found; the user can set it (0 < factor ≤ 1), and the UI labels it as an assumption whenever it is not 1.0.
+   - If the creator has ≥ 3 sponsored and ≥ 3 non-sponsored clean posts, return their own sponsored ÷ non-sponsored median ratio as a hint.
+4. **Trim** — keep the 12 newest posts of the pool. Then, if ≥ 6 posts remain, flag views outliers with the IQR rule (below Q1 − 1.5×IQR or above Q3 + 1.5×IQR); flagged posts are excluded by default and the user can re-include them. With fewer than 6 posts no outlier rule is applied.
+5. **Sample check** — fewer than 6 posts → continue with `confidence = low`.
+6. **Expected reach** — views and engagements (likes + comments + shares) at P25 / P50 / P75, using **linear-interpolation percentiles** (same as Excel `PERCENTILE.INC` and numpy's default), then × factor.
+   - Quick mode: P25/P75 = `low_views`/`high_views` if given, else the range collapses to the median; engagements only if `median_engagements` is given (else CPE is empty); confidence is always `low`.
+   - No posts left after cleaning → no reach; every reach-based lens is Unrated with the reason "no usable posts".
+7. **Implied prices** — `CPV = rate ÷ views`, `CPM = CPV × 1000`, `CPE = rate ÷ engagements`, each as a range. Best case uses P75, worst case uses P25. Division guard: P25 views = 0 → CPM-based verdicts are Unrated; engagements P25 = 0 → CPE worst case is empty.
+8. **Precision** — the engine keeps full precision; the UI rounds money to IDR 1,000 and CPM to IDR 100.
+
+### 7.3 Lenses and verdicts
+Shown side by side, Lens 1 as the headline. An agreement line summarises them (e.g. "2 of 3 lenses: Overpriced"). No blended score.
+
+**CPM verdict rule (Lens 1 and Lens 3)** — with a band `[low, high]`:
+- `best_cpm = rate ÷ P75 views × 1000`; `worst_cpm = rate ÷ P25 views × 1000`
+- `best_cpm > high` → **Overpriced**
+- `worst_cpm < low` → **Underpriced**
+- `low ≤ P50 CPM ≤ high` → **Fair** (the typical case is inside the band)
+- otherwise → **Borderline** (P50 is outside the band but the best–worst range still overlaps it), leaning **over** if P50 CPM > high, else **under**
+- *Why not "whole range inside the band"?* That rule (v0.3–v0.4) made Fair nearly unreachable: it needs P75/P25 views ≤ band high/low, i.e. ≤ 1.35 for a ±15% band, while real view spreads are usually 2× or more. The 123-scenario cross-check produced 1 Fair under the old rule. Uncertainty is carried by the confidence level instead.
+- no band, or no usable reach → **Unrated**
+- Single-target input: band = `[target × (1 − tolerance), target × (1 + tolerance)]`, tolerance 0.15 by default.
+
+**Lens 2 — Rate history (C11)**, from the user's past deals:
+- **Clean deals:** rows whose `notes` match bundle / boost / discount / visit / extra-deliverable keywords (editable list) are flagged and excluded by default; the user can re-include.
+- **Own history:** latest clean rate for the same creator + platform + deliverable, period-over-period change %, and every past period listed. Quote above the latest clean rate by more than the tolerance (default +30%, editable, labelled assumption) → flag "Above own history"; below by more than the tolerance → "Below own history".
+- **Peer price range:** P25–P75 of clean rates for the same platform × tier × deliverable among *other* creators in the user's deals; needs ≥ 5 peers, else "Not enough peers". Quote > P75 → **Overpriced**, < P25 → **Underpriced**, else **Fair**.
+- Tier comes from `followers` (on the deal row or the quote) using the tier split in §8.
+
+### 7.4 Confidence
+Evaluated in this order:
+- `low`: quick mode, < 6 posts used, or P75/P25 views > 3 (or P25 = 0)
+- `high`: ≥ 10 posts used
+- `medium`: otherwise
+(Initial assumptions; revisit with the calibration panel.)
+
+### 7.5 Suggested fair rate and counteroffer (C9)
+- Fair rate range = `band_low × P50 views ÷ 1000` to `band_high × P50 views ÷ 1000` (Lens 1 band; Lens 3 if Lens 1 is empty; none if neither); suggested rate = `band_mid × P50 views ÷ 1000`.
+- Counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
+- Tone and language: English and Bahasa Indonesia templates.
+
+### 7.6 Batch shortlist
+- One upload with posts (and optionally past deals) for many creators, grouped by `creator_id`.
+- **Value score** = `band_mid_cpm ÷ P50 CPM` (> 1 = better value than the target mid; same band choice as the fair rate; empty if no band or no reach).
+- Ranked table: verdicts per lens, confidence, fair rate, value score; export CSV.
+
+### 7.7 Calibration panel (C6)
+- For every creator with ≥ 7 clean pool posts: hide the newest post, predict P25–P75 from the rest with the same engine (so ≥ 6 remain), check whether the hidden post's views land inside; error % = (actual − P50) ÷ P50.
+- Report coverage (share inside P25–P75; a well-calibrated range lands near 50%) and the median error %, per platform.
+- Runs in the browser on the user's own data; on the synthetic demo it is labelled as a code check, not proof of real-world accuracy.
+
+### 7.8 Edge cases
+Empty file; all posts pinned or immature; zero views; P25 = 0; duplicate rows; non-IDR values; follower count missing; deals with no matching deliverable; one-creator batch; quick-mode low > high.
+
+## 8. Benchmarks and tiers
+
+- **Lens 3 is optional.** Bands are stored in `src/data/benchmarks.json`, one entry per platform × tier × deliverable with `cpm_low`, `cpm_high`, `source`, `year`, `url`.
+- Ship only bands from credible, cited public sources, approved by the owner. If none qualify, ship no bands — Lens 3 shows "No market band; set your own" with an editable band.
+- Bands older than 18 months show a "stale" badge.
+- **Tier split** (Lens 2 peers, Lens 3): nano < 10K, micro 10K to < 100K, mid 100K to < 500K, macro 500K to < 1M, mega ≥ 1M followers — editable; if a cited Lens 3 source uses a different split, Lens 3 follows its source and the UI says so.
+
+## 9. Non-functional requirements
+
+- Static export; Lighthouse ≥ 90 on performance and accessibility.
+- Works at phone width; keyboard accessible; light and dark themes.
+- Engine unit-test coverage ≥ 90% (Vitest); CI must be green before merge.
+- No network requests at runtime besides static assets.
+
+## 10. Tech stack
+
+Next.js + TypeScript (static export), Papa Parse (CSV), Recharts (charts), Vitest, GitHub Actions, Vercel Hobby.
+
+## 11. Development phases
+
+Durations are estimates in focused days. Each phase ships on its own branch and PR, merged only with CI green.
+
+| Phase | Deliverable | Est. | Gate |
+|---|---|---|---|
+| 0 | Foundations — local repo, Next.js static export, strict TS, ESLint, Vitest, CI workflow, CSV templates | ~1 d | Build + CI green |
+| 1 | Reach engine + Lens 1 + C2/C3 + quick mode + confidence + fair rate + value score; tests cross-checked by an independent Python script; `docs/FORMULAS.md` | ~3 d | Owner reviews `FORMULAS.md` |
+| 2 | Single-check UI + counteroffer (EN/ID) + seeded synthetic demo data | ~4 d | Local preview review |
+| 3 | Lens 2 (rate history) + batch + export | ~3 d | Local preview review |
+| 4 | Calibration panel + methodology page | ~2 d | Local preview review |
+| 5 | Hardening — Lighthouse, Playwright e2e, 5k-row CSV, CSP, README, MIT licence | ~2 d | Owner review |
+| 6 | Lens 3 research — cited public IDR bands (optional, any time after Phase 1) | ~2 d | Owner approves bands |
+| 7 | Launch — GitHub repo public, Vercel (`vercel-hr`), portfolio case study | ~1 d | Owner says "commit n push" |
+
+Benchmark research no longer blocks the engine (C1 + C11).
+
+## 12. Scope decisions (2026-12-18)
+
+| # | Challenge | Decision | Where |
+|---|---|---|---|
+| C1 | Market bands are weak and circular | **v1** — Target CPM is the primary lens | §7.3 |
+| C2 | Sponsored posts get fewer views than organic | **v1** — sponsored posts if ≥ 3, else editable factor (default off) | §7.2 |
+| C3 | Young posts haven't finished growing | **v1** — 7-day maturity window | §7.2 |
+| C4 | Views outside the target market are worth less | **v2** | §6 |
+| C5 | Six-post percentiles are shaky | **v2** (bootstrap) | §6 |
+| C6 | No proof the estimate works | **v1** — calibration panel | §7.7 |
+| C7 | Most users lack post-level CSVs | **v1** — quick mode | §7.2 |
+| C8 | Inflated or volatile accounts | **v2** (neutral flags) | §6 |
+| C9 | A verdict alone doesn't help the reply | **v1** — counteroffer template | §7.5 |
+| C10 | Bundles and usage rights raise prices | **Out** — documented limitation | §3 |
+| C11 | Practitioners compare with past and peer rates | **v1** — Lens 2 from the user's own deals | §7.3 |
+
+## 13. Known limitations
+
+- Prices bundles, usage rights, exclusivity and whitelisting as if they were a single deliverable (C10).
+- Reach is estimated from public-style metrics only; no audience geography or quality signals in v1.
+- Lens 2 is only as good as the user's records; tier peers need ≥ 5 deals.
+- Default factors and tolerances are assumptions, labelled in the UI, until a cited source or calibration supports them.
+
+## 14. Build decisions (2026-12-18)
+
+- **Release:** stays local/private until Phase 5 is done; first public version is complete (no early v0.1).
+- **Percentiles:** linear interpolation (`PERCENTILE.INC`), so results can be checked in a spreadsheet.
+- **Language:** English UI; counteroffer templates in English and Bahasa Indonesia.
+- **Remote:** no GitHub repo or Vercel project is created until the owner asks; commits carry the owner's identity only.
