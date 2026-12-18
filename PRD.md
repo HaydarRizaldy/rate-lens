@@ -118,7 +118,8 @@ Evaluated in this order:
 
 ### 7.5 Suggested fair rate and counteroffer (C9)
 - Fair rate range = `band_low × P50 views ÷ 1000` to `band_high × P50 views ÷ 1000` (Lens 1 band; Lens 3 if Lens 1 is empty; none if neither); suggested rate = `band_mid × P50 views ÷ 1000`.
-- Counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
+- **Only when the quote is above the suggested rate** (Overpriced, Borderline-over, or Fair but above the band mid): counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
+- When the quote is at or below the suggested rate: show "Accept — the quote is at or below the suggested rate" instead of a counteroffer (never ask a KOL for a higher price).
 - Tone and language: English and Bahasa Indonesia templates.
 
 ### 7.6 Batch shortlist
