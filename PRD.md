@@ -1,7 +1,7 @@
-# Quote Fairness Checker — PRD
+# RateLens — PRD
 
 - **Status:** v0.5 (2026-12-18). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
-- **Name:** Quote Fairness Checker (renamed from "Rate Card Checker" on 2026-12-18 to keep it clearly distinct from any employer tooling; the method and code are the owner's own)
+- **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)
 - **Diagrams:** `system-design.html` (architecture, reach engine, three lenses, verdict rules, user flows, calibration, data contracts, build plan — matches v0.3)

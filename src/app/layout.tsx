@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Quote Fairness Checker",
+  title: "RateLens · KOL quote fairness checker",
   description:
     "Check whether a KOL's quoted rate is fair for the reach they are likely to deliver. Runs entirely in your browser.",
 };

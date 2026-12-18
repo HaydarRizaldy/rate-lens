@@ -1,4 +1,6 @@
-# Quote Fairness Checker
+# RateLens
+
+A KOL quote fairness checker.
 
 Is a KOL's quoted rate fair for the reach they are likely to deliver? This tool turns a quote and a creator's recent posts into cost-per-view ranges and a clear, explained verdict. It runs entirely in your browser: nothing you paste is uploaded or stored.
 
