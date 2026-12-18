@@ -1,11 +1,20 @@
+import { Checker } from "@/components/Checker";
+
 export default function Home() {
   return (
-    <main style={{ padding: "48px 16px", maxWidth: 720, margin: "0 auto" }}>
-      <h1>RateLens</h1>
-      <p style={{ color: "var(--muted)" }}>
-        Work in progress. The pricing engine is being built first (Phase 1); the interface
-        arrives in Phase 2.
-      </p>
+    <main className="page">
+      <header className="header">
+        <div>
+          <h1>RateLens</h1>
+          <p>Is this KOL&apos;s quote fair for the views they&apos;re likely to get?</p>
+        </div>
+        <span className="badge">Runs in your browser · nothing is uploaded</span>
+      </header>
+      <Checker />
+      <footer className="footer">
+        Estimates come from the creator&apos;s recent posts and your own target; they are not guarantees. Defaults marked
+        &ldquo;assumption&rdquo; are not from a cited source. All demo data is synthetic.
+      </footer>
     </main>
   );
 }

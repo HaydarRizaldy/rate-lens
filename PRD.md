@@ -1,6 +1,6 @@
 # RateLens — PRD
 
-- **Status:** v0.5 (2026-12-18). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Status:** v0.6 (2026-12-19). Phase 1 merged; Phase 2 (single-check UI) in PR. Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
 - **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)
@@ -151,7 +151,7 @@ Empty file; all posts pinned or immature; zero views; P25 = 0; duplicate rows; n
 
 ## 10. Tech stack
 
-Next.js + TypeScript (static export), Papa Parse (CSV), Recharts (charts), Vitest, GitHub Actions, Vercel Hobby.
+Next.js + TypeScript (static export), Papa Parse (CSV), a small hand-written SVG chart (Recharts dropped: one strip chart doesn't justify the bundle), Vitest, Playwright smoke tests against the static build (added in Phase 2, extended in Phase 5), GitHub Actions, Vercel Hobby.
 
 ## 11. Development phases
 
