@@ -266,7 +266,8 @@ h2 {
   grid-column: span 1;
 }
 
-.inputs-grid > .half[open] {
+/* Once either tile is open, both go full width so the closed one isn't left half-width beside a gap. */
+.inputs-grid:has(> .half[open]) > .half {
   grid-column: span 2;
 }
 
@@ -654,6 +655,10 @@ details > summary {
   padding: 14px 16px;
   font-size: 14px;
   font-weight: 700;
+}
+
+/* Only closed tiles stretch their header to match a taller neighbour; an open one must leave room for its body. */
+details:not([open]) > summary {
   min-height: 100%;
 }
 

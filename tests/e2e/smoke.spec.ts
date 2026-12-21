@@ -16,6 +16,17 @@ test("demo creator gives a verdict, numbers and a recommendation", async ({ page
   await expect(page.getByText(/Posts used:/)).toBeVisible();
 });
 
+test("market range and settings open without covering each other", async ({ page }) => {
+  await open(page);
+  await page.locator("summary", { hasText: "Market range" }).click();
+  // Before the fix, the open card's fields spilled over Settings and blocked this click.
+  await page.locator("summary", { hasText: "Settings" }).click({ timeout: 3000 });
+  await expect(page.getByLabel("Lowest CPM (IDR)")).toBeVisible();
+  await expect(page.getByLabel("Branded factor (1 = off)")).toBeVisible();
+  const [market, settings] = await page.locator("details").evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect()));
+  expect(settings.top).toBeGreaterThanOrEqual(market.bottom);
+});
+
 test("quick mode works without a CSV", async ({ page }) => {
   await open(page);
   await page.getByLabel("Quoted rate (IDR)").fill("9.000.000");
