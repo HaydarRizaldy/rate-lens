@@ -79,3 +79,28 @@ test("theme switch overrides the system theme and is remembered", async ({ page 
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
   expect(await bg()).toBe(light);
 });
+
+test("production headers: nothing is blocked by the Content-Security-Policy", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") violations.push(m.text());
+  });
+  const res = await page.goto("/");
+  expect(res?.headers()["content-security-policy"]).toContain("default-src 'self'");
+  await page.evaluate(() => {
+    document.addEventListener("securitypolicyviolation", (e) => console.error(`CSP: ${e.violatedDirective} ${e.blockedURI}`));
+  });
+  await expect(page.getByLabel("Try an example (synthetic data)")).toBeEnabled();
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-02");
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(violations).toEqual([]);
+});
+
+test("unknown paths show the 404 page", async ({ page }) => {
+  const res = await page.goto("/no-such-page");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("link", { name: "Go to RateLens" })).toBeVisible();
+});

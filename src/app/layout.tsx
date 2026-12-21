@@ -12,6 +12,15 @@ const grotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "RateLens · KOL quote fairness checker",
   description: "Check whether a KOL's quoted rate is fair for the reach they are likely to deliver. Runs entirely in your browser.",
+  applicationName: "RateLens",
+  openGraph: {
+    type: "website",
+    siteName: "RateLens",
+    title: "RateLens · KOL quote fairness checker",
+    description: "Is this KOL's quote fair for the views they're likely to get? Free, runs in your browser, nothing is uploaded.",
+  },
+  twitter: { card: "summary" },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
