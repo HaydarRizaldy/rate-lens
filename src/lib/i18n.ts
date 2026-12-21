@@ -8,7 +8,7 @@ const en = {
   tagline: "Is this KOL's quote fair for the views they're likely to get?",
   privacy: "Runs in your browser · nothing is uploaded",
   footer:
-    "Estimates come from the creator's recent posts and your own target; they are not guarantees. Defaults marked “assumption” are not from a cited source. All demo data is synthetic.",
+    "These are estimates from the creator's recent posts and your own target, not guarantees. Defaults marked “assumption” are not from a cited source. All demo data is synthetic.",
   langGroup: "Interface language",
   themeGroup: "Theme",
   themeLight: "Light theme",
@@ -46,7 +46,7 @@ const en = {
   medianEngagements: "Median engagements (optional)",
   lowViews: "Low views (optional)",
   highViews: "High views (optional)",
-  quickHint: "Quick mode always has low confidence. Low and high make the range more honest.",
+  quickHint: "Quick mode always counts as low data quality. Adding their lowest and highest views makes the range more realistic.",
 
   stepBudget: "Your budget (Lens 1)",
   targetType: "Target type",
@@ -57,7 +57,7 @@ const en = {
   assumption: "assumption",
   lowestCpm: "Lowest CPM (IDR)",
   highestCpm: "Highest CPM (IDR)",
-  cpmHint: "CPM = what you pay for every 1,000 views. Your own number, not a market rate.",
+  cpmHint: "CPM is what you pay for every 1,000 views. Use your own number here, not a market rate.",
 
   marketRange: "Market range",
   marketNote: "Lens 3 · optional",
@@ -93,8 +93,8 @@ const en = {
   againstTarget: "Against your target",
   noTarget: "No target set",
   againstMarket: "Against the market range",
-  confidenceLevel: { low: "low confidence", medium: "medium confidence", high: "high confidence" },
-  confidenceShort: { low: "confidence: low", medium: "confidence: medium", high: "confidence: high" },
+  confidenceLevel: { low: "low data quality", medium: "medium data quality", high: "high data quality" },
+  confidenceShort: { low: "data quality: low", medium: "data quality: medium", high: "data quality: high" },
   confidenceNote: {
     low: "Low: quick mode, fewer than 6 usable posts, or views vary more than 3× between weak and strong posts.",
     medium: "Medium: 6–9 usable posts with a normal spread.",
@@ -143,7 +143,7 @@ const en = {
 
   recommendation: "Recommendation",
   counteroffer: "Counteroffer",
-  messageLang: "Message language",
+  messageLang: "Message in",
   copy: "Copy message",
   copied: "Copied",
 
@@ -158,7 +158,7 @@ const en = {
   levels: { low: "Low", medium: "Medium", high: "High" },
   tier: "Tier",
   tiers: { nano: "Nano", micro: "Micro", mid: "Mid-tier", macro: "Macro", mega: "Mega" } satisfies Record<Tier, string>,
-  confidence: "Confidence",
+  confidence: "Data quality",
   impliedPrices: "Implied prices",
   price: "Price",
   bestCase: "Best case",
@@ -169,7 +169,7 @@ const en = {
   casesNote: "Best case uses the higher view estimate (P75), worst case the lower one (P25). Money is rounded for display.",
   factorNote: (f: number) => `Reach is multiplied by your branded factor ×${f}`,
   sponsoredPool: "Using the creator's own sponsored posts (3 or more), so no branded factor is applied.",
-  sponsoredHint: (x: string) => `Hint: this creator's sponsored posts get ×${x} the views of their normal posts.`,
+  sponsoredHint: (x: string) => `This creator's sponsored posts get about ${x}× the views of their normal posts.`,
 
   postsUsed: (used: number, aside: number) => `Posts used: ${used} · set aside: ${aside}`,
   postsNote: "Posts left out of the estimate, and why.",
@@ -196,7 +196,7 @@ const id: Strings = {
   tagline: "Apakah harga KOL ini wajar untuk views yang kemungkinan didapat?",
   privacy: "Berjalan di browser kamu · tidak ada yang diunggah",
   footer:
-    "Estimasi dihitung dari postingan terbaru kreator dan target kamu sendiri; bukan jaminan. Nilai bawaan bertanda “asumsi” tidak berasal dari sumber yang dikutip. Semua data demo adalah data sintetis.",
+    "Ini perkiraan dari postingan terbaru kreator dan target kamu sendiri, bukan jaminan. Nilai bawaan bertanda “asumsi” tidak berasal dari sumber yang dikutip. Semua data demo adalah data sintetis.",
   langGroup: "Bahasa tampilan",
   themeGroup: "Tema",
   themeLight: "Tema terang",
@@ -208,7 +208,7 @@ const id: Strings = {
   formLabel: "Detail penawaran",
   demoLabel: "Coba contoh (data sintetis)",
   demoPlaceholder: "Pilih kreator demo…",
-  demoHint: "Setiap demo mengisi formulir di bawah. Ubah kolom mana pun dan hasilnya langsung diperbarui.",
+  demoHint: "Setiap demo mengisi formulir di bawah. Ubah isian apa pun, hasilnya langsung ikut berubah.",
 
   stepQuote: "Penawaran",
   platform: "Platform",
@@ -234,7 +234,7 @@ const id: Strings = {
   medianEngagements: "Median engagement (opsional)",
   lowViews: "Views terendah (opsional)",
   highViews: "Views tertinggi (opsional)",
-  quickHint: "Mode cepat selalu berkeyakinan rendah. Angka terendah dan tertinggi membuat rentangnya lebih jujur.",
+  quickHint: "Mode cepat selalu dihitung sebagai kualitas data rendah. Isi views terendah dan tertinggi supaya rentangnya lebih realistis.",
 
   stepBudget: "Budget kamu (Lensa 1)",
   targetType: "Jenis target",
@@ -245,21 +245,21 @@ const id: Strings = {
   assumption: "asumsi",
   lowestCpm: "CPM terendah (IDR)",
   highestCpm: "CPM tertinggi (IDR)",
-  cpmHint: "CPM = biaya yang kamu bayar untuk setiap 1.000 views. Angka kamu sendiri, bukan harga pasar.",
+  cpmHint: "CPM adalah biaya yang kamu bayar untuk setiap 1.000 views. Pakai angka kamu sendiri di sini, bukan harga pasar.",
 
   marketRange: "Rentang pasar",
   marketNote: "Lensa 3 · opsional",
-  marketHint: "Gunakan rentang dari sumber yang kamu percaya dan catat asalnya.",
+  marketHint: "Pakai rentang dari sumber yang kamu percaya, lalu catat sumbernya.",
   settings: "Pengaturan",
   settingsNote: "umur postingan, faktor branded",
   maturity: "Abaikan postingan lebih muda dari (hari)",
   brandedFactor: "Faktor branded (1 = nonaktif)",
   asOf: "Hitung umur postingan per tanggal",
   settingsHint:
-    "Faktor branded mengalikan jangkauan postingan biasa jika kreator punya kurang dari 3 postingan bersponsor. Postingan bersponsor sering mendapat views lebih sedikit; atur hanya jika ada alasannya.",
+    "Faktor branded mengalikan jangkauan postingan biasa jika kreator punya kurang dari 3 postingan bersponsor. Postingan bersponsor sering dapat views lebih sedikit; ubah hanya kalau kamu punya alasan.",
 
   emptyTitle: "Hasil penilaian akan muncul di sini",
-  emptyBody: "Isi tiga hal dan RateLens menghitung biaya penawaran per view, serta apakah sesuai dengan budget kamu.",
+  emptyBody: "Isi tiga hal ini, lalu RateLens menghitung biaya penawaran per view dan apakah masih masuk budget kamu.",
   emptyStep1: "Harga penawaran dan jumlah pengikut",
   emptyStep2: "Postingan terbaru, atau beberapa angka cepat",
   emptyStep3: "Target biaya per 1.000 views",
@@ -275,8 +275,8 @@ const id: Strings = {
   againstTarget: "Dibanding target kamu",
   noTarget: "Belum ada target",
   againstMarket: "Dibanding rentang pasar",
-  confidenceLevel: { low: "keyakinan rendah", medium: "keyakinan sedang", high: "keyakinan tinggi" },
-  confidenceShort: { low: "keyakinan: rendah", medium: "keyakinan: sedang", high: "keyakinan: tinggi" },
+  confidenceLevel: { low: "kualitas data rendah", medium: "kualitas data sedang", high: "kualitas data tinggi" },
+  confidenceShort: { low: "kualitas data: rendah", medium: "kualitas data: sedang", high: "kualitas data: tinggi" },
   confidenceNote: {
     low: "Rendah: mode cepat, kurang dari 6 postingan yang bisa dipakai, atau views berbeda lebih dari 3× antara postingan lemah dan kuat.",
     medium: "Sedang: 6–9 postingan yang bisa dipakai dengan sebaran normal.",
@@ -325,9 +325,9 @@ const id: Strings = {
 
   recommendation: "Rekomendasi",
   counteroffer: "Tawaran balik",
-  messageLang: "Bahasa pesan",
+  messageLang: "Pesan dalam",
   copy: "Salin pesan",
-  copied: "Tersalin",
+  copied: "Sudah disalin",
 
   numbers: "Angka-angkanya",
   fairRate: "Harga wajar",
@@ -340,7 +340,7 @@ const id: Strings = {
   levels: { low: "Rendah", medium: "Sedang", high: "Tinggi" },
   tier: "Tier",
   tiers: { nano: "Nano", micro: "Mikro", mid: "Menengah", macro: "Makro", mega: "Mega" },
-  confidence: "Keyakinan",
+  confidence: "Kualitas data",
   impliedPrices: "Harga tersirat",
   price: "Harga",
   bestCase: "Terbaik",
@@ -352,7 +352,7 @@ const id: Strings = {
     "Kasus terbaik memakai perkiraan views yang lebih tinggi (P75), kasus terburuk yang lebih rendah (P25). Nominal uang dibulatkan untuk tampilan.",
   factorNote: (f) => `Jangkauan dikalikan faktor branded kamu ×${f}`,
   sponsoredPool: "Memakai postingan bersponsor milik kreator sendiri (3 atau lebih), jadi faktor branded tidak dipakai.",
-  sponsoredHint: (x) => `Catatan: postingan bersponsor kreator ini mendapat ×${x} views postingan biasanya.`,
+  sponsoredHint: (x) => `Postingan bersponsor kreator ini dapat sekitar ${x}× views postingan biasanya.`,
 
   postsUsed: (used, aside) => `Postingan dipakai: ${used} · disisihkan: ${aside}`,
   postsNote: "Postingan yang tidak dihitung, dan alasannya.",
@@ -404,7 +404,7 @@ export const DEMO_ID: Record<string, { label: string; story: string }> = {
   "demo-01": { label: "Mid-tier stabil", story: "Views konsisten, harga wajar" },
   "demo-02": { label: "Makro kemahalan", story: "Pengikut banyak, views tertinggal dari harganya" },
   "demo-03": { label: "Mikro murah", story: "Akun kecil dengan performa di atas ukurannya" },
-  "demo-04": { label: "Kreator naik-turun", story: "Kadang tinggi kadang rendah: keyakinan rendah" },
+  "demo-04": { label: "Kreator naik-turun", story: "Kadang tinggi kadang rendah: kualitas data rendah" },
   "demo-05": { label: "Satu postingan viral", story: "Outlier yang disisihkan mesin" },
   "demo-06": { label: "Banyak postingan bersponsor", story: "Cukup postingan bersponsor untuk dipakai menggantikan yang biasa" },
   "demo-07": { label: "Kreator postingan feed", story: "Feed Instagram, jangkauan per postingan lebih rendah" },

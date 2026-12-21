@@ -324,7 +324,7 @@ export function Checker() {
               </div>
               <label>
                 {t.quotedRate}
-                <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9.000.000" />
+                <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9000000" />
                 <Echo value={rate} kind="idr" t={t} lang={lang} />
               </label>
             </div>
