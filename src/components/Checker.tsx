@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore, type ChangeEvent } from "react";
+import { useMemo, useState, useSyncExternalStore, type ChangeEvent, type InputHTMLAttributes } from "react";
 import {
   bandFromTarget,
   DEFAULT_SETTINGS,
@@ -14,14 +14,12 @@ import {
 } from "@/engine";
 import { DEMO_CREATORS, DEMO_TARGET_CPM, demoPostsCsv } from "@/lib/demo";
 import { parseNumber, parseOptionalNumber, parsePostsCsv } from "@/lib/parse";
+import { choiceAfterPlatformChange, DELIVERABLES, OTHER, toChoice } from "@/lib/deliverables";
+import { formatCount, formatIdr, type Lang } from "@/lib/format";
+import { DEMO_ID, deliverableLabel, fieldLabel, PLATFORM_LABEL, translateMessage, type Strings } from "@/lib/i18n";
+import { AlertIcon, DownloadIcon, LensMark, UploadIcon } from "./icons";
+import { usePrefs } from "./prefs";
 import { Results } from "./Results";
-
-const PLATFORM_LABEL: Record<Platform, string> = {
-  tiktok: "TikTok",
-  instagram_reels: "Instagram Reels",
-  instagram_feed: "Instagram feed",
-  youtube: "YouTube",
-};
 
 /** Today's date in the visitor's time zone, read on the client only (the page is prerendered at build time). */
 function useToday(): string | null {
@@ -42,24 +40,71 @@ function bandFromInputs(low: string, high: string, field: string, errors: Valida
   if (low.trim() === "" && high.trim() === "") return null;
   const band = { low: parseNumber(low), high: parseNumber(high) };
   if (!(band.low > 0) || !(band.high >= band.low)) {
-    errors.push({ field, row: null, message: "enter both numbers, with the low value above 0 and not above the high value" });
+    errors.push({
+      field,
+      row: null,
+      message: "enter both numbers, with the low value above 0 and not above the high value",
+    });
     return null;
   }
   return band;
 }
 
+/** Text input with an "Rp" prefix or "%" suffix drawn inside the box. */
+function Affixed({ pre, suf, ...input }: { pre?: string; suf?: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <span className={`affix${pre ? " has-pre" : ""}${suf ? " has-suf" : ""}`}>
+      {pre && (
+        <span className="pre" aria-hidden="true">
+          {pre}
+        </span>
+      )}
+      <input {...input} />
+      {suf && (
+        <span className="suf" aria-hidden="true">
+          {suf}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Read-back of a typed number ("45000000" → "Rp 45,000,000") so a missing zero is easy to spot. */
+function Echo({ value, kind, t, lang }: { value: string; kind: "idr" | "count"; t: Strings; lang: Lang }) {
+  const n = parseNumber(value);
+  const text = value.trim() === "" ? "" : !(n >= 0) ? t.notANumber : kind === "idr" ? formatIdr(n, lang) : t.followersEcho(formatCount(n));
+  return (
+    <span className="echo" aria-hidden="true">
+      {text}
+    </span>
+  );
+}
+
 export function Checker() {
   const today = useToday();
+  const { t, lang } = usePrefs();
 
   const [creatorName, setCreatorName] = useState("");
   const [platform, setPlatform] = useState<Platform>("tiktok");
   const [followers, setFollowers] = useState("");
-  const [deliverable, setDeliverable] = useState("video");
+  const [deliverableChoice, setDeliverableChoice] = useState(DELIVERABLES.tiktok[0]);
+  const [deliverableCustom, setDeliverableCustom] = useState("");
+  const deliverable = deliverableChoice === OTHER ? deliverableCustom : deliverableChoice;
+
+  function changePlatform(p: Platform) {
+    setPlatform(p);
+    setDeliverableChoice((c) => choiceAfterPlatformChange(p, c));
+  }
   const [rate, setRate] = useState("");
 
   const [mode, setMode] = useState<Mode>("full");
   const [postsText, setPostsText] = useState("");
-  const [quick, setQuick] = useState({ median: "", low: "", high: "", engagements: "" });
+  const [quick, setQuick] = useState({
+    median: "",
+    low: "",
+    high: "",
+    engagements: "",
+  });
 
   const [targetMode, setTargetMode] = useState<TargetMode>("single");
   const [targetSingle, setTargetSingle] = useState("");
@@ -85,7 +130,9 @@ export function Checker() {
     setCreatorName("");
     setPlatform(c.platform);
     setFollowers(String(c.followers));
-    setDeliverable(c.deliverable);
+    const d = toChoice(c.platform, c.deliverable);
+    setDeliverableChoice(d.choice);
+    setDeliverableCustom(d.custom);
     setRate(String(c.rateIdr));
     setMode("full");
     setPostsText(demoPostsCsv(c.id, today));
@@ -142,7 +189,11 @@ export function Checker() {
         const t = parseNumber(targetSingle);
         const tol = parseNumber(tolerance) / 100;
         if (!(t > 0) || !(tol >= 0 && tol < 1)) {
-          inputErrors.push({ field: "target", row: null, message: "target CPM must be above 0 and tolerance between 0 and 99%" });
+          inputErrors.push({
+            field: "target",
+            row: null,
+            message: "target CPM must be above 0 and tolerance between 0 and 99%",
+          });
         } else {
           target = bandFromTarget(t, tol);
         }
@@ -154,7 +205,12 @@ export function Checker() {
 
     if (inputErrors.length > 0) return { state: "errors" as const, errors: inputErrors, warnings };
 
-    const quote = { platform, followers: parseNumber(followers), deliverable, rateIdr: parseNumber(rate) };
+    const quote = {
+      platform,
+      followers: parseNumber(followers),
+      deliverable,
+      rateIdr: parseNumber(rate),
+    };
     const result = runCheck({
       quote,
       posts: mode === "full" ? posts : undefined,
@@ -162,10 +218,22 @@ export function Checker() {
       targetBand: target,
       marketBand: market,
       asOf,
-      settings: { maturityDays: parseNumber(maturityDays), brandedFactor: parseNumber(factor), includeOutlierIds },
+      settings: {
+        maturityDays: parseNumber(maturityDays),
+        brandedFactor: parseNumber(factor),
+        includeOutlierIds,
+      },
     });
     if (!result.ok) return { state: "errors" as const, errors: result.errors, warnings };
-    return { state: "ok" as const, result, quote, target, market, posts, warnings };
+    return {
+      state: "ok" as const,
+      result,
+      quote,
+      target,
+      market,
+      posts,
+      warnings,
+    };
   }, [
     asOf,
     rate,
@@ -187,76 +255,101 @@ export function Checker() {
     includeOutlierIds,
   ]);
 
-  const toggleOutlier = (id: string) =>
-    setIncludeOutlierIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  const toggleOutlier = (id: string) => setIncludeOutlierIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
 
   return (
     <div className="layout">
-      <form className="inputs" onSubmit={(e) => e.preventDefault()} aria-label="Quote details">
-        <div className="card">
+      <form className="inputs" onSubmit={(e) => e.preventDefault()} aria-label={t.formLabel}>
+        <p className="col-label">{t.inputs}</p>
+        <div className="card demo">
           <label>
-            Try an example (synthetic data)
+            {t.demoLabel}
             <select value={demoId} onChange={(e) => loadDemo(e.target.value)} disabled={!today}>
-              <option value="">Choose a demo creator…</option>
+              <option value="">{t.demoPlaceholder}</option>
               {DEMO_CREATORS.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.label}: {c.story}
+                  {lang === "id" ? `${DEMO_ID[c.id].label}: ${DEMO_ID[c.id].story}` : `${c.label}: ${c.story}`}
                 </option>
               ))}
             </select>
           </label>
+          <p className="hint">{t.demoHint}</p>
         </div>
 
         <fieldset className="card">
           <legend>
-            <span className="step">1</span>The quote
+            <span className="step">1</span>
+            {t.stepQuote}
           </legend>
           <div className="grid2">
             <label>
-              Platform
-              <select value={platform} onChange={(e) => setPlatform(e.target.value as Platform)}>
+              {t.platform}
+              <select value={platform} onChange={(e) => changePlatform(e.target.value as Platform)}>
                 {PLATFORMS.map((p) => (
                   <option key={p} value={p}>
-                    {PLATFORM_LABEL[p]}
+                    {PLATFORM_LABEL[lang][p]}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Followers
+              {t.followers}
               <input inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} placeholder="250000" />
+              <Echo value={followers} kind="count" t={t} lang={lang} />
             </label>
+            <div>
+              <label>
+                {t.deliverable}
+                <select value={deliverableChoice} onChange={(e) => setDeliverableChoice(e.target.value)}>
+                  {DELIVERABLES[platform].map((d) => (
+                    <option key={d} value={d}>
+                      {deliverableLabel(d, lang)}
+                    </option>
+                  ))}
+                  <option value={OTHER}>{t.other}</option>
+                </select>
+              </label>
+              {deliverableChoice === OTHER && (
+                <label className="sr-label">
+                  <span className="sr-only">{t.describeDeliverable}</span>
+                  <input
+                    value={deliverableCustom}
+                    onChange={(e) => setDeliverableCustom(e.target.value)}
+                    placeholder={t.deliverablePlaceholder}
+                    autoFocus
+                  />
+                </label>
+              )}
+            </div>
             <label>
-              Deliverable
-              <input value={deliverable} onChange={(e) => setDeliverable(e.target.value)} placeholder="video" />
-            </label>
-            <label>
-              Quoted rate (IDR)
-              <input inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9.000.000" />
+              {t.quotedRate}
+              <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9.000.000" />
+              <Echo value={rate} kind="idr" t={t} lang={lang} />
             </label>
           </div>
-          <label style={{ marginTop: 10 }}>
-            Creator name (optional, used in the message)
+          <label style={{ marginTop: 4 }}>
+            {t.creatorName}
             <input value={creatorName} onChange={(e) => setCreatorName(e.target.value)} />
           </label>
         </fieldset>
 
         <fieldset className="card">
           <legend>
-            <span className="step">2</span>Their recent posts
+            <span className="step">2</span>
+            {t.stepPosts}
           </legend>
-          <div className="seg" role="group" aria-label="Input mode">
+          <div className="seg" role="group" aria-label={t.inputMode}>
             <button type="button" aria-pressed={mode === "full"} onClick={() => setMode("full")}>
-              Post list (CSV)
+              {t.modeCsv}
             </button>
             <button type="button" aria-pressed={mode === "quick"} onClick={() => setMode("quick")}>
-              Quick numbers
+              {t.modeQuick}
             </button>
           </div>
           {mode === "full" ? (
             <>
               <label>
-                Paste CSV rows
+                {t.pasteCsv}
                 <textarea
                   value={postsText}
                   onChange={(e) => {
@@ -268,148 +361,189 @@ export function Checker() {
                 />
               </label>
               <div className="row" style={{ marginTop: 8 }}>
-                <label className="btn" style={{ color: "var(--fg)" }}>
-                  Upload CSV
+                <label className="btn">
+                  <UploadIcon />
+                  {t.uploadCsv}
                   <input type="file" accept=".csv,text/csv" onChange={onFile} className="sr-only" />
                 </label>
-                <a className="hint" href="/templates/posts.csv" download style={{ margin: 0 }}>
-                  Download the template
+                <a className="link-sm row" style={{ gap: 5 }} href="/templates/posts.csv" download>
+                  <DownloadIcon />
+                  {t.downloadTemplate}
                 </a>
               </div>
-              <p className="hint">Needs post_date and views. Likes, comments, shares, is_pinned and is_sponsored are optional.</p>
+              <p className="hint">{t.csvHint}</p>
             </>
           ) : (
             <>
               <div className="grid2">
                 <label>
-                  Median views
+                  {t.medianViews}
                   <input inputMode="numeric" value={quick.median} onChange={(e) => setQuick({ ...quick, median: e.target.value })} />
                 </label>
                 <label>
-                  Median engagements (optional)
-                  <input inputMode="numeric" value={quick.engagements} onChange={(e) => setQuick({ ...quick, engagements: e.target.value })} />
+                  {t.medianEngagements}
+                  <input
+                    inputMode="numeric"
+                    value={quick.engagements}
+                    onChange={(e) => setQuick({ ...quick, engagements: e.target.value })}
+                  />
                 </label>
                 <label>
-                  Low views (optional)
+                  {t.lowViews}
                   <input inputMode="numeric" value={quick.low} onChange={(e) => setQuick({ ...quick, low: e.target.value })} />
                 </label>
                 <label>
-                  High views (optional)
+                  {t.highViews}
                   <input inputMode="numeric" value={quick.high} onChange={(e) => setQuick({ ...quick, high: e.target.value })} />
                 </label>
               </div>
-              <p className="hint">Quick mode always has low confidence. Low and high make the range more honest.</p>
+              <p className="hint">{t.quickHint}</p>
             </>
           )}
         </fieldset>
 
         <fieldset className="card">
           <legend>
-            <span className="step">3</span>Your budget (Lens 1)
+            <span className="step">3</span>
+            {t.stepBudget}
           </legend>
-          <div className="seg" role="group" aria-label="Target type">
+          <div className="seg" role="group" aria-label={t.targetType}>
             <button type="button" aria-pressed={targetMode === "single"} onClick={() => setTargetMode("single")}>
-              One target
+              {t.oneTarget}
             </button>
             <button type="button" aria-pressed={targetMode === "range"} onClick={() => setTargetMode("range")}>
-              Range
+              {t.range}
             </button>
           </div>
           {targetMode === "single" ? (
             <div className="grid2">
               <label>
-                Target cost per 1,000 views (IDR)
-                <input inputMode="numeric" value={targetSingle} onChange={(e) => setTargetSingle(e.target.value)} placeholder="20000" />
+                {t.targetCpm}
+                <Affixed
+                  pre="Rp"
+                  inputMode="numeric"
+                  value={targetSingle}
+                  onChange={(e) => setTargetSingle(e.target.value)}
+                  placeholder="20000"
+                />
               </label>
               <label>
-                Tolerance ± %<span className="assume">assumption</span>
-                <input inputMode="numeric" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
+                {t.tolerance}
+                <span className="assume">{t.assumption}</span>
+                <Affixed suf="%" inputMode="numeric" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
               </label>
             </div>
           ) : (
             <div className="grid2">
               <label>
-                Lowest CPM (IDR)
-                <input inputMode="numeric" value={targetLow} onChange={(e) => setTargetLow(e.target.value)} />
+                {t.lowestCpm}
+                <Affixed pre="Rp" inputMode="numeric" value={targetLow} onChange={(e) => setTargetLow(e.target.value)} />
               </label>
               <label>
-                Highest CPM (IDR)
-                <input inputMode="numeric" value={targetHigh} onChange={(e) => setTargetHigh(e.target.value)} />
+                {t.highestCpm}
+                <Affixed pre="Rp" inputMode="numeric" value={targetHigh} onChange={(e) => setTargetHigh(e.target.value)} />
               </label>
             </div>
           )}
-          <p className="hint">CPM = what you pay for every 1,000 views. Your own number, not a market rate.</p>
+          <p className="hint">{t.cpmHint}</p>
         </fieldset>
 
-        <div className="card">
-          <details>
-            <summary>Market range (Lens 3, optional)</summary>
+        <details className="card">
+          <summary>
+            {t.marketRange} <span className="sum-note">{t.marketNote}</span>
+          </summary>
+          <div className="body">
             <div className="grid2">
               <label>
-                Lowest CPM (IDR)
-                <input inputMode="numeric" value={marketLow} onChange={(e) => setMarketLow(e.target.value)} />
+                {t.lowestCpm}
+                <Affixed pre="Rp" inputMode="numeric" value={marketLow} onChange={(e) => setMarketLow(e.target.value)} />
               </label>
               <label>
-                Highest CPM (IDR)
-                <input inputMode="numeric" value={marketHigh} onChange={(e) => setMarketHigh(e.target.value)} />
+                {t.highestCpm}
+                <Affixed pre="Rp" inputMode="numeric" value={marketHigh} onChange={(e) => setMarketHigh(e.target.value)} />
               </label>
             </div>
-            <p className="hint">Use a range from a source you trust and note where it came from.</p>
-          </details>
-        </div>
+            <p className="hint">{t.marketHint}</p>
+          </div>
+        </details>
 
-        <div className="card">
-          <details>
-            <summary>Settings</summary>
+        <details className="card">
+          <summary>
+            {t.settings} <span className="sum-note">{t.settingsNote}</span>
+          </summary>
+          <div className="body">
             <div className="grid2">
               <label>
-                Ignore posts younger than (days)<span className="assume">assumption</span>
+                {t.maturity}
+                <span className="assume">{t.assumption}</span>
                 <input inputMode="numeric" value={maturityDays} onChange={(e) => setMaturityDays(e.target.value)} />
               </label>
               <label>
-                Branded factor (1 = off)<span className="assume">assumption</span>
+                {t.brandedFactor}
+                <span className="assume">{t.assumption}</span>
                 <input inputMode="decimal" value={factor} onChange={(e) => setFactor(e.target.value)} />
               </label>
               <label>
-                Measure post age as of
+                {t.asOf}
                 <input type="date" value={asOfOverride || today || ""} onChange={(e) => setAsOfOverride(e.target.value)} />
               </label>
             </div>
-            <p className="hint">
-              The branded factor scales reach for normal posts when the creator has fewer than 3 sponsored posts. Sponsored posts often get
-              fewer views; set it only if you have a reason.
-            </p>
-          </details>
-        </div>
+            <p className="hint">{t.settingsHint}</p>
+          </div>
+        </details>
       </form>
 
       <div className="results">
+        <p className="col-label">{t.result}</p>
         {computed.state === "empty" && (
-          <div className="card empty">
-            Enter a quoted rate and the creator&apos;s posts (or quick numbers) to see the verdict. Not sure where to start? Pick a demo creator.
+          <div className="card empty-state">
+            <div className="icon">
+              <LensMark size={26} />
+            </div>
+            <h2>{t.emptyTitle}</h2>
+            <p>{t.emptyBody}</p>
+            <ol className="empty-steps">
+              <li>
+                <span className="step">1</span>
+                {t.emptyStep1}
+              </li>
+              <li>
+                <span className="step">2</span>
+                {t.emptyStep2}
+              </li>
+              <li>
+                <span className="step">3</span>
+                {t.emptyStep3}
+              </li>
+            </ol>
+            <p className="hint">{t.emptyHint}</p>
           </div>
         )}
         {computed.state !== "empty" && computed.warnings.length > 0 && (
           <div className="warnings" role="status">
+            <AlertIcon />
             <ul>
               {computed.warnings.map((w) => (
-                <li key={w}>{w}</li>
+                <li key={w}>{translateMessage(w, lang)}</li>
               ))}
             </ul>
           </div>
         )}
         {computed.state === "errors" && (
           <div className="errors" role="alert">
-            <strong>Fix these to see the verdict:</strong>
-            <ul>
-              {computed.errors.slice(0, 12).map((e, i) => (
-                <li key={i}>
-                  {e.row !== null ? `Row ${e.row}, ` : ""}
-                  {e.field.replace(/_/g, " ")}: {e.message}
-                </li>
-              ))}
-              {computed.errors.length > 12 && <li>…and {computed.errors.length - 12} more</li>}
-            </ul>
+            <AlertIcon />
+            <div>
+              <strong>{t.fixThese}</strong>
+              <ul>
+                {computed.errors.slice(0, 12).map((e, i) => (
+                  <li key={i}>
+                    {e.row !== null ? t.row(e.row) : ""}
+                    {fieldLabel(e.field, lang)}: {translateMessage(e.message, lang)}
+                  </li>
+                ))}
+                {computed.errors.length > 12 && <li>{t.andMore(computed.errors.length - 12)}</li>}
+              </ul>
+            </div>
           </div>
         )}
         {computed.state === "ok" && (

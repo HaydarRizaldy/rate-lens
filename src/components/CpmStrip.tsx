@@ -1,73 +1,117 @@
+import type { CSSProperties } from "react";
 import type { Band, PriceRange } from "@/engine";
-import { formatCpm } from "@/lib/format";
+import { formatCount, formatCpm, type Lang } from "@/lib/format";
+import type { Strings } from "@/lib/i18n";
 
-type Props = { cpm: PriceRange; target: Band | null; market: Band | null };
+type Props = { cpm: PriceRange; target: Band | null; market: Band | null; t: Strings; lang: Lang };
 
-const W = 600;
-const H = 64;
-const PAD = 24;
+/** The smallest "nice" step (1, 2 or 5 × 10^n) that gives at most six ticks across the span. */
+function niceStep(span: number): number {
+  const raw = span / 6;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  const m = raw / pow;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * pow;
+}
 
-/** CPM best–worst range and typical value, drawn against the target and market bands. */
-export function CpmStrip({ cpm, target, market }: Props) {
+/**
+ * CPM best–worst range and typical value, drawn against the target and market bands.
+ * Plain HTML positioned by percentage, so labels stay readable at any width.
+ */
+export function CpmStrip({ cpm, target, market, t, lang }: Props) {
+  const f = (v: number) => formatCpm(v, lang);
   if (cpm.best === null || cpm.p50 === null || cpm.worst === null) return null;
   const values = [cpm.best, cpm.worst, target?.low, target?.high, market?.low, market?.high].filter(
     (v): v is number => typeof v === "number",
   );
   const lo = Math.min(...values) * 0.85;
   const hi = Math.max(...values) * 1.1;
-  const x = (v: number) => PAD + ((v - lo) / (hi - lo)) * (W - 2 * PAD);
-  const y = 32;
+  const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+  const span = (a: number, b: number): CSSProperties => ({
+    left: `${pct(a)}%`,
+    width: `${Math.max(pct(b) - pct(a), 0.6)}%`,
+  });
 
-  const label = `Cost per 1,000 views: best ${formatCpm(cpm.best)}, typical ${formatCpm(cpm.p50)}, worst ${formatCpm(cpm.worst)}${
-    target ? `; your range ${formatCpm(target.low)} to ${formatCpm(target.high)}` : ""
-  }${market ? `; market range ${formatCpm(market.low)} to ${formatCpm(market.high)}` : ""}.`;
+  const step = niceStep(hi - lo);
+  const ticks: number[] = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) ticks.push(t);
+
+  const label = `${t.chartLabel(f(cpm.best), f(cpm.p50), f(cpm.worst))}${target ? t.chartTarget(f(target.low), f(target.high)) : ""}${
+    market ? t.chartMarket(f(market.low), f(market.high)) : ""
+  }.`;
 
   return (
-    <figure style={{ margin: 0 }}>
-      <svg className="strip" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
-        {market && (
-          <rect x={x(market.low)} y={y - 22} width={x(market.high) - x(market.low)} height={18} fill="var(--market)" stroke="var(--market-line)" strokeDasharray="4 3" />
-        )}
-        {target && (
-          <rect x={x(target.low)} y={y - 16} width={x(target.high) - x(target.low)} height={32} rx={4} fill="var(--band)" stroke="var(--band-line)" />
-        )}
-        <line x1={x(cpm.best)} x2={x(cpm.worst)} y1={y} y2={y} stroke="var(--fg)" strokeWidth={4} strokeLinecap="round" />
-        <circle cx={x(cpm.p50)} cy={y} r={7} fill="#f59e0b" stroke="var(--surface)" strokeWidth={2} />
-      </svg>
+    <figure className="chart">
+      <p className="chart-title">{t.chartTitle}</p>
+      <div className="track" role="img" aria-label={label}>
+        {ticks.map((t) => (
+          <span key={t} className="grid-line" style={{ left: `${pct(t)}%` }} />
+        ))}
+        {market && <span className="mk-market" style={span(market.low, market.high)} />}
+        {target && <span className="mk-target" style={span(target.low, target.high)} />}
+        <span className="mk-range" style={span(cpm.best, cpm.worst)} />
+        <span className="mk-typical" style={{ left: `${pct(cpm.p50)}%` }} />
+      </div>
+      <div className="axis" aria-hidden="true">
+        {ticks.map((t) => {
+          const p = pct(t);
+          const shift = p < 6 ? "0" : p > 94 ? "-100%" : "-50%";
+          return (
+            <span key={t} style={{ left: `${p}%`, transform: `translateX(${shift})` }}>
+              {formatCount(t)}
+            </span>
+          );
+        })}
+      </div>
       <p className="strip-values">
         {cpm.best === cpm.worst ? (
           <span>
-            typical <b>{formatCpm(cpm.p50)}</b>
+            {t.typical} <b>{f(cpm.p50)}</b>
           </span>
         ) : (
           <>
-            <span>best {formatCpm(cpm.best)}</span>
             <span>
-              typical <b>{formatCpm(cpm.p50)}</b>
+              {t.best} <b>{f(cpm.best)}</b>
             </span>
-            <span>worst {formatCpm(cpm.worst)}</span>
+            <span>
+              {t.typical} <b>{f(cpm.p50)}</b>
+            </span>
+            <span>
+              {t.worst} <b>{f(cpm.worst)}</b>
+            </span>
           </>
         )}
       </p>
       <figcaption className="legend">
         <span>
-          <span className="sw" style={{ background: "var(--fg)" }} />
-          Best to worst case
+          <span className="sw" style={{ background: "var(--fg)", height: 4, verticalAlign: 2 }} />
+          {t.legendRange}
         </span>
         <span>
-          <span className="sw" style={{ background: "#f59e0b", borderRadius: "50%" }} />
-          Typical
+          <span className="sw" style={{ background: "var(--typical)", borderRadius: "50%" }} />
+          {t.legendTypical}
         </span>
         {target && (
           <span>
-            <span className="sw" style={{ background: "var(--band)", border: "1px solid var(--band-line)" }} />
-            Your range
+            <span
+              className="sw"
+              style={{
+                background: "var(--band)",
+                border: "1px solid var(--band-line)",
+              }}
+            />
+            {t.legendTarget}
           </span>
         )}
         {market && (
           <span>
-            <span className="sw" style={{ background: "var(--market)", border: "1px dashed var(--market-line)" }} />
-            Market range
+            <span
+              className="sw"
+              style={{
+                background: "var(--market)",
+                border: "1px dashed var(--market-line)",
+              }}
+            />
+            {t.legendMarket}
           </span>
         )}
       </figcaption>

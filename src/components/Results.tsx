@@ -1,49 +1,60 @@
 "use client";
 
 import { useState } from "react";
-import type { Band, CheckResult, ExclusionReason, Post, Quote, Verdict, VerdictResult } from "@/engine";
+import type { Band, CheckResult, Post, Quote, VerdictResult } from "@/engine";
 import { formatCount, formatCpm, formatIdr, formatSmallIdr, orDash, type Lang } from "@/lib/format";
+import { deliverableLabel, translateMessage, type Strings } from "@/lib/i18n";
 import { recommend } from "@/lib/recommendation";
 import { CpmStrip } from "./CpmStrip";
+import { CheckIcon, CopyIcon } from "./icons";
+import { usePrefs } from "./prefs";
 
 type Ok = Extract<CheckResult, { ok: true }>;
 
-const VERDICT_LABEL: Record<Verdict, string> = {
-  fair: "Fair",
-  overpriced: "Overpriced",
-  underpriced: "Underpriced",
-  borderline: "Borderline",
-  unrated: "Unrated",
+const PLATFORM_SHORT: Record<Quote["platform"], string> = {
+  tiktok: "TikTok",
+  instagram_reels: "IG Reels",
+  instagram_feed: "IG feed",
+  youtube: "YouTube",
 };
 
-const REASON_LABEL: Record<ExclusionReason, string> = {
-  pinned: "Pinned",
-  too_recent: "Too recent, still growing",
-  duplicate: "Duplicate row",
-  sponsored_too_few: "Sponsored, but fewer than 3",
-  not_sponsored: "Normal post (sponsored posts used)",
-  older_than_newest_n: "Older than the newest 12",
-  outlier: "Outlier",
-};
+const CONFIDENCE_BARS = { low: 1, medium: 2, high: 3 } as const;
 
-const CONFIDENCE_NOTE = {
-  low: "Low: quick mode, fewer than 6 usable posts, or views vary more than 3× between weak and strong posts.",
-  medium: "Medium: 6–9 usable posts with a normal spread.",
-  high: "High: 10 or more usable posts with a normal spread.",
-} as const;
-
-function verdictText(v: VerdictResult): string {
-  if (v.verdict === "borderline") return `Borderline, leans ${v.lean}`;
-  return VERDICT_LABEL[v.verdict];
+function verdictText(v: VerdictResult, t: Strings): string {
+  if (v.verdict === "borderline" && v.lean) return `${t.verdict.borderline}, ${t.leans(v.lean)}`;
+  return t.verdict[v.verdict];
 }
 
-function LensCard({ name, result, sub }: { name: string; result: VerdictResult | null; sub: string }) {
+/** How the quote compares with the suggested rate, in words. */
+function gapText(rate: number, suggested: number, t: Strings, lang: Lang): string {
+  const ratio = rate / suggested;
+  if (ratio >= 2)
+    return t.gapTimes(ratio.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  const pct = Math.round(Math.abs(ratio - 1) * 100);
+  if (pct === 0) return t.gapSame;
+  return ratio > 1 ? t.gapAbove(pct) : t.gapBelow(pct);
+}
+
+function Meter({ level }: { level: keyof typeof CONFIDENCE_BARS }) {
+  return (
+    <span className="meter" aria-hidden="true">
+      {[1, 2, 3].map((i) => (
+        <i key={i} className={i <= CONFIDENCE_BARS[level] ? "on" : undefined} />
+      ))}
+    </span>
+  );
+}
+
+function LensCard({ name, result, sub, t }: { name: string; result: VerdictResult | null; sub: string; t: Strings }) {
   const verdict = result?.verdict ?? "unrated";
   return (
     <div className={`lens v-${verdict}`}>
       <div className="name">{name}</div>
-      <div className="verdict">{result ? VERDICT_LABEL[verdict] : "—"}</div>
-      <div className="sub">{result?.verdict === "borderline" ? `leans ${result.lean}` : sub}</div>
+      <div className="verdict">
+        <span className="dot" />
+        {result && verdict !== "unrated" ? t.verdict[verdict] : t.notRated}
+      </div>
+      <div className="sub">{result?.verdict === "borderline" && result.lean ? t.leans(result.lean) : sub}</div>
     </div>
   );
 }
@@ -59,25 +70,50 @@ type Props = {
 };
 
 export function Results({ quote, result, target, market, posts, creatorName, onToggleOutlier }: Props) {
-  const [lang, setLang] = useState<Lang>("en");
+  const { t, lang: ui } = usePrefs();
+  // The message language follows the interface until the user picks one for the message.
+  const [msgLang, setMsgLang] = useState<Lang | null>(null);
+  const lang = msgLang ?? ui;
+  const setLang = (l: Lang) => setMsgLang(l);
   const [copied, setCopied] = useState(false);
   const { reach, prices } = result;
 
   const rated = [result.lens1, result.lens3].filter((v) => v.verdict !== "unrated");
   const agreement =
     rated.length === 0
-      ? "No lens is rated yet: set your target CPM range."
+      ? t.agreeNone
       : rated.length === 1
-        ? `1 lens rated: ${verdictText(rated[0])}.`
+        ? t.agreeOne(verdictText(rated[0], t))
         : rated[0].verdict === rated[1].verdict
-          ? `Both rated lenses agree: ${verdictText(rated[0])}.`
-          : `The lenses disagree: your target says ${verdictText(result.lens1)}, the market says ${verdictText(result.lens3)}.`;
+          ? t.agreeBoth(verdictText(rated[0], t))
+          : t.disagree(verdictText(result.lens1, t), verdictText(result.lens3, t));
 
   const reco = recommend(quote, reach, result.fairRate, lang, creatorName);
+  const lead = result.lens1.verdict !== "unrated" ? result.lens1 : result.lens3.verdict !== "unrated" ? result.lens3 : result.lens1;
+  const leadSource = lead === result.lens1 ? (target ? t.againstTarget : t.noTarget) : t.againstMarket;
+  const fair = result.fairRate;
+  const headline =
+    lead.verdict === "unrated"
+      ? t.notRatedYet
+      : lead.verdict === "borderline" && lead.lean
+        ? `${t.verdict.borderline} · ${t.leans(lead.lean)}`
+        : t.verdict[lead.verdict];
+  const subline =
+    lead.verdict === "unrated"
+      ? target
+        ? t.unratedBecause(lead.reason ? translateMessage(lead.reason, ui) : t.notEnoughData)
+        : t.setTargetFirst
+      : fair
+        ? `${gapText(quote.rateIdr, fair.suggested, t, ui)}${prices.cpm.p50 !== null ? t.typicalCost(formatCpm(prices.cpm.p50, ui)) : ""}`
+        : "";
   const byId = new Map(posts.map((p, i) => [p.postId ?? `row-${i + 1}`, p]));
   const excludedRows = [
     ...reach.excluded.map((e) => ({ ...e, kept: false })),
-    ...reach.keptOutlierIds.map((id) => ({ id, reason: "outlier" as const, kept: true })),
+    ...reach.keptOutlierIds.map((id) => ({
+      id,
+      reason: "outlier" as const,
+      kept: true,
+    })),
   ];
 
   async function copy() {
@@ -93,27 +129,67 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
 
   return (
     <div aria-live="polite">
-      <section className="card" aria-labelledby="verdict-h">
-        <h2 id="verdict-h" className="section-title">
-          Verdict
+      <section className="card hero" aria-labelledby="verdict-h">
+        <div className={`hero-band v-${lead.verdict}`}>
+          <div className="hero-kicker">
+            <span>{leadSource}</span>
+            <span className="conf" title={t.confidenceNote[reach.confidence]}>
+              <Meter level={reach.confidence} />
+              {t.confidenceLevel[reach.confidence]}
+            </span>
+          </div>
+          <h2 id="verdict-h" className="hero-verdict">
+            <span className="dot" />
+            {headline}
+          </h2>
+          {subline && <p className="hero-line">{subline}</p>}
+        </div>
+        <div className="stats">
+          <div className="stat">
+            <div className="k">{t.quoted}</div>
+            <div className="v">{formatIdr(quote.rateIdr, ui)}</div>
+            <div className="s">
+              {deliverableLabel(quote.deliverable, ui)} · {PLATFORM_SHORT[quote.platform]}
+            </div>
+          </div>
+          <div className="stat">
+            <div className="k">{t.suggestedRate}</div>
+            <div className="v">{fair ? formatIdr(fair.suggested, ui) : "—"}</div>
+            <div className="s">{fair ? t.rangeOf(`Rp\u00a0${formatCount(fair.low)}`, formatCount(fair.high)) : t.needsBand}</div>
+          </div>
+          <div className="stat">
+            <div className="k">{t.expectedViews}</div>
+            <div className="v">{reach.views ? formatCount(reach.views.p50) : "—"}</div>
+            <div className="s">
+              {reach.views ? t.likelyRange(formatCount(reach.views.p25), formatCount(reach.views.p75)) : t.noUsablePosts}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="card" aria-labelledby="lenses-h">
+        <h2 id="lenses-h" className="section-title">
+          {t.threeLenses}
         </h2>
         <div className="lenses">
-          <LensCard name="Lens 1 · your target" result={result.lens1} sub={target ? `confidence: ${reach.confidence}` : "set a target CPM"} />
-          <LensCard name="Lens 2 · past deals" result={null} sub="coming soon" />
-          <LensCard name="Lens 3 · market" result={result.lens3} sub={market ? `confidence: ${reach.confidence}` : "no range set"} />
+          <LensCard t={t} name={t.lens1} result={result.lens1} sub={target ? t.confidenceShort[reach.confidence] : t.setTargetCpm} />
+          <LensCard t={t} name={t.lens2} result={null} sub={t.comingSoon} />
+          <LensCard t={t} name={t.lens3} result={result.lens3} sub={market ? t.confidenceShort[reach.confidence] : t.noRangeSet} />
         </div>
-        <p className="agreement">{agreement}</p>
-        <CpmStrip cpm={prices.cpm} target={target} market={market} />
-        {result.lens1.reason && target && <p className="note">Unrated because: {result.lens1.reason}.</p>}
+        <p className="agreement">
+          <span className={`dot ${rated.length > 1 && rated[0].verdict !== rated[1].verdict ? "warn-dot" : ""}`} />
+          {agreement}
+        </p>
+        <CpmStrip cpm={prices.cpm} target={target} market={market} t={t} lang={ui} />
       </section>
 
       {reco && (
         <section className="card" aria-labelledby="reco-h">
-          <div className="row" style={{ justifyContent: "space-between", marginBottom: 10 }}>
-            <h2 id="reco-h" className="section-title" style={{ margin: 0 }}>
-              {reco.kind === "accept" ? "Recommendation" : "Counteroffer"}
+          <div className="reco-head">
+            <h2 id="reco-h" className="section-title">
+              {reco.kind === "accept" ? t.recommendation : t.counteroffer}
             </h2>
-            <div className="seg" role="group" aria-label="Language" style={{ margin: 0 }}>
+            <div className="seg" role="group" aria-label={t.messageLang}>
               <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
                 EN
               </button>
@@ -123,10 +199,12 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
             </div>
           </div>
           <div className={`reco ${reco.kind}`}>
+            {reco.kind === "accept" && <CheckIcon size={18} />}
             <p>{reco.text}</p>
             {reco.kind === "counter" && (
-              <button type="button" className="btn primary" onClick={copy}>
-                {copied ? "Copied" : "Copy message"}
+              <button type="button" className={`btn ${copied ? "done" : "primary"}`} onClick={copy}>
+                {copied ? <CheckIcon /> : <CopyIcon />}
+                {copied ? t.copied : t.copy}
               </button>
             )}
           </div>
@@ -135,124 +213,122 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
 
       <section className="card" aria-labelledby="numbers-h">
         <h2 id="numbers-h" className="section-title">
-          The numbers
+          {t.numbers}
         </h2>
         <dl className="kv">
-          <dt>Expected views</dt>
+          {fair?.bandSource === "lens3" && (
+            <>
+              <dt>{t.fairRate}</dt>
+              <dd>{t.fromMarket}</dd>
+            </>
+          )}
+          <dt>{t.valueScore}</dt>
           <dd>
-            {reach.views ? (
-              <>
-                {formatCount(reach.views.p25)} – <b>{formatCount(reach.views.p50)}</b> – {formatCount(reach.views.p75)}
-              </>
-            ) : (
-              "—"
+            {orDash(
+              result.valueScore,
+              (v) =>
+                `${v.toLocaleString(ui === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${v >= 1 ? t.valueBetter : t.valueWorse}`,
             )}
           </dd>
-          <dt>Fair rate</dt>
-          <dd>
-            {result.fairRate ? (
-              <>
-                {formatIdr(result.fairRate.low)} – <b>{formatIdr(result.fairRate.suggested)}</b> – {formatIdr(result.fairRate.high)}
-                {result.fairRate.bandSource === "lens3" && <span className="note"> (from the market range)</span>}
-              </>
-            ) : (
-              "— (needs a target or market range)"
-            )}
-          </dd>
-          <dt>Value score</dt>
-          <dd>{orDash(result.valueScore, (v) => `${v.toFixed(2)} ${v >= 1 ? "(better than the middle of your range)" : "(worse than the middle of your range)"}`)}</dd>
-          <dt>Tier</dt>
-          <dd style={{ textTransform: "capitalize" }}>{result.tier}</dd>
-          <dt>Confidence</dt>
-          <dd>{CONFIDENCE_NOTE[reach.confidence]}</dd>
+          <dt>{t.tier}</dt>
+          <dd>{t.tiers[result.tier]}</dd>
+          <dt>{t.confidence}</dt>
+          <dd>{t.confidenceNote[reach.confidence]}</dd>
         </dl>
 
-        <table style={{ marginTop: 14 }}>
-          <caption className="sr-only">Implied prices</caption>
-          <thead>
-            <tr>
-              <th scope="col">Price</th>
-              <th scope="col">Best case</th>
-              <th scope="col">Typical</th>
-              <th scope="col">Worst case</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Per 1,000 views (CPM)</th>
-              <td>{orDash(prices.cpm.best, (v) => formatCpm(v))}</td>
-              <td>{orDash(prices.cpm.p50, (v) => formatCpm(v))}</td>
-              <td>{orDash(prices.cpm.worst, (v) => formatCpm(v))}</td>
-            </tr>
-            <tr>
-              <th scope="row">Per view (CPV)</th>
-              <td>{orDash(prices.cpv.best, (v) => formatSmallIdr(v))}</td>
-              <td>{orDash(prices.cpv.p50, (v) => formatSmallIdr(v))}</td>
-              <td>{orDash(prices.cpv.worst, (v) => formatSmallIdr(v))}</td>
-            </tr>
-            <tr>
-              <th scope="row">Per engagement (CPE)</th>
-              <td>{orDash(prices.cpe.best, (v) => formatSmallIdr(v))}</td>
-              <td>{orDash(prices.cpe.p50, (v) => formatSmallIdr(v))}</td>
-              <td>{orDash(prices.cpe.worst, (v) => formatSmallIdr(v))}</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="note">Best case uses the higher view estimate (P75), worst case the lower one (P25). Money is rounded for display.</p>
+        <div className="table-wrap">
+          <table>
+            <caption className="sr-only">{t.impliedPrices}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t.price}</th>
+                <th scope="col">{t.bestCase}</th>
+                <th scope="col">{t.legendTypical}</th>
+                <th scope="col">{t.worstCase}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{t.perCpm}</th>
+                <td>{orDash(prices.cpm.best, (v) => formatCpm(v, ui))}</td>
+                <td className="hl">{orDash(prices.cpm.p50, (v) => formatCpm(v, ui))}</td>
+                <td>{orDash(prices.cpm.worst, (v) => formatCpm(v, ui))}</td>
+              </tr>
+              <tr>
+                <th scope="row">{t.perCpv}</th>
+                <td>{orDash(prices.cpv.best, (v) => formatSmallIdr(v, ui))}</td>
+                <td className="hl">{orDash(prices.cpv.p50, (v) => formatSmallIdr(v, ui))}</td>
+                <td>{orDash(prices.cpv.worst, (v) => formatSmallIdr(v, ui))}</td>
+              </tr>
+              <tr>
+                <th scope="row">{t.perCpe}</th>
+                <td>{orDash(prices.cpe.best, (v) => formatSmallIdr(v, ui))}</td>
+                <td className="hl">{orDash(prices.cpe.p50, (v) => formatSmallIdr(v, ui))}</td>
+                <td>{orDash(prices.cpe.worst, (v) => formatSmallIdr(v, ui))}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="note">{t.casesNote}</p>
         {reach.factor !== 1 && (
           <p className="note">
-            Reach is multiplied by your branded factor ×{reach.factor}
-            <span className="assume">assumption</span>
+            {t.factorNote(reach.factor)}
+            <span className="assume">{t.assumption}</span>
           </p>
         )}
-        {reach.pool === "sponsored" && <p className="note">Using the creator&apos;s own sponsored posts (3 or more), so no branded factor is applied.</p>}
-        {reach.sponsoredRatioHint !== null && (
-          <p className="note">
-            Hint: this creator&apos;s sponsored posts get ×{reach.sponsoredRatioHint.toFixed(2)} the views of their normal posts.
-          </p>
-        )}
+        {reach.pool === "sponsored" && <p className="note">{t.sponsoredPool}</p>}
+        {reach.sponsoredRatioHint !== null && <p className="note">{t.sponsoredHint(reach.sponsoredRatioHint.toFixed(2))}</p>}
       </section>
 
       {reach.mode === "full" && (
         <section className="card" aria-labelledby="posts-h">
           <h2 id="posts-h" className="section-title">
-            Posts used: {reach.usedIds.length} · set aside: {reach.excluded.length}
+            {t.postsUsed(reach.usedIds.length, reach.excluded.length)}
           </h2>
+          {excludedRows.length > 0 && (
+            <p className="note" style={{ margin: "-6px 0 10px" }}>
+              {t.postsNote}
+            </p>
+          )}
           {excludedRows.length === 0 ? (
-            <p className="empty">Every post was used.</p>
+            <p className="empty">{t.allUsed}</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Post</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Views</th>
-                  <th scope="col">Reason</th>
-                </tr>
-              </thead>
-              <tbody>
-                {excludedRows.map((e) => {
-                  const p = byId.get(e.id);
-                  return (
-                    <tr key={`${e.id}-${e.reason}`}>
-                      <td>{e.id}</td>
-                      <td>{p?.postDate ?? "—"}</td>
-                      <td>{p ? formatCount(p.views) : "—"}</td>
-                      <td>
-                        {e.reason === "outlier" ? (
-                          <label style={{ display: "inline-flex", alignItems: "center", justifyContent: "flex-end", color: "inherit" }}>
-                            <input type="checkbox" checked={e.kept} onChange={() => onToggleOutlier(e.id)} />
-                            Outlier: use anyway
-                          </label>
-                        ) : (
-                          REASON_LABEL[e.reason]
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{t.post}</th>
+                    <th scope="col">{t.date}</th>
+                    <th scope="col">{t.views}</th>
+                    <th scope="col">{t.reason}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {excludedRows.map((e) => {
+                    const p = byId.get(e.id);
+                    return (
+                      <tr key={`${e.id}-${e.reason}`}>
+                        <td>{e.id}</td>
+                        <td>{p?.postDate ?? "—"}</td>
+                        <td>{p ? formatCount(p.views) : "—"}</td>
+                        <td>
+                          {e.reason === "outlier" ? (
+                            <label className="check">
+                              <input type="checkbox" checked={e.kept} onChange={() => onToggleOutlier(e.id)} />
+                              {t.useAnyway}
+                            </label>
+                          ) : (
+                            <span className={`pill${e.reason === "too_recent" || e.reason === "pinned" ? "" : " warn"}`}>
+                              {t.reasons[e.reason]}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </section>
       )}
