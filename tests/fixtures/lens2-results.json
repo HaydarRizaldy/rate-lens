@@ -1,0 +1,6703 @@
+[
+ {
+  "name": "l2-no-deals",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "no_deals",
+     "params": {},
+     "message": "no past deals"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": null,
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-4-peers-0",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 1693000,
+      "changePct": null
+     },
+     {
+      "period": "2026-02",
+      "rate": 1943500,
+      "changePct": 0.1479621972829297
+     }
+    ],
+    "latest": {
+     "period": "2026-02",
+     "rate": 1943500,
+     "changePct": 0.1479621972829297
+    },
+    "vsLatest": -0.18549009518909187,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-4-peers-1",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 1051000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 1138000,
+      "changePct": 0.08277830637488104
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 1138000,
+     "changePct": 0.08277830637488104
+    },
+    "vsLatest": -0.11423550087873457,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-4-peers-2",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 6033000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 6491000,
+      "changePct": 0.07591579645284274
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 6491000,
+     "changePct": 0.07591579645284274
+    },
+    "vsLatest": 0.20736404252041285,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-5-peers-0",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 5,
+    "p25": 5006000,
+    "p50": 7709000,
+    "p75": 8397000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 6170000,
+      "changePct": null
+     },
+     {
+      "period": "2025-12",
+      "rate": 5298000,
+      "changePct": -0.1413290113452188
+     }
+    ],
+    "latest": {
+     "period": "2025-12",
+     "rate": 5298000,
+     "changePct": -0.1413290113452188
+    },
+    "vsLatest": 0.2057380143450358,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "diskon",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-5-peers-1",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 51949000,
+    "p50": 52828000,
+    "p75": 52996000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 46222000,
+      "changePct": null
+     },
+     {
+      "period": "2026-08",
+      "rate": 45321000,
+      "changePct": -0.01949288217731815
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 45321000,
+     "changePct": -0.01949288217731815
+    },
+    "vsLatest": 0.908828137066702,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-5-peers-2",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 5,
+    "p25": 320000,
+    "p50": 415000,
+    "p75": 434000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 413000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 520000,
+      "changePct": 0.2590799031476998
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 520000,
+     "changePct": 0.2590799031476998
+    },
+    "vsLatest": -0.27692307692307694,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-6-peers-0",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 6,
+    "p25": 1263250,
+    "p50": 1452500,
+    "p75": 2178000
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-08",
+      "rate": 2464500,
+      "changePct": null
+     },
+     {
+      "period": "2026-12",
+      "rate": 2202000,
+      "changePct": -0.10651247717589774
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 2202000,
+     "changePct": -0.10651247717589774
+    },
+    "vsLatest": -0.08810172570390551,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-6-peers-1",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 6,
+    "p25": 4656250,
+    "p50": 5698500,
+    "p75": 6923750
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 5123000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 4646000,
+      "changePct": -0.09310950614874092
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 4646000,
+     "changePct": -0.09310950614874092
+    },
+    "vsLatest": 0.7544123977615154,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "bonus",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-exact-6-peers-2",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 6,
+    "p25": 36564500,
+    "p50": 50973500,
+    "p75": 57199250
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 34748000,
+      "changePct": null
+     },
+     {
+      "period": "2026-12",
+      "rate": 30584500,
+      "changePct": -0.11981984574651783
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 30584500,
+     "changePct": -0.11981984574651783
+    },
+    "vsLatest": -0.31635305465186614,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-6",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-no-creator-0",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-no-creator-1",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 6
+     },
+     "message": "not enough peers: 3 of 6"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "boost",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-no-creator-2",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 6,
+    "p25": 237000,
+    "p50": 276500,
+    "p75": 406750
+   },
+   "peerCount": 6,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-16",
+     "keyword": "ads",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-no-creator-3",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 6,
+    "p25": 3948000,
+    "p50": 5067000,
+    "p75": 5645250
+   },
+   "peerCount": 6,
+   "ownHistory": null,
+   "flagged": [],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-no-creator-4",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": null,
+   "flagged": [],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-no-creator-5",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 7,
+    "p25": 48285500,
+    "p50": 54174000,
+    "p75": 54811500
+   },
+   "peerCount": 7,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "promo",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-no-creator-6",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "tambahan",
+     "kept": true
+    },
+    {
+     "id": "deal-3",
+     "keyword": "paket",
+     "kept": true
+    },
+    {
+     "id": "deal-11",
+     "keyword": "discount",
+     "kept": true
+    },
+    {
+     "id": "deal-19",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-no-creator-7",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-11",
+     "keyword": "kunjungan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-own-only-0",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 5
+     },
+     "message": "not enough peers: 0 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 14107000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 13035000,
+      "changePct": -0.07599064294321967
+     },
+     {
+      "period": "2026-10",
+      "rate": 12181000,
+      "changePct": -0.06551591868047568
+     },
+     {
+      "period": "2026-11",
+      "rate": 12923000,
+      "changePct": 0.06091453903620403
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 12923000,
+     "changePct": 0.06091453903620403
+    },
+    "vsLatest": 0.2842993113054244,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-8",
+     "keyword": "diskon",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-own-only-1",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 5
+     },
+     "message": "not enough peers: 0 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 1926000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2025-11",
+     "rate": 1926000,
+     "changePct": null
+    },
+    "vsLatest": 0.7533748701973002,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-own-only-2",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 5
+     },
+     "message": "not enough peers: 0 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-07",
+      "rate": 577500,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 577500,
+     "changePct": null
+    },
+    "vsLatest": 0.3974025974025974,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-own-only-3",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 5
+     },
+     "message": "not enough peers: 0 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 12562000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 17474000,
+      "changePct": 0.3910205381308709
+     },
+     {
+      "period": "2026-12",
+      "rate": 14917000,
+      "changePct": -0.14633169280073255
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 14917000,
+     "changePct": -0.14633169280073255
+    },
+    "vsLatest": 0.011932694241469477,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "visit",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-own-only-4",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 5
+     },
+     "message": "not enough peers: 0 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-07",
+      "rate": 561000,
+      "changePct": null
+     },
+     {
+      "period": "2026-08",
+      "rate": 521000,
+      "changePct": -0.071301247771836
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 521000,
+     "changePct": -0.071301247771836
+    },
+    "vsLatest": 0.43953934740882916,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-own-only-5",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 5
+     },
+     "message": "not enough peers: 0 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-08",
+      "rate": 6749000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 6749000,
+     "changePct": null
+    },
+    "vsLatest": 0.9555489702178102,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-6",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r000",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "package",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r001",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 43106000,
+    "p50": 45763000,
+    "p75": 46772000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 67175000,
+      "changePct": null
+     },
+     {
+      "period": "2026-11",
+      "rate": 68093000,
+      "changePct": 0.013665798288053699
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 68093000,
+     "changePct": 0.013665798288053699
+    },
+    "vsLatest": 1.1006711409395975,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-13",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "package",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r002",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 5,
+    "p25": 4181000,
+    "p50": 5428000,
+    "p75": 7750000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 11188000,
+      "changePct": null
+     },
+     {
+      "period": "2026-09",
+      "rate": 10961000,
+      "changePct": -0.020289595995709675
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 10961000,
+     "changePct": -0.020289595995709675
+    },
+    "vsLatest": 0.31767174527871544,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-8",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-10",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-18",
+     "keyword": "ads",
+     "kept": true
+    },
+    {
+     "id": "deal-23",
+     "keyword": "visit",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r003",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 19143500,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 15416000,
+      "changePct": -0.19471361036383106
+     },
+     {
+      "period": "2026-07",
+      "rate": 21202000,
+      "changePct": 0.3753243383497664
+     },
+     {
+      "period": "2026-09",
+      "rate": 22306000,
+      "changePct": 0.05207055938119054
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 22306000,
+     "changePct": 0.05207055938119054
+    },
+    "vsLatest": 0.8993992647718103,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-4",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-17",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-25",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r004",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 20381000,
+      "changePct": null
+     },
+     {
+      "period": "2026-10",
+      "rate": 27627000,
+      "changePct": 0.3555272067121338
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 27627000,
+     "changePct": 0.3555272067121338
+    },
+    "vsLatest": 0.4505737141202446,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-25",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-34",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-35",
+     "keyword": "boost",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r005",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 3
+     },
+     "message": "not enough peers: 2 of 3"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 1580000,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 1638000,
+      "changePct": 0.036708860759493644
+     },
+     {
+      "period": "2026-06",
+      "rate": 1688000,
+      "changePct": 0.030525030525030417
+     },
+     {
+      "period": "2026-11",
+      "rate": 1730000,
+      "changePct": 0.024881516587677677
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 1730000,
+     "changePct": 0.024881516587677677
+    },
+    "vsLatest": -0.361271676300578,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-13",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-23",
+     "keyword": "tambahan",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r006",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 27383000,
+    "p50": 28017000,
+    "p75": 30482000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 52385000,
+      "changePct": null
+     },
+     {
+      "period": "2026-01",
+      "rate": 41710000,
+      "changePct": -0.20377970793165978
+     },
+     {
+      "period": "2026-11",
+      "rate": 55090000,
+      "changePct": 0.32078638216255095
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 55090000,
+     "changePct": 0.32078638216255095
+    },
+    "vsLatest": 1.255400254129606,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "ads",
+     "kept": true
+    },
+    {
+     "id": "deal-5",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-7",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "visit",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r007",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 1688000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 2204000,
+      "changePct": 0.3056872037914693
+     },
+     {
+      "period": "2026-09",
+      "rate": 3019000,
+      "changePct": 0.3697822141560798
+     },
+     {
+      "period": "2026-11",
+      "rate": 3670000,
+      "changePct": 0.2156343159986751
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 3670000,
+     "changePct": 0.2156343159986751
+    },
+    "vsLatest": 0.9032697547683923,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-15",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-20",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-22",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-24",
+     "keyword": "visit",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r008",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-4",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "diskon",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r009",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-07",
+      "rate": 14780000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 14780000,
+     "changePct": null
+    },
+    "vsLatest": -0.09411366711772662,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "boost",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r010",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 7,
+    "p25": 837500,
+    "p50": 1046000,
+    "p75": 1722000
+   },
+   "peerCount": 7,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "paket",
+     "kept": true
+    },
+    {
+     "id": "deal-13",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-29",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-31",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-35",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-36",
+     "keyword": "diskon",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r011",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 33944500,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 27817500,
+      "changePct": -0.18050052291240115
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 27817500,
+     "changePct": -0.18050052291240115
+    },
+    "vsLatest": 0.10570683921991542,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 5
+  }
+ },
+ {
+  "name": "l2-r012",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-10",
+      "rate": 18428500,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 18428500,
+     "changePct": null
+    },
+    "vsLatest": 0.01869387090647634,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-6",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "kunjungan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r013",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 5,
+    "p25": 11564000,
+    "p50": 12095000,
+    "p75": 12300000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 10664000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 8890000,
+      "changePct": -0.16635408852213052
+     },
+     {
+      "period": "2026-11",
+      "rate": 11036000,
+      "changePct": 0.24139482564679415
+     },
+     {
+      "period": "2026-12",
+      "rate": 11196500,
+      "changePct": 0.014543312794490726
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 11196500,
+     "changePct": 0.014543312794490726
+    },
+    "vsLatest": 0.08882239985709828,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-17",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-22",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-32",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-38",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r014",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 7,
+    "p25": 34637000,
+    "p50": 45687000,
+    "p75": 46803000
+   },
+   "peerCount": 7,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-11",
+     "keyword": "promo",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r015",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 7,
+    "p25": 840000,
+    "p50": 1354000,
+    "p75": 2086500
+   },
+   "peerCount": 7,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-9",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r016",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 0,
+      "needed": 6
+     },
+     "message": "not enough peers: 0 of 6"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 0,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 260500,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 260500,
+     "changePct": null
+    },
+    "vsLatest": 1.103646833013436,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-6",
+     "keyword": "boost",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r017",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 18113500,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-04",
+     "rate": 18113500,
+     "changePct": null
+    },
+    "vsLatest": 0.9760399701879814,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-5",
+     "keyword": "discount",
+     "kept": true
+    },
+    {
+     "id": "deal-15",
+     "keyword": "kunjungan",
+     "kept": true
+    },
+    {
+     "id": "deal-26",
+     "keyword": "diskon",
+     "kept": true
+    },
+    {
+     "id": "deal-30",
+     "keyword": "paket",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 5
+  }
+ },
+ {
+  "name": "l2-r018",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 15010000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 15292000,
+      "changePct": 0.018787475016655453
+     },
+     {
+      "period": "2026-07",
+      "rate": 15947000,
+      "changePct": 0.04283285377975421
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 15947000,
+     "changePct": 0.04283285377975421
+    },
+    "vsLatest": 2.9674546936727912,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-5",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "extra",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r019",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 9,
+    "p25": 6171000,
+    "p50": 7126000,
+    "p75": 7973000
+   },
+   "peerCount": 9,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-07",
+      "rate": 7663000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 7663000,
+     "changePct": null
+    },
+    "vsLatest": 0.7106877202140154,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-8",
+     "keyword": "promo",
+     "kept": true
+    },
+    {
+     "id": "deal-10",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-16",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-30",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-41",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r020",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 6,
+    "p25": 8687500,
+    "p50": 11293000,
+    "p75": 15937750
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-10",
+      "rate": 15350000,
+      "changePct": null
+     },
+     {
+      "period": "2026-11",
+      "rate": 18385000,
+      "changePct": 0.1977198697068403
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 18385000,
+     "changePct": 0.1977198697068403
+    },
+    "vsLatest": -0.10144139243948869,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-6",
+     "keyword": "promo",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r021",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-8",
+     "keyword": "kunjungan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r022",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 42625000,
+    "p50": 49910000,
+    "p75": 58477000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-08",
+      "rate": 62453000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 62453000,
+     "changePct": null
+    },
+    "vsLatest": -0.5246185131218677,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-20",
+     "keyword": "boost",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r023",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 11,
+    "p25": 1117500,
+    "p50": 1517000,
+    "p75": 1848000
+   },
+   "peerCount": 11,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 1843000,
+      "changePct": null
+     },
+     {
+      "period": "2026-09",
+      "rate": 2740000,
+      "changePct": 0.4867064568638091
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 2740000,
+     "changePct": 0.4867064568638091
+    },
+    "vsLatest": 0.178102189781022,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-8",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-9",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "paket",
+     "kept": true
+    },
+    {
+     "id": "deal-11",
+     "keyword": "discount",
+     "kept": true
+    },
+    {
+     "id": "deal-15",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-17",
+     "keyword": "kunjungan",
+     "kept": true
+    },
+    {
+     "id": "deal-22",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-26",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-30",
+     "keyword": "diskon",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r024",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 7,
+    "p25": 40427500,
+    "p50": 44500000,
+    "p75": 51274500
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 63845000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 56053000,
+      "changePct": -0.12204557913697234
+     },
+     {
+      "period": "2026-09",
+      "rate": 84832000,
+      "changePct": 0.5134247943910228
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 84832000,
+     "changePct": 0.5134247943910228
+    },
+    "vsLatest": 0.8960298000754432,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-22",
+     "keyword": "discount",
+     "kept": true
+    },
+    {
+     "id": "deal-24",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-32",
+     "keyword": "paket",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r025",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 1,
+      "needed": 5
+     },
+     "message": "not enough peers: 1 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 1,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 561000,
+      "changePct": null
+     },
+     {
+      "period": "2026-09",
+      "rate": 532000,
+      "changePct": -0.05169340463458105
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 532000,
+     "changePct": -0.05169340463458105
+    },
+    "vsLatest": 0.7669172932330828,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-3",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "bonus",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r026",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 1076000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-04",
+     "rate": 1076000,
+     "changePct": null
+    },
+    "vsLatest": 3.339219330855019,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r027",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 7,
+    "p25": 334500,
+    "p50": 381500,
+    "p75": 409500
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-05",
+      "rate": 251000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 251000,
+     "changePct": null
+    },
+    "vsLatest": 0.250996015936255,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r028",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 7,
+    "p25": 31834500,
+    "p50": 42676000,
+    "p75": 48347000
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 57605000,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 60310000,
+      "changePct": 0.046957729363770406
+     },
+     {
+      "period": "2026-09",
+      "rate": 59752000,
+      "changePct": -0.00925219698225832
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 59752000,
+     "changePct": -0.00925219698225832
+    },
+    "vsLatest": -0.10839804525371532,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-8",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "bonus",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r029",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 7,
+    "p25": 15249000,
+    "p50": 16441000,
+    "p75": 22604500
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 13079000,
+      "changePct": null
+     },
+     {
+      "period": "2026-10",
+      "rate": 12798000,
+      "changePct": -0.021484822998700248
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 12798000,
+     "changePct": -0.021484822998700248
+    },
+    "vsLatest": 0.9445225816533833,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-24",
+     "keyword": "paket",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r030",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "discount",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r031",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 61396000,
+      "changePct": null
+     },
+     {
+      "period": "2026-08",
+      "rate": 107774000,
+      "changePct": 0.7553912306990684
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 107774000,
+     "changePct": 0.7553912306990684
+    },
+    "vsLatest": -0.09101453040622043,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "paket",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r032",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 4403000,
+      "changePct": null
+     },
+     {
+      "period": "2026-11",
+      "rate": 4955000,
+      "changePct": 0.12536906654553714
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 4955000,
+     "changePct": 0.12536906654553714
+    },
+    "vsLatest": 0.36770938446014134,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-8",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "bonus",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r033",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 1777000,
+      "changePct": null
+     },
+     {
+      "period": "2026-11",
+      "rate": 1460500,
+      "changePct": -0.1781091727630838
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 1460500,
+     "changePct": -0.1781091727630838
+    },
+    "vsLatest": 0.5350907223553578,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "paket",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r034",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 5,
+    "p25": 289000,
+    "p50": 293000,
+    "p75": 380000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 359500,
+      "changePct": null
+     },
+     {
+      "period": "2026-04",
+      "rate": 425000,
+      "changePct": 0.18219749652294848
+     },
+     {
+      "period": "2026-07",
+      "rate": 353000,
+      "changePct": -0.16941176470588237
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 353000,
+     "changePct": -0.16941176470588237
+    },
+    "vsLatest": 0.6090651558073654,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-8",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-28",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "package",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 5
+  }
+ },
+ {
+  "name": "l2-r035",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 343000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 352000,
+      "changePct": 0.026239067055393583
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 352000,
+     "changePct": 0.026239067055393583
+    },
+    "vsLatest": -0.5142045454545454,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-24",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "bonus",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r036",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 6
+     },
+     "message": "not enough peers: 3 of 6"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r037",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 8,
+    "p25": 1174500,
+    "p50": 1275000,
+    "p75": 1721250
+   },
+   "peerCount": 8,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-20",
+     "keyword": "bundle",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r038",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 6,
+    "p25": 1528000,
+    "p50": 1780500,
+    "p75": 1927250
+   },
+   "peerCount": 6,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r039",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 36347000,
+      "changePct": null
+     },
+     {
+      "period": "2026-09",
+      "rate": 30207000,
+      "changePct": -0.16892728423253633
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 30207000,
+     "changePct": -0.16892728423253633
+    },
+    "vsLatest": 1.8069321680405204,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "discount",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r040",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 5,
+    "p25": 6143000,
+    "p50": 7137000,
+    "p75": 7513000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 4503000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-03",
+     "rate": 4503000,
+     "changePct": null
+    },
+    "vsLatest": 0.909171663335554,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-24",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-27",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r041",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 1,
+      "needed": 6
+     },
+     "message": "not enough peers: 1 of 6"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 1,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 47423500,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-04",
+     "rate": 47423500,
+     "changePct": null
+    },
+    "vsLatest": -0.47964616698472273,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-5",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-22",
+     "keyword": "kunjungan",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r042",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 396000,
+      "changePct": null
+     },
+     {
+      "period": "2026-02",
+      "rate": 334000,
+      "changePct": -0.15656565656565657
+     },
+     {
+      "period": "2026-05",
+      "rate": 446500,
+      "changePct": 0.3368263473053892
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 446500,
+     "changePct": 0.3368263473053892
+    },
+    "vsLatest": -0.4535274356103024,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-19",
+     "keyword": "discount",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r043",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 2020000,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 1580000,
+      "changePct": -0.2178217821782178
+     },
+     {
+      "period": "2026-04",
+      "rate": 1478000,
+      "changePct": -0.06455696202531647
+     }
+    ],
+    "latest": {
+     "period": "2026-04",
+     "rate": 1478000,
+     "changePct": -0.06455696202531647
+    },
+    "vsLatest": 1.5906630581867387,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r044",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 1,
+      "needed": 5
+     },
+     "message": "not enough peers: 1 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 1,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 45367000,
+      "changePct": null
+     },
+     {
+      "period": "2026-02",
+      "rate": 42467000,
+      "changePct": -0.06392311592126432
+     },
+     {
+      "period": "2026-04",
+      "rate": 34406000,
+      "changePct": -0.18981797631101793
+     }
+    ],
+    "latest": {
+     "period": "2026-04",
+     "rate": 34406000,
+     "changePct": -0.18981797631101793
+    },
+    "vsLatest": -0.3652560599895367,
+    "flag": "below"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r045",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 10,
+    "p25": 262000,
+    "p50": 324000,
+    "p75": 374000
+   },
+   "peerCount": 10,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-05",
+      "rate": 288000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 288000,
+     "changePct": null
+    },
+    "vsLatest": -0.4965277777777778,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-25",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-28",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-32",
+     "keyword": "package",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r046",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 5,
+    "p25": 282000,
+    "p50": 352000,
+    "p75": 435000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 233000,
+      "changePct": null
+     },
+     {
+      "period": "2026-04",
+      "rate": 222000,
+      "changePct": -0.047210300429184504
+     },
+     {
+      "period": "2026-10",
+      "rate": 269000,
+      "changePct": 0.21171171171171177
+     },
+     {
+      "period": "2026-11",
+      "rate": 234000,
+      "changePct": -0.13011152416356875
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 234000,
+     "changePct": -0.13011152416356875
+    },
+    "vsLatest": 4.978632478632479,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-13",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-22",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-25",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "paket",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r047",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 5,
+    "p25": 8759000,
+    "p50": 14289000,
+    "p75": 15372000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 8209000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-03",
+     "rate": 8209000,
+     "changePct": null
+    },
+    "vsLatest": 0.9533438908515044,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-7",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-24",
+     "keyword": "diskon",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r048",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 48227000,
+    "p50": 48370000,
+    "p75": 58401000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 60684000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 64028000,
+      "changePct": 0.05510513479665158
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 64028000,
+     "changePct": 0.05510513479665158
+    },
+    "vsLatest": 0.6347847816580245,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-12",
+     "keyword": "diskon",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r049",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 7,
+    "p25": 9634000,
+    "p50": 14993000,
+    "p75": 16288000
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 17552000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 18895000,
+      "changePct": 0.07651549680948033
+     },
+     {
+      "period": "2026-09",
+      "rate": 17744000,
+      "changePct": -0.0609155861338978
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 17744000,
+     "changePct": -0.0609155861338978
+    },
+    "vsLatest": -0.23365644724977452,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-12",
+     "keyword": "boost",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r050",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 7,
+    "p25": 1085500,
+    "p50": 1278000,
+    "p75": 1773500
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 1650000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 2136000,
+      "changePct": 0.29454545454545444
+     },
+     {
+      "period": "2026-08",
+      "rate": 2007000,
+      "changePct": -0.0603932584269663
+     },
+     {
+      "period": "2026-10",
+      "rate": 2295000,
+      "changePct": 0.1434977578475336
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 2295000,
+     "changePct": 0.1434977578475336
+    },
+    "vsLatest": 0.43572984749455346,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-9",
+     "keyword": "ads",
+     "kept": true
+    },
+    {
+     "id": "deal-24",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-27",
+     "keyword": "visit",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r051",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "diskon",
+     "kept": true
+    },
+    {
+     "id": "deal-24",
+     "keyword": "paket",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r052",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 35624000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 44165000,
+      "changePct": 0.23975409836065564
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 44165000,
+     "changePct": 0.23975409836065564
+    },
+    "vsLatest": 0.06228914298652777,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "paket",
+     "kept": true
+    },
+    {
+     "id": "deal-2",
+     "keyword": "package",
+     "kept": true
+    },
+    {
+     "id": "deal-4",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-6",
+     "keyword": "tambahan",
+     "kept": true
+    },
+    {
+     "id": "deal-13",
+     "keyword": "discount",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r053",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 39557000,
+    "p50": 48012500,
+    "p75": 57279000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 40722500,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 50029000,
+      "changePct": 0.22853459389772235
+     },
+     {
+      "period": "2026-10",
+      "rate": 57892000,
+      "changePct": 0.15716884207159842
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 57892000,
+     "changePct": 0.15716884207159842
+    },
+    "vsLatest": -0.3006287569957853,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-19",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-30",
+     "keyword": "ads",
+     "kept": true
+    },
+    {
+     "id": "deal-33",
+     "keyword": "promo",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r054",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 11470000,
+      "changePct": null
+     },
+     {
+      "period": "2026-08",
+      "rate": 8870000,
+      "changePct": -0.22667829119442018
+     },
+     {
+      "period": "2026-11",
+      "rate": 10037000,
+      "changePct": 0.13156708004509587
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 10037000,
+     "changePct": 0.13156708004509587
+    },
+    "vsLatest": 0.6804822158015342,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r055",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 7,
+    "p25": 245000,
+    "p50": 286000,
+    "p75": 361500
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-06",
+      "rate": 382000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 382000,
+     "changePct": null
+    },
+    "vsLatest": 0.38219895287958106,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-8",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-25",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-35",
+     "keyword": "discount",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r056",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 5,
+    "p25": 1120000,
+    "p50": 1316000,
+    "p75": 1603000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 1773000,
+      "changePct": null
+     },
+     {
+      "period": "2026-02",
+      "rate": 2064000,
+      "changePct": 0.16412859560067683
+     },
+     {
+      "period": "2026-11",
+      "rate": 2079000,
+      "changePct": 0.007267441860465018
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 2079000,
+     "changePct": 0.007267441860465018
+    },
+    "vsLatest": -0.30639730639730645,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-17",
+     "keyword": "bundle",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r057",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 6851000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 6805000,
+      "changePct": -0.006714348270325465
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 6805000,
+     "changePct": -0.006714348270325465
+    },
+    "vsLatest": 1.1941219691403382,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-16",
+     "keyword": "diskon",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r058",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 8,
+    "p25": 1079750,
+    "p50": 1662000,
+    "p75": 1809000
+   },
+   "peerCount": 8,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 2288000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-02",
+     "rate": 2288000,
+     "changePct": null
+    },
+    "vsLatest": 0.853583916083916,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-3",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "promo",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r059",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 13877000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 17415000,
+      "changePct": 0.2549542408301506
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 17415000,
+     "changePct": 0.2549542408301506
+    },
+    "vsLatest": 0.972093023255814,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "discount",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r060",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 16833500,
+      "changePct": null
+     },
+     {
+      "period": "2026-10",
+      "rate": 19692000,
+      "changePct": 0.16981019989901092
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 19692000,
+     "changePct": 0.16981019989901092
+    },
+    "vsLatest": 0.07053625837903721,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-12",
+     "keyword": "bonus",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r061",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 1408000,
+      "changePct": null
+     },
+     {
+      "period": "2026-01",
+      "rate": 1193000,
+      "changePct": -0.15269886363636365
+     },
+     {
+      "period": "2026-03",
+      "rate": 1237500,
+      "changePct": 0.03730092204526403
+     },
+     {
+      "period": "2026-08",
+      "rate": 1354000,
+      "changePct": 0.09414141414141408
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 1354000,
+     "changePct": 0.09414141414141408
+    },
+    "vsLatest": 0.759970457902511,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-7",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-22",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-33",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-36",
+     "keyword": "extra",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r062",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 5,
+    "p25": 4461000,
+    "p50": 4989000,
+    "p75": 5889000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 3491000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 3549500,
+      "changePct": 0.016757376109997058
+     },
+     {
+      "period": "2026-11",
+      "rate": 3249000,
+      "changePct": -0.08465981124101984
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 3249000,
+     "changePct": -0.08465981124101984
+    },
+    "vsLatest": 0.26192674669128957,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-24",
+     "keyword": "kunjungan",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r063",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 8,
+    "p25": 294500,
+    "p50": 324500,
+    "p75": 405125
+   },
+   "peerCount": 8,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 352000,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 296000,
+      "changePct": -0.15909090909090906
+     },
+     {
+      "period": "2026-08",
+      "rate": 280000,
+      "changePct": -0.05405405405405406
+     },
+     {
+      "period": "2026-11",
+      "rate": 224000,
+      "changePct": -0.19999999999999996
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 224000,
+     "changePct": -0.19999999999999996
+    },
+    "vsLatest": 0.6517857142857142,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-8",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-22",
+     "keyword": "promo",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r064",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 7,
+    "p25": 5333000,
+    "p50": 6833000,
+    "p75": 7939000
+   },
+   "peerCount": 7,
+   "ownHistory": null,
+   "flagged": [],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r065",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 6,
+    "p25": 16028250,
+    "p50": 19332000,
+    "p75": 20242500
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-08",
+      "rate": 10140000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 10140000,
+     "changePct": null
+    },
+    "vsLatest": 0.14132149901380675,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-17",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "extra",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r066",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 1,
+      "needed": 5
+     },
+     "message": "not enough peers: 1 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 1,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 8401000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 10567000,
+      "changePct": 0.2578264492322342
+     },
+     {
+      "period": "2026-09",
+      "rate": 10327000,
+      "changePct": -0.022712217280212
+     }
+    ],
+    "latest": {
+     "period": "2026-09",
+     "rate": 10327000,
+     "changePct": -0.022712217280212
+    },
+    "vsLatest": 0.9732739420935412,
+    "flag": "above"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r067",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-7",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-12",
+     "keyword": "tambahan",
+     "kept": true
+    },
+    {
+     "id": "deal-13",
+     "keyword": "bonus",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r068",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 1,
+      "needed": 5
+     },
+     "message": "not enough peers: 1 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 1,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-08",
+      "rate": 8152000,
+      "changePct": null
+     },
+     {
+      "period": "2026-10",
+      "rate": 9047000,
+      "changePct": 0.10978900883218845
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 9047000,
+     "changePct": 0.10978900883218845
+    },
+    "vsLatest": 0.8389521388305516,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-3",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-4",
+     "keyword": "package",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r069",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 7,
+    "p25": 308000,
+    "p50": 322000,
+    "p75": 337250
+   },
+   "peerCount": 7,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-05",
+      "rate": 245000,
+      "changePct": null
+     },
+     {
+      "period": "2026-06",
+      "rate": 185000,
+      "changePct": -0.24489795918367352
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 185000,
+     "changePct": -0.24489795918367352
+    },
+    "vsLatest": -0.010810810810810811,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-20",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-25",
+     "keyword": "paket",
+     "kept": true
+    },
+    {
+     "id": "deal-46",
+     "keyword": "boost",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r070",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-4",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-14",
+     "keyword": "bonus",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r071",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 5,
+    "p25": 13505000,
+    "p50": 15211000,
+    "p75": 16563000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 26662000,
+      "changePct": null
+     },
+     {
+      "period": "2026-09",
+      "rate": 23856000,
+      "changePct": -0.10524341759807965
+     },
+     {
+      "period": "2026-10",
+      "rate": 22389000,
+      "changePct": -0.061493963782696226
+     }
+    ],
+    "latest": {
+     "period": "2026-10",
+     "rate": 22389000,
+     "changePct": -0.061493963782696226
+    },
+    "vsLatest": 0.4911787038277726,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-14",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-15",
+     "keyword": "paket",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r072",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 3,
+    "p25": 1773500,
+    "p50": 1858000,
+    "p75": 1926500
+   },
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 1793000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 2324000,
+      "changePct": 0.2961517010596766
+     }
+    ],
+    "latest": {
+     "period": "2026-05",
+     "rate": 2324000,
+     "changePct": 0.2961517010596766
+    },
+    "vsLatest": 0.46299483648881234,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-8",
+     "keyword": "package",
+     "kept": true
+    },
+    {
+     "id": "deal-10",
+     "keyword": "kunjungan",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r073",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 6,
+    "p25": 10865750,
+    "p50": 13276000,
+    "p75": 17782500
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-05",
+      "rate": 9222000,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 10566000,
+      "changePct": 0.1457384515289526
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 10566000,
+     "changePct": 0.1457384515289526
+    },
+    "vsLatest": 0.5399394283551013,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-9",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-20",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r074",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 63102000,
+      "changePct": null
+     },
+     {
+      "period": "2026-11",
+      "rate": 81556500,
+      "changePct": 0.29245507273937443
+     },
+     {
+      "period": "2026-12",
+      "rate": 98523000,
+      "changePct": 0.20803369443269393
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 98523000,
+     "changePct": 0.20803369443269393
+    },
+    "vsLatest": 0.6597444251596074,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-10",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-17",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r075",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 6,
+    "p25": 991000,
+    "p50": 1468500,
+    "p75": 1557500
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-02",
+      "rate": 1329000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 1659000,
+      "changePct": 0.24830699774266374
+     },
+     {
+      "period": "2026-06",
+      "rate": 1969500,
+      "changePct": 0.18716094032549724
+     }
+    ],
+    "latest": {
+     "period": "2026-06",
+     "rate": 1969500,
+     "changePct": 0.18716094032549724
+    },
+    "vsLatest": 0.6780908860116781,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-1",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-32",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-37",
+     "keyword": "extra",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 4
+  }
+ },
+ {
+  "name": "l2-r076",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "micro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 1488000,
+      "changePct": null
+     },
+     {
+      "period": "2026-02",
+      "rate": 2169000,
+      "changePct": 0.45766129032258074
+     },
+     {
+      "period": "2026-11",
+      "rate": 1985000,
+      "changePct": -0.0848317196864915
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 1985000,
+     "changePct": -0.0848317196864915
+    },
+    "vsLatest": -0.4801007556675063,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r077",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 40429000,
+    "p50": 52024000,
+    "p75": 60292000
+   },
+   "peerCount": 5,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-8",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "boost",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r078",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 1,
+      "needed": 5
+     },
+     "message": "not enough peers: 1 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 1,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 361000,
+      "changePct": null
+     },
+     {
+      "period": "2026-12",
+      "rate": 507000,
+      "changePct": 0.40443213296398883
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 507000,
+     "changePct": 0.40443213296398883
+    },
+    "vsLatest": 0.9980276134122288,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-3",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "promo",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r079",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "micro",
+   "peers": {
+    "count": 8,
+    "p25": 879500,
+    "p50": 980750,
+    "p75": 1378500
+   },
+   "peerCount": 8,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 1785500,
+      "changePct": null
+     },
+     {
+      "period": "2026-01",
+      "rate": 2336000,
+      "changePct": 0.30831699803976487
+     },
+     {
+      "period": "2026-08",
+      "rate": 2965000,
+      "changePct": 0.2692636986301369
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 2965000,
+     "changePct": 0.2692636986301369
+    },
+    "vsLatest": 0.11602023608768963,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-8",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-15",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-17",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-28",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-36",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-42",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-47",
+     "keyword": "visit",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r080",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "macro",
+   "peers": {
+    "count": 6,
+    "p25": 15873750,
+    "p50": 18097750,
+    "p75": 19689125
+   },
+   "peerCount": 6,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 24132000,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 27315000,
+      "changePct": 0.1318995524614619
+     },
+     {
+      "period": "2026-06",
+      "rate": 23193000,
+      "changePct": -0.1509060955518946
+     },
+     {
+      "period": "2026-12",
+      "rate": 21288000,
+      "changePct": -0.0821368516362696
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 21288000,
+     "changePct": -0.0821368516362696
+    },
+    "vsLatest": 0.6463735437805336,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-7",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-36",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-46",
+     "keyword": "kunjungan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 5
+  }
+ },
+ {
+  "name": "l2-r081",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 21276000,
+    "p50": 39316000,
+    "p75": 43617000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 51692000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2025-12",
+     "rate": 51692000,
+     "changePct": null
+    },
+    "vsLatest": 0.09109726843612154,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r082",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "underpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "nano",
+   "peers": {
+    "count": 8,
+    "p25": 321250,
+    "p50": 357000,
+    "p75": 403250
+   },
+   "peerCount": 8,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-11",
+      "rate": 184000,
+      "changePct": null
+     },
+     {
+      "period": "2025-12",
+      "rate": 182000,
+      "changePct": -0.010869565217391353
+     },
+     {
+      "period": "2026-12",
+      "rate": 181000,
+      "changePct": -0.005494505494505475
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 181000,
+     "changePct": -0.005494505494505475
+    },
+    "vsLatest": -0.011049723756906049,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-14",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-26",
+     "keyword": "kunjungan",
+     "kept": true
+    },
+    {
+     "id": "deal-29",
+     "keyword": "package",
+     "kept": true
+    },
+    {
+     "id": "deal-31",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-33",
+     "keyword": "extra",
+     "kept": true
+    },
+    {
+     "id": "deal-39",
+     "keyword": "package",
+     "kept": true
+    },
+    {
+     "id": "deal-41",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-44",
+     "keyword": "extra",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r083",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "mid",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 6690000,
+      "changePct": null
+     },
+     {
+      "period": "2026-09",
+      "rate": 8857000,
+      "changePct": 0.3239162929745889
+     },
+     {
+      "period": "2026-10",
+      "rate": 8251000,
+      "changePct": -0.06842045839449018
+     },
+     {
+      "period": "2026-11",
+      "rate": 9425000,
+      "changePct": 0.14228578354138888
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 9425000,
+     "changePct": 0.14228578354138888
+    },
+    "vsLatest": -0.17305039787798404,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r084",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 7,
+    "p25": 42112000,
+    "p50": 50149000,
+    "p75": 52745000
+   },
+   "peerCount": 7,
+   "ownHistory": null,
+   "flagged": [],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r085",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "bonus",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r086",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 31581000,
+      "changePct": null
+     },
+     {
+      "period": "2026-03",
+      "rate": 34967000,
+      "changePct": 0.10721636426965575
+     },
+     {
+      "period": "2026-08",
+      "rate": 38336000,
+      "changePct": 0.0963479852432294
+     },
+     {
+      "period": "2026-11",
+      "rate": 53096500,
+      "changePct": 0.3850297370617697
+     }
+    ],
+    "latest": {
+     "period": "2026-11",
+     "rate": 53096500,
+     "changePct": 0.3850297370617697
+    },
+    "vsLatest": 0.4812652434717919,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "tambahan",
+     "kept": true
+    },
+    {
+     "id": "deal-9",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-15",
+     "keyword": "bundle",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "tambahan",
+     "kept": true
+    },
+    {
+     "id": "deal-23",
+     "keyword": "paket",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ },
+ {
+  "name": "l2-r087",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 4,
+      "needed": 5
+     },
+     "message": "not enough peers: 4 of 5"
+    }
+   },
+   "tier": "macro",
+   "peers": null,
+   "peerCount": 4,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 12006000,
+      "changePct": null
+     },
+     {
+      "period": "2026-05",
+      "rate": 9642000,
+      "changePct": -0.19690154922538727
+     },
+     {
+      "period": "2026-07",
+      "rate": 9030500,
+      "changePct": -0.06342045218834269
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 9030500,
+     "changePct": -0.06342045218834269
+    },
+    "vsLatest": -0.378218260339959,
+    "flag": "below"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-11",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-22",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "discount",
+     "kept": false
+    },
+    {
+     "id": "deal-27",
+     "keyword": "discount",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r088",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2025-12",
+      "rate": 224000,
+      "changePct": null
+     },
+     {
+      "period": "2026-01",
+      "rate": 252000,
+      "changePct": 0.125
+     },
+     {
+      "period": "2026-08",
+      "rate": 318000,
+      "changePct": 0.26190476190476186
+     }
+    ],
+    "latest": {
+     "period": "2026-08",
+     "rate": 318000,
+     "changePct": 0.26190476190476186
+    },
+    "vsLatest": 0.7987421383647799,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-5",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-14",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-17",
+     "keyword": "kunjungan",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r089",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 5,
+    "p25": 6926000,
+    "p50": 7336000,
+    "p75": 7618000
+   },
+   "peerCount": 5,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-01",
+      "rate": 9372500,
+      "changePct": null
+     },
+     {
+      "period": "2026-07",
+      "rate": 12848000,
+      "changePct": 0.3708188850360097
+     },
+     {
+      "period": "2026-11",
+      "rate": 12314000,
+      "changePct": -0.04156288916562889
+     },
+     {
+      "period": "2026-12",
+      "rate": 13954000,
+      "changePct": 0.13318174435601748
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 13954000,
+     "changePct": 0.13318174435601748
+    },
+    "vsLatest": -0.2100472982657302,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-3",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-9",
+     "keyword": "ads",
+     "kept": false
+    },
+    {
+     "id": "deal-16",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-18",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-21",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-23",
+     "keyword": "boost",
+     "kept": false
+    },
+    {
+     "id": "deal-26",
+     "keyword": "paket",
+     "kept": false
+    },
+    {
+     "id": "deal-28",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "visit",
+     "kept": false
+    },
+    {
+     "id": "deal-35",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r090",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 10,
+    "p25": 5254375,
+    "p50": 7561500,
+    "p75": 7768000
+   },
+   "peerCount": 10,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-07",
+      "rate": 9857500,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-07",
+     "rate": 9857500,
+     "changePct": null
+    },
+    "vsLatest": 0.7226477301547045,
+    "flag": "above"
+   },
+   "flagged": [
+    {
+     "id": "deal-10",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-11",
+     "keyword": "bonus",
+     "kept": true
+    },
+    {
+     "id": "deal-20",
+     "keyword": "package",
+     "kept": true
+    },
+    {
+     "id": "deal-29",
+     "keyword": "discount",
+     "kept": true
+    },
+    {
+     "id": "deal-30",
+     "keyword": "tambahan",
+     "kept": true
+    },
+    {
+     "id": "deal-39",
+     "keyword": "visit",
+     "kept": true
+    },
+    {
+     "id": "deal-40",
+     "keyword": "discount",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 1
+  }
+ },
+ {
+  "name": "l2-r091",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "promo",
+     "kept": true
+    },
+    {
+     "id": "deal-6",
+     "keyword": "bundle",
+     "kept": true
+    },
+    {
+     "id": "deal-8",
+     "keyword": "boost",
+     "kept": true
+    },
+    {
+     "id": "deal-10",
+     "keyword": "bundle",
+     "kept": true
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r092",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "overpriced",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mid",
+   "peers": {
+    "count": 6,
+    "p25": 3852000,
+    "p50": 5470000,
+    "p75": 7460750
+   },
+   "peerCount": 6,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-7",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-17",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-31",
+     "keyword": "ads",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 3
+  }
+ },
+ {
+  "name": "l2-r093",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 3,
+      "needed": 5
+     },
+     "message": "not enough peers: 3 of 5"
+    }
+   },
+   "tier": "nano",
+   "peers": null,
+   "peerCount": 3,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-04",
+      "rate": 218000,
+      "changePct": null
+     },
+     {
+      "period": "2026-08",
+      "rate": 228000,
+      "changePct": 0.04587155963302747
+     },
+     {
+      "period": "2026-10",
+      "rate": 246500,
+      "changePct": 0.08114035087719307
+     },
+     {
+      "period": "2026-12",
+      "rate": 203000,
+      "changePct": -0.17647058823529416
+     }
+    ],
+    "latest": {
+     "period": "2026-12",
+     "rate": 203000,
+     "changePct": -0.17647058823529416
+    },
+    "vsLatest": -0.014778325123152691,
+    "flag": "within"
+   },
+   "flagged": [
+    {
+     "id": "deal-4",
+     "keyword": "bonus",
+     "kept": false
+    },
+    {
+     "id": "deal-6",
+     "keyword": "tambahan",
+     "kept": false
+    },
+    {
+     "id": "deal-7",
+     "keyword": "diskon",
+     "kept": false
+    },
+    {
+     "id": "deal-12",
+     "keyword": "extra",
+     "kept": false
+    },
+    {
+     "id": "deal-19",
+     "keyword": "bundle",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r094",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "unrated",
+    "lean": null,
+    "reason": {
+     "code": "not_enough_peers",
+     "params": {
+      "count": 2,
+      "needed": 5
+     },
+     "message": "not enough peers: 2 of 5"
+    }
+   },
+   "tier": "mega",
+   "peers": null,
+   "peerCount": 2,
+   "ownHistory": {
+    "points": [
+     {
+      "period": "2026-03",
+      "rate": 32557000,
+      "changePct": null
+     }
+    ],
+    "latest": {
+     "period": "2026-03",
+     "rate": 32557000,
+     "changePct": null
+    },
+    "vsLatest": -0.4101114967595294,
+    "flag": "within"
+   },
+   "flagged": [],
+   "peersSkippedNoFollowers": 2
+  }
+ },
+ {
+  "name": "l2-r095",
+  "result": {
+   "ok": true,
+   "verdict": {
+    "verdict": "fair",
+    "lean": null,
+    "reason": null
+   },
+   "tier": "mega",
+   "peers": {
+    "count": 5,
+    "p25": 28155000,
+    "p50": 31973000,
+    "p75": 51972000
+   },
+   "peerCount": 5,
+   "ownHistory": null,
+   "flagged": [
+    {
+     "id": "deal-2",
+     "keyword": "package",
+     "kept": false
+    },
+    {
+     "id": "deal-10",
+     "keyword": "promo",
+     "kept": false
+    },
+    {
+     "id": "deal-13",
+     "keyword": "tambahan",
+     "kept": false
+    }
+   ],
+   "peersSkippedNoFollowers": 0
+  }
+ }
+]

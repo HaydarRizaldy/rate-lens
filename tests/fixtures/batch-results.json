@@ -1,0 +1,1781 @@
+[
+ {
+  "name": "b-one-creator",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 1,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-056",
+     "valueScore": 0.6550701273669424,
+     "usedCount": 7,
+     "p50Views": 484261,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-one-creator-no-posts",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-090",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-no-target",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 3,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-079",
+     "valueScore": null,
+     "usedCount": 12,
+     "p50Views": 116259.5,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 06",
+     "valueScore": null,
+     "usedCount": 5,
+     "p50Views": 587037,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 2
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-046",
+     "valueScore": null,
+     "usedCount": 2,
+     "p50Views": 1840342.5,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "above",
+     "peerCount": 5
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-084",
+     "valueScore": null,
+     "usedCount": 6,
+     "p50Views": 76901.5,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 6
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-tie-0",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-096",
+     "valueScore": 0.8725836112279887,
+     "usedCount": 3,
+     "p50Views": 2254097,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-000",
+     "valueScore": 0.8725836112279887,
+     "usedCount": 3,
+     "p50Views": 2254097,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-022",
+     "valueScore": 0.37919494049610725,
+     "usedCount": 5,
+     "p50Views": 1990217,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "KOL 70",
+     "valueScore": 0.2687308772037482,
+     "usedCount": 2,
+     "p50Views": 176879.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 4
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-tie-1",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-060",
+     "valueScore": 2.1542632407545805,
+     "usedCount": 8,
+     "p50Views": 742177.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 4
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 19",
+     "valueScore": 1.5922710478520066,
+     "usedCount": 7,
+     "p50Views": 2098580,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 1
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-000",
+     "valueScore": 0.8487597238767333,
+     "usedCount": 4,
+     "p50Views": 189019.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "fair",
+     "ownFlag": null,
+     "peerCount": 6
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-010",
+     "valueScore": 0.8487597238767333,
+     "usedCount": 4,
+     "p50Views": 189019.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "fair",
+     "ownFlag": null,
+     "peerCount": 6
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-054",
+     "valueScore": 0.39441715547486866,
+     "usedCount": 3,
+     "p50Views": 31242,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 4
+    },
+    {
+     "rank": 6,
+     "creatorId": "KOL 18",
+     "valueScore": 0.3051887943222278,
+     "usedCount": 2,
+     "p50Views": 252560,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 5
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-tie-no-target",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 3,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-000",
+     "valueScore": null,
+     "usedCount": 4,
+     "p50Views": 3946,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 3
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-011",
+     "valueScore": null,
+     "usedCount": 4,
+     "p50Views": 3946,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 2
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 45",
+     "valueScore": null,
+     "usedCount": 4,
+     "p50Views": 155010.5,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 2
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 47",
+     "valueScore": null,
+     "usedCount": 5,
+     "p50Views": 171308,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 2
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r00",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "kol 37",
+     "valueScore": 0.6854682553358138,
+     "usedCount": 2,
+     "p50Views": 154660,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 2
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-014",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 2
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r01",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-011",
+     "valueScore": 7.495971333280186,
+     "usedCount": 1,
+     "p50Views": 3140233,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 06",
+     "valueScore": 1.44469396958418,
+     "usedCount": 6,
+     "p50Views": 121087.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 6
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 35",
+     "valueScore": 1.406902630548017,
+     "usedCount": 7,
+     "p50Views": 511119,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "fair",
+     "ownFlag": null,
+     "peerCount": 5
+    },
+    {
+     "rank": 4,
+     "creatorId": "KOL 44",
+     "valueScore": 0.7795398568450391,
+     "usedCount": 6,
+     "p50Views": 405999.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 5
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-025",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 4
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r02",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-058",
+     "valueScore": 1.8283536818372355,
+     "usedCount": 8,
+     "p50Views": 2739842.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "within",
+     "peerCount": 10
+    },
+    {
+     "rank": 2,
+     "creatorId": "kol 62",
+     "valueScore": 1.5653502032646134,
+     "usedCount": 3,
+     "p50Views": 3079846,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "fair",
+     "ownFlag": "within",
+     "peerCount": 10
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 54",
+     "valueScore": 0.8015822591560013,
+     "usedCount": 5,
+     "p50Views": 547090,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-037",
+     "valueScore": 0.49570309178716676,
+     "usedCount": 2,
+     "p50Views": 155056,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 3
+    },
+    {
+     "rank": 5,
+     "creatorId": "kol 86",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r03",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-061",
+     "valueScore": 0.7491718618067347,
+     "usedCount": 1,
+     "p50Views": 1750508,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 6
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-017",
+     "valueScore": 0.7459031719659787,
+     "usedCount": 3,
+     "p50Views": 124570,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 4
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-090",
+     "valueScore": 0.4545468532269617,
+     "usedCount": 3,
+     "p50Views": 434059,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r04",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "KOL 16",
+     "valueScore": 1.4431353679267036,
+     "usedCount": 1,
+     "p50Views": 431687,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "kol 87",
+     "valueScore": 0.8508597986676687,
+     "usedCount": 3,
+     "p50Views": 112705,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 4
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 18",
+     "valueScore": 0.7448141253205641,
+     "usedCount": 9,
+     "p50Views": 510590,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-036",
+     "valueScore": 0.29149079381131626,
+     "usedCount": 2,
+     "p50Views": 21208,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 5
+    },
+    {
+     "rank": 5,
+     "creatorId": "KOL 52",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 5
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-093",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "above",
+     "peerCount": 5
+    },
+    {
+     "rank": 7,
+     "creatorId": "kol 31",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r05",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-009",
+     "valueScore": 1.0824694006271973,
+     "usedCount": 3,
+     "p50Views": 4010139,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 4
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 91",
+     "valueScore": 0.32830739390175084,
+     "usedCount": 9,
+     "p50Views": 169647,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 1
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 66",
+     "valueScore": 0.1925519584661914,
+     "usedCount": 7,
+     "p50Views": 2026764,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 5
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 15",
+     "valueScore": 0.0857987024460931,
+     "usedCount": 9,
+     "p50Views": 160721,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 2
+    },
+    {
+     "rank": 5,
+     "creatorId": "KOL 67",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 1
+    },
+    {
+     "rank": 6,
+     "creatorId": "kol 77",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 3
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r06",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 1,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "kol 78",
+     "valueScore": 2.447827770076914,
+     "usedCount": 4,
+     "p50Views": 2454177.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 2
+    },
+    {
+     "rank": 2,
+     "creatorId": "kol 02",
+     "valueScore": 0.6375104649210636,
+     "usedCount": 4,
+     "p50Views": 380821.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 1
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-053",
+     "valueScore": 0.5469007851278015,
+     "usedCount": 6,
+     "p50Views": 2124542,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 2
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 88",
+     "valueScore": 0.43064516243278617,
+     "usedCount": 8,
+     "p50Views": 731374,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-086",
+     "valueScore": 0.29245686939109755,
+     "usedCount": 3,
+     "p50Views": 10023,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 5
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-091",
+     "valueScore": 0.15031495961946462,
+     "usedCount": 1,
+     "p50Views": 27683,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 8
+    },
+    {
+     "rank": 7,
+     "creatorId": "kol 82",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 4
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r07",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 3,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "kol 69",
+     "valueScore": 0.8497753462206583,
+     "usedCount": 2,
+     "p50Views": 277684.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-028",
+     "valueScore": 0.5288615048105775,
+     "usedCount": 6,
+     "p50Views": 2038109.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 2
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-020",
+     "valueScore": 0.44088578142986795,
+     "usedCount": 2,
+     "p50Views": 173311,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 38",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 6
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r08",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-089",
+     "valueScore": 1.1211265892247484,
+     "usedCount": 5,
+     "p50Views": 65680,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 5
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-045",
+     "valueScore": 0.9619703115461312,
+     "usedCount": 3,
+     "p50Views": 4632,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": null,
+     "peerCount": 8
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 10",
+     "valueScore": 0.9468823076741526,
+     "usedCount": 4,
+     "p50Views": 11032.5,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "fair",
+     "ownFlag": "within",
+     "peerCount": 7
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-034",
+     "valueScore": 0.8299558044626011,
+     "usedCount": 2,
+     "p50Views": 43787,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 4
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-094",
+     "valueScore": 0.658539892021404,
+     "usedCount": 2,
+     "p50Views": 6635.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "fair",
+     "ownFlag": "within",
+     "peerCount": 7
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-052",
+     "valueScore": 0.42542563346657747,
+     "usedCount": 7,
+     "p50Views": 156683,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "kol 86",
+     "valueScore": 0.4202520372299921,
+     "usedCount": 5,
+     "p50Views": 30978,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 5
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r09",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-055",
+     "valueScore": 1.6743062769280768,
+     "usedCount": 6,
+     "p50Views": 49325,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "within",
+     "peerCount": 6
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 07",
+     "valueScore": 1.648134018275078,
+     "usedCount": 6,
+     "p50Views": 2803618.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 4
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 56",
+     "valueScore": 0.6564369744686486,
+     "usedCount": 1,
+     "p50Views": 27644,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "fair",
+     "ownFlag": "above",
+     "peerCount": 6
+    },
+    {
+     "rank": 4,
+     "creatorId": "CR-051",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r10",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 4,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "kol 06",
+     "valueScore": 2.056093094475362,
+     "usedCount": 5,
+     "p50Views": 2371024,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "fair",
+     "ownFlag": "below",
+     "peerCount": 8
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 22",
+     "valueScore": 0.5084980474632936,
+     "usedCount": 6,
+     "p50Views": 30064,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "fair",
+     "ownFlag": null,
+     "peerCount": 7
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 75",
+     "valueScore": 0.28028459366596054,
+     "usedCount": 6,
+     "p50Views": 3987,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r11",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 1,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-034",
+     "valueScore": 2.2576779990250646,
+     "usedCount": 5,
+     "p50Views": 2686283,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-010",
+     "valueScore": 1.7174741823082602,
+     "usedCount": 12,
+     "p50Views": 175356,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "fair",
+     "ownFlag": null,
+     "peerCount": 8
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 06",
+     "valueScore": 1.6702661031024637,
+     "usedCount": 3,
+     "p50Views": 1426741,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 1
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 21",
+     "valueScore": 1.4168491744717304,
+     "usedCount": 4,
+     "p50Views": 706986.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 2
+    },
+    {
+     "rank": 5,
+     "creatorId": "kol 49",
+     "valueScore": 0.5878759950972964,
+     "usedCount": 3,
+     "p50Views": 124927,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 7
+    },
+    {
+     "rank": 6,
+     "creatorId": "kol 43",
+     "valueScore": 0.44131655472560366,
+     "usedCount": 7,
+     "p50Views": 3828,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 2
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r12",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-063",
+     "valueScore": 1.7505007234683483,
+     "usedCount": 5,
+     "p50Views": 1096740,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "KOL 17",
+     "valueScore": 1.30812985451188,
+     "usedCount": 5,
+     "p50Views": 1395215,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 88",
+     "valueScore": 0.6842522708919117,
+     "usedCount": 3,
+     "p50Views": 7168,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "below",
+     "peerCount": 3
+    },
+    {
+     "rank": 4,
+     "creatorId": "KOL 09",
+     "valueScore": 0.34670308916094666,
+     "usedCount": 6,
+     "p50Views": 4531.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 4
+    },
+    {
+     "rank": 5,
+     "creatorId": "kol 83",
+     "valueScore": 0.24559059348103085,
+     "usedCount": 5,
+     "p50Views": 26014,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 3
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-018",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 2
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r13",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 1,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "KOL 57",
+     "valueScore": 1.3268347364160653,
+     "usedCount": 10,
+     "p50Views": 43781.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "fair",
+     "ownFlag": "within",
+     "peerCount": 5
+    },
+    {
+     "rank": 2,
+     "creatorId": "kol 78",
+     "valueScore": 1.303082090626151,
+     "usedCount": 9,
+     "p50Views": 160013,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 5
+    },
+    {
+     "rank": 3,
+     "creatorId": "kol 29",
+     "valueScore": 0.9918744059035579,
+     "usedCount": 4,
+     "p50Views": 51976.5,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "within",
+     "peerCount": 6
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 85",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r14",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-078",
+     "valueScore": 8.886593695099748,
+     "usedCount": 3,
+     "p50Views": 3049505,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-061",
+     "valueScore": 3.698256002455856,
+     "usedCount": 2,
+     "p50Views": 417848.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 6
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-003",
+     "valueScore": 1.3299893773056601,
+     "usedCount": 12,
+     "p50Views": 6930,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "fair",
+     "ownFlag": "within",
+     "peerCount": 6
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 54",
+     "valueScore": 0.414850800957404,
+     "usedCount": 3,
+     "p50Views": 4379,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 7
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r15",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "kol 17",
+     "valueScore": 0.5265534676011874,
+     "usedCount": 6,
+     "p50Views": 583416.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 6
+    },
+    {
+     "rank": 2,
+     "creatorId": "kol 07",
+     "valueScore": 0.15105654287340356,
+     "usedCount": 3,
+     "p50Views": 5130,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 6
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-025",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": null,
+     "peerCount": 7
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-059",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r16",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 4,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "KOL 11",
+     "valueScore": 0.521676660627611,
+     "usedCount": 9,
+     "p50Views": 244029,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 2
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-070",
+     "valueScore": 0.49446465748448043,
+     "usedCount": 8,
+     "p50Views": 1681589,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "above",
+     "peerCount": 1
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-097",
+     "valueScore": 0.41513504972845444,
+     "usedCount": 9,
+     "p50Views": 42657,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": null,
+     "peerCount": 7
+    },
+    {
+     "rank": 4,
+     "creatorId": "kol 02",
+     "valueScore": 0.2135108091258267,
+     "usedCount": 3,
+     "p50Views": 35565,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 6
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-033",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": null,
+     "peerCount": 7
+    },
+    {
+     "rank": 6,
+     "creatorId": "kol 58",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 5
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r17",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 2,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-098",
+     "valueScore": 1.2569886314580099,
+     "usedCount": 5,
+     "p50Views": 34299,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 1
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-086",
+     "valueScore": 0.9173668340981123,
+     "usedCount": 11,
+     "p50Views": 4176,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "within",
+     "peerCount": 7
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-088",
+     "valueScore": 0.47292769722433603,
+     "usedCount": 3,
+     "p50Views": 5127,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "within",
+     "peerCount": 7
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-013",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 2
+    },
+    {
+     "rank": 5,
+     "creatorId": "kol 40",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "overpriced",
+     "ownFlag": "above",
+     "peerCount": 6
+    }
+   ]
+  }
+ },
+ {
+  "name": "b-r18",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "kol 90",
+     "valueScore": 2.9323136267957604,
+     "usedCount": 2,
+     "p50Views": 399978.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": "within",
+     "peerCount": 3
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-065",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "underpriced",
+     "ownFlag": "below",
+     "peerCount": 7
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-067",
+     "valueScore": null,
+     "usedCount": 0,
+     "p50Views": null,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "fair",
+     "ownFlag": "within",
+     "peerCount": 6
+    }
+   ]
+  }
+ }
+]

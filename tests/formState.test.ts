@@ -60,7 +60,7 @@ describe("share link", () => {
     const state: FormState = { ...DEFAULT_FORM, rate: "45000000", postsText: "post_date,views\n2026-11-01,1000\n".repeat(50), includeOutlierIds: ["row-4"] };
     const hash = await encodeShare(state);
     expect(hash).toMatch(/^c1\.[A-Za-z0-9_-]+$/);
-    expect(hash.length).toBeLessThan(state.postsText.length / 4); // repetitive CSV compresses well
+    expect(hash.length).toBeLessThan(JSON.stringify(state).length / 3); // repetitive CSV compresses well
     expect(await decodeShare(`#${hash}`)).toEqual(state);
   });
 

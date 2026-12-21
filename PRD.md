@@ -1,6 +1,6 @@
 # RateLens — PRD
 
-- **Status:** v0.6 (2026-12-19). Phase 1 merged; Phase 2 (single-check UI) in PR. Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) built and in review (gate: owner reviews the preview); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
 - **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)
@@ -103,11 +103,16 @@ Shown side by side, Lens 1 as the headline. An agreement line summarises them (e
 - no band, or no usable reach → **Unrated**
 - Single-target input: band = `[target × (1 − tolerance), target × (1 + tolerance)]`, tolerance 0.15 by default.
 
-**Lens 2 — Rate history (C11)**, from the user's past deals:
-- **Clean deals:** rows whose `notes` match bundle / boost / discount / visit / extra-deliverable keywords (editable list) are flagged and excluded by default; the user can re-include.
-- **Own history:** latest clean rate for the same creator + platform + deliverable, period-over-period change %, and every past period listed. Quote above the latest clean rate by more than the tolerance (default +30%, editable, labelled assumption) → flag "Above own history"; below by more than the tolerance → "Below own history".
-- **Peer price range:** P25–P75 of clean rates for the same platform × tier × deliverable among *other* creators in the user's deals; needs ≥ 5 peers, else "Not enough peers". Quote > P75 → **Overpriced**, < P25 → **Underpriced**, else **Fair**.
-- Tier comes from `followers` (on the deal row or the quote) using the tier split in §8.
+**Lens 2 — Rate history (C11)**, from the user's past deals. Rules made precise for Phase 3 (2026-12-22):
+- **Deal rows:** `creator_id` (required), `platform` (one of the four), `deliverable` (required), `rate_idr` (> 0), `period` (a real `YYYY-MM`), optional `brand`, `notes`, `followers` (> 0 when given). A deal's id is `deal-<row>` (1-based data row).
+- **Normalising:** creator ids and deliverables are compared after trimming, lower-casing and collapsing inner spaces. A deal *matches* the quote when its platform equals the quote's platform and its normalised deliverable equals the quote's.
+- **Clean deals:** the notes are split into lower-case tokens of letters and digits (`[a-z0-9]+`). A deal is *flagged* when any token **starts with** any keyword. Default keywords (an assumption, editable): `bundle, bundling, package, paket, boost, ads, discount, diskon, promo, visit, kunjungan, extra, bonus, tambahan`. Flagged deals are left out unless the user re-includes them by id. The first matching keyword (in list order) is reported as the reason. Keywords are trimmed and lower-cased; empty ones are ignored. Re-including a deal that isn't flagged has no effect.
+- **Own history** (only when the quote names a creator id): the clean matching deals of that creator, grouped by period. A period's rate is the **median** (linear interpolation) of its rates. Periods are listed oldest first; each after the first shows `change = rate ÷ previous rate − 1`. The latest period's rate is the reference: quote > latest × (1 + tolerance) → **Above own history**; quote < latest × (1 − tolerance) → **Below own history**; otherwise **Within own history**. Tolerance 0.30 by default (assumption, editable). Own history is a flag shown next to Lens 2, not the Lens 2 verdict.
+- **Peers:** every *other* creator (all creators when the quote names none) with clean matching deals that carry `followers`. For each peer, take their latest period among those deals; the peer's rate is the median of that period's rates and their followers the median of that period's followers. The peer counts when `tier(followers) = tier(quote followers)`. **Peers are distinct creators**, so one creator with many deals counts once.
+- **Lens 2 verdict:** with ≥ 5 peers (editable), compute P25 / P50 / P75 of the peer rates (linear interpolation). Quote > P75 → **Overpriced**; quote < P25 → **Underpriced**; otherwise **Fair**. No deals at all → **Unrated** ("no past deals"); fewer peers → **Unrated** ("not enough peers: n of 5"). Lens 2 compares rates in IDR, not CPM, so it does not use reach.
+- Deals with no `followers` can still build own history but can't count as peers; the UI says how many were skipped.
+- Clarified by the independent cross-check (2026-12-22): a peer's latest period and rate use only that peer's deals that carry `followers`; peer percentiles are reported only at or above the minimum (the count is always reported); when deals exist but none match the quote, the reason is "not enough peers", not "no past deals"; the batch tie-break uses `creator_id` as written in the quotes, not the normalised id.
+- Tier comes from `followers` using the tier split in §8.
 
 ### 7.4 Confidence
 Evaluated in this order:
@@ -125,9 +130,12 @@ Evaluated in this order:
 - Tone and language: English and Bahasa Indonesia templates.
 
 ### 7.6 Batch shortlist
-- One upload with posts (and optionally past deals) for many creators, grouped by `creator_id`.
+- **Inputs:** a **quotes CSV** (one row per creator: `creator_id`, `platform`, `followers`, `deliverable`, `rate_idr`), a **posts CSV** for all creators (`creator_id` required on every row), optional past deals (§7.3), and one target CPM with tolerance (Lens 1). Batch uses the default settings (§7.2).
+- **Validation:** quote rows follow the single-check quote rules, with row numbers. A `creator_id` that appears twice in the quotes (after normalising) is an error. Posts are matched to quotes by normalised `creator_id`; posts for creators with no quote are ignored, and the UI says how many. A creator with a quote but no posts is still listed, with no reach.
+- **Per creator:** the single-check engine (§7.2–7.5) runs on that creator's posts, and Lens 2 runs with the quote's `creator_id`. Posts without a `post_id` are named `row-<n>` by their row in the whole posts file.
 - **Value score** = `band_mid_cpm ÷ P50 CPM` (> 1 = better value than the target mid; same band choice as the fair rate; empty if no band or no reach).
-- Ranked table: verdicts per lens, confidence, fair rate, value score; export CSV.
+- **Ranking:** value score, highest first; creators without a value score go last; ties are broken by `creator_id` (plain string order).
+- **Ranked table:** rank, creator, verdicts per lens (Lens 2 with its own-history flag), data quality, P50 views, P50 CPM, suggested rate, value score. **Export CSV** with the same columns plus platform, deliverable, followers, tier, quoted rate and the fair-rate range; money rounded to IDR 1,000, CPM to IDR 100, views to whole numbers, value score to 2 decimals; empty cells for missing values.
 
 ### 7.7 Calibration panel (C6)
 - For every creator with ≥ 7 clean pool posts: hide the newest post, predict P25–P75 from the rest with the same engine (so ≥ 6 remain), check whether the hidden post's views land inside; error % = (actual − P50) ÷ P50.

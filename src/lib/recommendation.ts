@@ -20,6 +20,8 @@ export function recommend(
   verdict: Verdict,
   lang: Lang,
   creatorName = "",
+  /** The creator's latest clean rate from Lens 2, cited in a counteroffer (PRD §7.5). */
+  own: { rate: number; period: string } | null = null,
 ): Recommendation {
   if (fair === null || reach.views === null) return null;
   const suggested = Math.round(fair.suggested / 1000) * 1000;
@@ -47,5 +49,10 @@ export function recommend(
     lang === "id"
       ? `Halo${name ? ` ${name}` : ""}, terima kasih atas penawarannya. Konten terbaru kamu biasanya dapat sekitar ${views} views, jadi budget kami untuk 1 ${deliverable} ada di ${formatIdr(fair.low, "id")}–${formatIdr(fair.high, "id")}. Kalau di ${formatIdr(suggested, "id")}, apakah bisa?`
       : `Hi${name ? ` ${name}` : ""}, thanks for the quote. Your recent posts typically get around ${views} views, so our budget for one ${deliverable} is ${formatIdr(fair.low)}–${formatIdr(fair.high)}. Would ${formatIdr(suggested)} work for you?`;
-  return { kind: "counter", text, suggested };
+  const history = !own
+    ? ""
+    : lang === "id"
+      ? ` Sebagai referensi, kerja sama ${deliverable} terakhir kita (${own.period}) di harga ${formatIdr(own.rate, "id")}.`
+      : ` For reference, our last ${deliverable} together (${own.period}) was ${formatIdr(own.rate)}.`;
+  return { kind: "counter", text: text + history, suggested };
 }
