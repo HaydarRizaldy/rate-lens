@@ -28,12 +28,11 @@ Same setup as the portfolio site: Vercel builds every push, with no tokens or CL
 2. Vercel dashboard → personal account (`hy-zer`) → **Add New → Project** → import `HaydarRizaldy/rate-lens`.
    The repo is private, so the Vercel GitHub app needs access to it (GitHub → Settings → Applications → Vercel →
    Repository access).
-3. Settings: project name of your choice (`rate-lens.vercel.app` and `ratelens.vercel.app` belong to other sites, see
-   below), framework **Next.js** (auto-detected), and leave the build command, output directory and environment
+3. Settings: project name **`ratelens-kol`** (the site is then `https://ratelens-kol.vercel.app`), framework **Next.js** (auto-detected), and leave the build command, output directory and environment
    variables empty. Deploy.
-4. In **Settings → Domains**, add the `*.vercel.app` name you want if Vercel picked a different one.
+4. In **Settings → Domains**, check that `ratelens-kol.vercel.app` is listed; add it if Vercel picked another name.
 5. Check the live site:
-   - `curl -sI https://<name>.vercel.app | grep -i content-security-policy` shows the policy;
+   - `curl -sI https://ratelens-kol.vercel.app | grep -i content-security-policy` shows the policy;
    - load a demo creator and switch the language and theme;
    - `/anything` returns the 404 page.
 
@@ -47,16 +46,15 @@ passes `--global-config ~/.vercel-haydarrizaldy`).
 
 ```sh
 vercel-hr whoami            # must print: haydarrizaldy
-vercel-hr link --yes        # creates .vercel/ (gitignored), choose scope hy-zer
+vercel-hr link --yes --scope hy-zer --project ratelens-kol   # creates .vercel/ (gitignored)
 vercel-hr deploy            # preview
 vercel-hr deploy --prod     # production
 ```
 
-## Domain names (checked 2026-12-21)
+## Domain name
 
-Taken by other sites: `rate-lens.vercel.app`, `ratelens.vercel.app`.
-Free at the time of checking: `ratelens-kol`, `rate-lens-kol`, `ratelens-id`, `ratelens-app`, `getratelens`
-(`.vercel.app`).
+**`ratelens-kol.vercel.app`** (chosen 2026-12-21). `rate-lens.vercel.app` and `ratelens.vercel.app` already belong to
+other sites.
 
 ## Before making the repo public (PRD §11, Phase 5/7)
 
