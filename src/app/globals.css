@@ -1,6 +1,11 @@
 /* RateLens: neobrutalist theme (thick ink borders, hard offset shadows, flat saturated colour) on bento grids. */
 
 :root {
+  /* Motion tokens: strong ease-out for entrances and opening, plain ease for colour changes. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  interpolate-size: allow-keywords;
   --bg: #fdf6e3;
   --dots: #e6dcc3;
   --surface: #ffffff;
@@ -528,6 +533,9 @@ input[type="radio"] {
 }
 
 .seg button {
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -587,9 +595,11 @@ input[type="radio"] {
     box-shadow 0.08s;
 }
 
-.btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow);
+  }
 }
 
 .btn:active {
@@ -726,6 +736,7 @@ details > .body {
 }
 
 .hero-band {
+  transition: background-color var(--dur) ease;
   padding: 20px 22px 20px;
   height: 100%;
 }
@@ -1393,9 +1404,85 @@ td.hl {
   border: 0;
 }
 
+/* Motion */
+
+/* The result tiles arrive once, when a verdict first appears; edits after that update in place. */
+.bento > * {
+  animation: rl-rise var(--dur) var(--ease-out) backwards;
+}
+
+.bento > :nth-child(2) {
+  animation-delay: 40ms;
+}
+.bento > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.bento > :nth-child(4) {
+  animation-delay: 120ms;
+}
+.bento > :nth-child(5) {
+  animation-delay: 160ms;
+}
+.bento > :nth-child(n + 6) {
+  animation-delay: 200ms;
+}
+
+@keyframes rl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes rl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Market range and Settings open smoothly where ::details-content is supported; elsewhere they open instantly. */
+details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    block-size var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out),
+    content-visibility var(--dur) allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+details > summary::after {
+  transition: background-color var(--dur-fast) ease;
+}
+
+/* Copy confirmation: the tick pops in so the change of label is noticed. */
+.btn.done svg {
+  animation: rl-pop 180ms var(--ease-out);
+}
+
+@keyframes rl-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  .bento > * {
+    animation-name: rl-fade;
+  }
+
+  .btn.done svg {
+    animation: none;
   }
 
   .btn:hover,
