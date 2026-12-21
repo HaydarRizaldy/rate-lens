@@ -1,0 +1,565 @@
+"use client";
+
+import { useMemo, useState, useSyncExternalStore, type ChangeEvent, type InputHTMLAttributes } from "react";
+import {
+  bandFromTarget,
+  DEFAULT_SETTINGS,
+  PLATFORMS,
+  runCheck,
+  type Band,
+  type Platform,
+  type Post,
+  type QuickStats,
+  type ValidationError,
+} from "@/engine";
+import { DEMO_CREATORS, DEMO_TARGET_CPM, demoPostsCsv } from "@/lib/demo";
+import { parseNumber, parseOptionalNumber, parsePostsCsv } from "@/lib/parse";
+import { choiceAfterPlatformChange, DELIVERABLES, OTHER, toChoice } from "@/lib/deliverables";
+import { formatCount, formatIdr, type Lang } from "@/lib/format";
+import { DEMO_ID, deliverableLabel, fieldLabel, PLATFORM_LABEL, translateMessage, type Strings } from "@/lib/i18n";
+import { AlertIcon, DownloadIcon, LensMark, UploadIcon } from "./icons";
+import { usePrefs } from "./prefs";
+import { Results } from "./Results";
+
+/** Today's date in the visitor's time zone, read on the client only (the page is prerendered at build time). */
+function useToday(): string | null {
+  return useSyncExternalStore(
+    () => () => {},
+    () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    },
+    () => null,
+  );
+}
+
+type Mode = "full" | "quick";
+type TargetMode = "single" | "range";
+
+function bandFromInputs(low: string, high: string, field: string, errors: ValidationError[]): Band | null {
+  if (low.trim() === "" && high.trim() === "") return null;
+  const band = { low: parseNumber(low), high: parseNumber(high) };
+  if (!(band.low > 0) || !(band.high >= band.low)) {
+    errors.push({
+      field,
+      row: null,
+      message: "enter both numbers, with the low value above 0 and not above the high value",
+    });
+    return null;
+  }
+  return band;
+}
+
+/** Text input with an "Rp" prefix or "%" suffix drawn inside the box. */
+function Affixed({ pre, suf, ...input }: { pre?: string; suf?: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <span className={`affix${pre ? " has-pre" : ""}${suf ? " has-suf" : ""}`}>
+      {pre && (
+        <span className="pre" aria-hidden="true">
+          {pre}
+        </span>
+      )}
+      <input {...input} />
+      {suf && (
+        <span className="suf" aria-hidden="true">
+          {suf}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Read-back of a typed number ("45000000" → "Rp 45,000,000") so a missing zero is easy to spot. */
+function Echo({ value, kind, t, lang }: { value: string; kind: "idr" | "count"; t: Strings; lang: Lang }) {
+  const n = parseNumber(value);
+  const text = value.trim() === "" ? "" : !(n >= 0) ? t.notANumber : kind === "idr" ? formatIdr(n, lang) : t.followersEcho(formatCount(n));
+  return (
+    <span className="echo" aria-hidden="true">
+      {text}
+    </span>
+  );
+}
+
+export function Checker() {
+  const today = useToday();
+  const { t, lang } = usePrefs();
+
+  const [creatorName, setCreatorName] = useState("");
+  const [platform, setPlatform] = useState<Platform>("tiktok");
+  const [followers, setFollowers] = useState("");
+  const [deliverableChoice, setDeliverableChoice] = useState(DELIVERABLES.tiktok[0]);
+  const [deliverableCustom, setDeliverableCustom] = useState("");
+  const deliverable = deliverableChoice === OTHER ? deliverableCustom : deliverableChoice;
+
+  function changePlatform(p: Platform) {
+    setPlatform(p);
+    setDeliverableChoice((c) => choiceAfterPlatformChange(p, c));
+  }
+  const [rate, setRate] = useState("");
+
+  const [mode, setMode] = useState<Mode>("full");
+  const [postsText, setPostsText] = useState("");
+  const [quick, setQuick] = useState({
+    median: "",
+    low: "",
+    high: "",
+    engagements: "",
+  });
+
+  const [targetMode, setTargetMode] = useState<TargetMode>("single");
+  const [targetSingle, setTargetSingle] = useState("");
+  const [tolerance, setTolerance] = useState("15");
+  const [targetLow, setTargetLow] = useState("");
+  const [targetHigh, setTargetHigh] = useState("");
+
+  const [marketLow, setMarketLow] = useState("");
+  const [marketHigh, setMarketHigh] = useState("");
+
+  const [maturityDays, setMaturityDays] = useState(String(DEFAULT_SETTINGS.maturityDays));
+  const [factor, setFactor] = useState(String(DEFAULT_SETTINGS.brandedFactor));
+  const [asOfOverride, setAsOfOverride] = useState("");
+  const [includeOutlierIds, setIncludeOutlierIds] = useState<string[]>([]);
+  const [demoId, setDemoId] = useState("");
+
+  const asOf = asOfOverride || today;
+
+  function loadDemo(id: string) {
+    setDemoId(id);
+    const c = DEMO_CREATORS.find((d) => d.id === id);
+    if (!c || !today) return;
+    setCreatorName("");
+    setPlatform(c.platform);
+    setFollowers(String(c.followers));
+    const d = toChoice(c.platform, c.deliverable);
+    setDeliverableChoice(d.choice);
+    setDeliverableCustom(d.custom);
+    setRate(String(c.rateIdr));
+    setMode("full");
+    setPostsText(demoPostsCsv(c.id, today));
+    setTargetMode("single");
+    setTargetSingle(String(DEMO_TARGET_CPM));
+    setTolerance("15");
+    setIncludeOutlierIds([]);
+  }
+
+  function onFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    file.text().then((text) => {
+      setPostsText(text);
+      setDemoId("");
+      setIncludeOutlierIds([]);
+    });
+    e.target.value = "";
+  }
+
+  const computed = useMemo(() => {
+    const inputErrors: ValidationError[] = [];
+    let warnings: string[] = [];
+    let posts: Post[] = [];
+    let quickStats: QuickStats | undefined;
+
+    const filled = rate.trim() !== "" && (mode === "full" ? postsText.trim() !== "" : quick.median.trim() !== "");
+    if (!filled || !asOf) return { state: "empty" as const };
+
+    if (mode === "full") {
+      const parsed = parsePostsCsv(postsText);
+      inputErrors.push(...parsed.errors);
+      warnings = parsed.warnings;
+      posts = parsed.posts;
+      if (parsed.creatorIds.length > 1) {
+        inputErrors.push({
+          field: "creator_id",
+          row: null,
+          message: `found ${parsed.creatorIds.length} creators (${parsed.creatorIds.slice(0, 3).join(", ")}…); a single check takes one creator at a time`,
+        });
+      }
+    } else {
+      quickStats = {
+        medianViews: parseNumber(quick.median),
+        lowViews: parseOptionalNumber(quick.low),
+        highViews: parseOptionalNumber(quick.high),
+        medianEngagements: parseOptionalNumber(quick.engagements),
+      };
+    }
+
+    let target: Band | null = null;
+    if (targetMode === "single") {
+      if (targetSingle.trim() !== "") {
+        const t = parseNumber(targetSingle);
+        const tol = parseNumber(tolerance) / 100;
+        if (!(t > 0) || !(tol >= 0 && tol < 1)) {
+          inputErrors.push({
+            field: "target",
+            row: null,
+            message: "target CPM must be above 0 and tolerance between 0 and 99%",
+          });
+        } else {
+          target = bandFromTarget(t, tol);
+        }
+      }
+    } else {
+      target = bandFromInputs(targetLow, targetHigh, "target range", inputErrors);
+    }
+    const market = bandFromInputs(marketLow, marketHigh, "market range", inputErrors);
+
+    if (inputErrors.length > 0) return { state: "errors" as const, errors: inputErrors, warnings };
+
+    const quote = {
+      platform,
+      followers: parseNumber(followers),
+      deliverable,
+      rateIdr: parseNumber(rate),
+    };
+    const result = runCheck({
+      quote,
+      posts: mode === "full" ? posts : undefined,
+      quick: mode === "quick" ? quickStats : undefined,
+      targetBand: target,
+      marketBand: market,
+      asOf,
+      settings: {
+        maturityDays: parseNumber(maturityDays),
+        brandedFactor: parseNumber(factor),
+        includeOutlierIds,
+      },
+    });
+    if (!result.ok) return { state: "errors" as const, errors: result.errors, warnings };
+    return {
+      state: "ok" as const,
+      result,
+      quote,
+      target,
+      market,
+      posts,
+      warnings,
+    };
+  }, [
+    asOf,
+    rate,
+    mode,
+    postsText,
+    quick,
+    targetMode,
+    targetSingle,
+    tolerance,
+    targetLow,
+    targetHigh,
+    marketLow,
+    marketHigh,
+    platform,
+    followers,
+    deliverable,
+    maturityDays,
+    factor,
+    includeOutlierIds,
+  ]);
+
+  const toggleOutlier = (id: string) => setIncludeOutlierIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+
+  return (
+    <div className="layout">
+      <form className="inputs" onSubmit={(e) => e.preventDefault()} aria-label={t.formLabel}>
+        <p className="col-label">{t.inputs}</p>
+        <div className="inputs-grid">
+          <div className="card demo">
+            <label>
+              {t.demoLabel}
+              <select value={demoId} onChange={(e) => loadDemo(e.target.value)} disabled={!today}>
+                <option value="">{t.demoPlaceholder}</option>
+                {DEMO_CREATORS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {lang === "id" ? `${DEMO_ID[c.id].label}: ${DEMO_ID[c.id].story}` : `${c.label}: ${c.story}`}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="hint">{t.demoHint}</p>
+          </div>
+
+          <fieldset className="card">
+            <legend>
+              <span className="step">1</span>
+              {t.stepQuote}
+            </legend>
+            <div className="grid2">
+              <label>
+                {t.platform}
+                <select value={platform} onChange={(e) => changePlatform(e.target.value as Platform)}>
+                  {PLATFORMS.map((p) => (
+                    <option key={p} value={p}>
+                      {PLATFORM_LABEL[lang][p]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t.followers}
+                <input inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} placeholder="250000" />
+                <Echo value={followers} kind="count" t={t} lang={lang} />
+              </label>
+              <div>
+                <label>
+                  {t.deliverable}
+                  <select value={deliverableChoice} onChange={(e) => setDeliverableChoice(e.target.value)}>
+                    {DELIVERABLES[platform].map((d) => (
+                      <option key={d} value={d}>
+                        {deliverableLabel(d, lang)}
+                      </option>
+                    ))}
+                    <option value={OTHER}>{t.other}</option>
+                  </select>
+                </label>
+                {deliverableChoice === OTHER && (
+                  <label className="sr-label">
+                    <span className="sr-only">{t.describeDeliverable}</span>
+                    <input
+                      value={deliverableCustom}
+                      onChange={(e) => setDeliverableCustom(e.target.value)}
+                      placeholder={t.deliverablePlaceholder}
+                      autoFocus
+                    />
+                  </label>
+                )}
+              </div>
+              <label>
+                {t.quotedRate}
+                <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9.000.000" />
+                <Echo value={rate} kind="idr" t={t} lang={lang} />
+              </label>
+            </div>
+            <label style={{ marginTop: 4 }}>
+              {t.creatorName}
+              <input value={creatorName} onChange={(e) => setCreatorName(e.target.value)} />
+            </label>
+          </fieldset>
+
+          <fieldset className="card">
+            <legend>
+              <span className="step">2</span>
+              {t.stepPosts}
+            </legend>
+            <div className="seg" role="group" aria-label={t.inputMode}>
+              <button type="button" aria-pressed={mode === "full"} onClick={() => setMode("full")}>
+                {t.modeCsv}
+              </button>
+              <button type="button" aria-pressed={mode === "quick"} onClick={() => setMode("quick")}>
+                {t.modeQuick}
+              </button>
+            </div>
+            {mode === "full" ? (
+              <>
+                <label>
+                  {t.pasteCsv}
+                  <textarea
+                    value={postsText}
+                    onChange={(e) => {
+                      setPostsText(e.target.value);
+                      setDemoId("");
+                    }}
+                    spellCheck={false}
+                    placeholder={"post_date,views,likes,comments,shares,is_pinned,is_sponsored\n2026-11-02,120000,5400,210,90,false,false"}
+                  />
+                </label>
+                <div className="row" style={{ marginTop: 8 }}>
+                  <label className="btn">
+                    <UploadIcon />
+                    {t.uploadCsv}
+                    <input type="file" accept=".csv,text/csv" onChange={onFile} className="sr-only" />
+                  </label>
+                  <a className="link-sm row" style={{ gap: 5 }} href="/templates/posts.csv" download>
+                    <DownloadIcon />
+                    {t.downloadTemplate}
+                  </a>
+                </div>
+                <p className="hint">{t.csvHint}</p>
+              </>
+            ) : (
+              <>
+                <div className="grid2">
+                  <label>
+                    {t.medianViews}
+                    <input inputMode="numeric" value={quick.median} onChange={(e) => setQuick({ ...quick, median: e.target.value })} />
+                  </label>
+                  <label>
+                    {t.medianEngagements}
+                    <input
+                      inputMode="numeric"
+                      value={quick.engagements}
+                      onChange={(e) => setQuick({ ...quick, engagements: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    {t.lowViews}
+                    <input inputMode="numeric" value={quick.low} onChange={(e) => setQuick({ ...quick, low: e.target.value })} />
+                  </label>
+                  <label>
+                    {t.highViews}
+                    <input inputMode="numeric" value={quick.high} onChange={(e) => setQuick({ ...quick, high: e.target.value })} />
+                  </label>
+                </div>
+                <p className="hint">{t.quickHint}</p>
+              </>
+            )}
+          </fieldset>
+
+          <fieldset className="card">
+            <legend>
+              <span className="step">3</span>
+              {t.stepBudget}
+            </legend>
+            <div className="seg" role="group" aria-label={t.targetType}>
+              <button type="button" aria-pressed={targetMode === "single"} onClick={() => setTargetMode("single")}>
+                {t.oneTarget}
+              </button>
+              <button type="button" aria-pressed={targetMode === "range"} onClick={() => setTargetMode("range")}>
+                {t.range}
+              </button>
+            </div>
+            {targetMode === "single" ? (
+              <div className="grid2">
+                <label>
+                  {t.targetCpm}
+                  <Affixed
+                    pre="Rp"
+                    inputMode="numeric"
+                    value={targetSingle}
+                    onChange={(e) => setTargetSingle(e.target.value)}
+                    placeholder="20000"
+                  />
+                </label>
+                <label>
+                  {t.tolerance}
+                  <span className="assume">{t.assumption}</span>
+                  <Affixed suf="%" inputMode="numeric" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
+                </label>
+              </div>
+            ) : (
+              <div className="grid2">
+                <label>
+                  {t.lowestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={targetLow} onChange={(e) => setTargetLow(e.target.value)} />
+                </label>
+                <label>
+                  {t.highestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={targetHigh} onChange={(e) => setTargetHigh(e.target.value)} />
+                </label>
+              </div>
+            )}
+            <p className="hint">{t.cpmHint}</p>
+          </fieldset>
+
+          <details className="card half">
+            <summary>
+              {t.marketRange} <span className="sum-note">{t.marketNote}</span>
+            </summary>
+            <div className="body">
+              <div className="grid2">
+                <label>
+                  {t.lowestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={marketLow} onChange={(e) => setMarketLow(e.target.value)} />
+                </label>
+                <label>
+                  {t.highestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={marketHigh} onChange={(e) => setMarketHigh(e.target.value)} />
+                </label>
+              </div>
+              <p className="hint">{t.marketHint}</p>
+            </div>
+          </details>
+
+          <details className="card half">
+            <summary>
+              {t.settings} <span className="sum-note">{t.settingsNote}</span>
+            </summary>
+            <div className="body">
+              <div className="grid2">
+                <label>
+                  {t.maturity}
+                  <span className="assume">{t.assumption}</span>
+                  <input inputMode="numeric" value={maturityDays} onChange={(e) => setMaturityDays(e.target.value)} />
+                </label>
+                <label>
+                  {t.brandedFactor}
+                  <span className="assume">{t.assumption}</span>
+                  <input inputMode="decimal" value={factor} onChange={(e) => setFactor(e.target.value)} />
+                </label>
+                <label>
+                  {t.asOf}
+                  <input type="date" value={asOfOverride || today || ""} onChange={(e) => setAsOfOverride(e.target.value)} />
+                </label>
+              </div>
+              <p className="hint">{t.settingsHint}</p>
+            </div>
+          </details>
+        </div>
+      </form>
+
+      <div className="results">
+        <p className="col-label">{t.result}</p>
+        {computed.state === "empty" && (
+          <div className="card empty-state">
+            <div className="icon">
+              <LensMark size={26} />
+            </div>
+            <h2>{t.emptyTitle}</h2>
+            <p>{t.emptyBody}</p>
+            <ol className="empty-steps">
+              <li>
+                <span className="step">1</span>
+                {t.emptyStep1}
+              </li>
+              <li>
+                <span className="step">2</span>
+                {t.emptyStep2}
+              </li>
+              <li>
+                <span className="step">3</span>
+                {t.emptyStep3}
+              </li>
+            </ol>
+            <p className="hint">{t.emptyHint}</p>
+          </div>
+        )}
+        {computed.state !== "empty" && computed.warnings.length > 0 && (
+          <div className="warnings" role="status">
+            <AlertIcon />
+            <ul>
+              {computed.warnings.map((w) => (
+                <li key={w}>{translateMessage(w, lang)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {computed.state === "errors" && (
+          <div className="errors" role="alert">
+            <AlertIcon />
+            <div>
+              <strong>{t.fixThese}</strong>
+              <ul>
+                {computed.errors.slice(0, 12).map((e, i) => (
+                  <li key={i}>
+                    {e.row !== null ? t.row(e.row) : ""}
+                    {fieldLabel(e.field, lang)}: {translateMessage(e.message, lang)}
+                  </li>
+                ))}
+                {computed.errors.length > 12 && <li>{t.andMore(computed.errors.length - 12)}</li>}
+              </ul>
+            </div>
+          </div>
+        )}
+        {computed.state === "ok" && (
+          <Results
+            quote={computed.quote}
+            result={computed.result}
+            target={computed.target}
+            market={computed.market}
+            posts={computed.posts}
+            creatorName={creatorName}
+            onToggleOutlier={toggleOutlier}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

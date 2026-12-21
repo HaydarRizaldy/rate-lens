@@ -4,7 +4,7 @@ A KOL quote fairness checker.
 
 Is a KOL's quoted rate fair for the reach they are likely to deliver? This tool turns a quote and a creator's recent posts into cost-per-view ranges and a clear, explained verdict. It runs entirely in your browser: nothing you paste is uploaded or stored.
 
-> Status: work in progress. Phase 1 (pricing engine) is done; the interface comes next. See `PRD.md` for the plan.
+> Status: work in progress. The single-check screen works (Lens 1 and an optional market range, with synthetic demo creators). Rate history (Lens 2), batch mode and the calibration panel are next. See `PRD.md` for the plan.
 
 ## How it judges a quote
 
@@ -25,6 +25,7 @@ npm test               # unit tests
 npm run test:coverage  # tests + coverage (90% minimum)
 npm run crosscheck     # compare the engine with the independent Python reference
 npm run build          # static export to out/
+npm run e2e            # smoke-test the built site (uses your installed Chrome locally)
 ```
 
 ## Data

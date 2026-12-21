@@ -25,3 +25,7 @@ jobs:
       - name: Cross-check engine against independent Python reference
         run: npm run crosscheck
       - run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Smoke-test the built site
+        run: npm run e2e

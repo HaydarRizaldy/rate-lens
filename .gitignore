@@ -42,3 +42,5 @@ next-env.d.ts
 
 # local tool output
 /tests/fixtures/engine-results.json
+/test-results/
+/playwright-report/

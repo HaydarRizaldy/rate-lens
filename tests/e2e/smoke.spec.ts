@@ -1,0 +1,81 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** The demo picker is enabled only after React has hydrated, so it doubles as a "page is interactive" signal. */
+async function open(page: Page) {
+  await page.goto("/");
+  await expect(page.getByLabel("Try an example (synthetic data)")).toBeEnabled();
+}
+
+test("demo creator gives a verdict, numbers and a recommendation", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-02");
+  await expect(page.locator(".lens").first()).toContainText("Overpriced");
+  await expect(page.getByRole("heading", { name: "Counteroffer" })).toBeVisible();
+  await page.getByRole("button", { name: "ID" }).click();
+  await expect(page.locator(".reco")).toContainText("terima kasih");
+  await expect(page.getByText(/Posts used:/)).toBeVisible();
+});
+
+test("quick mode works without a CSV", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Quoted rate (IDR)").fill("9.000.000");
+  await page.getByLabel("Followers").fill("250000");
+  await page.getByRole("button", { name: "Quick numbers" }).click();
+  await page.getByLabel("Median views").fill("450000");
+  await page.getByLabel("Target cost per 1,000 views (IDR)").fill("20000");
+  await expect(page.locator(".lens").first()).toContainText("Fair");
+  await expect(page.getByText(/Low: quick mode/)).toBeVisible();
+  await expect(page.getByText(/^Accept\./)).toBeVisible();
+});
+
+test("bad CSV rows are explained instead of crashing", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Quoted rate (IDR)").fill("9000000");
+  await page.getByLabel("Followers").fill("250000");
+  await page.getByLabel("Paste CSV rows").fill("post_date,views\nyesterday,-5");
+  await expect(page.locator(".errors")).toContainText("Row 1");
+});
+
+test("deliverable list follows the platform, with Other for free text", async ({ page }) => {
+  await open(page);
+  const deliverable = page.getByLabel("Deliverable");
+  await expect(deliverable).toHaveValue("video");
+  await page.getByLabel("Platform").selectOption("youtube");
+  await expect(deliverable).toHaveValue("integration");
+  await deliverable.selectOption("__other");
+  await page.getByLabel("Describe the deliverable").fill("live session");
+  await page.getByLabel("Quoted rate (IDR)").fill("9000000");
+  await page.getByLabel("Followers").fill("250000");
+  await page.getByRole("button", { name: "Quick numbers" }).click();
+  await page.getByLabel("Median views").fill("100000");
+  await page.getByLabel("Target cost per 1,000 views (IDR)").fill("20000");
+  await expect(page.locator(".stat").first()).toContainText("live session");
+});
+
+test("interface switches to Bahasa Indonesia and remembers it", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+  await expect(page.getByLabel("Coba contoh (data sintetis)")).toBeVisible();
+  await page.getByLabel("Coba contoh (data sintetis)").selectOption("demo-02");
+  await expect(page.locator(".lens").first()).toContainText("Kemahalan");
+  await expect(page.getByRole("heading", { name: "Tawaran balik" })).toBeVisible();
+  await expect(page.locator(".reco")).toContainText("terima kasih");
+  await page.reload();
+  await expect(page.getByLabel("Coba contoh (data sintetis)")).toBeEnabled();
+});
+
+test("theme switch overrides the system theme and is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await open(page);
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = await bg();
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await bg()).not.toBe(light);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Match system theme" }).click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
+  expect(await bg()).toBe(light);
+});
