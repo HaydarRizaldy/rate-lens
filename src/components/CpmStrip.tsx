@@ -83,11 +83,11 @@ export function CpmStrip({ cpm, target, market, t, lang }: Props) {
       </p>
       <figcaption className="legend">
         <span>
-          <span className="sw" style={{ background: "var(--fg)", height: 4, verticalAlign: 2 }} />
+          <span className="sw" style={{ background: "var(--ink)", height: 4, verticalAlign: 2 }} />
           {t.legendRange}
         </span>
         <span>
-          <span className="sw" style={{ background: "var(--typical)", borderRadius: "50%" }} />
+          <span className="sw" style={{ background: "var(--yellow)", borderRadius: "50%" }} />
           {t.legendTypical}
         </span>
         {target && (
@@ -95,8 +95,8 @@ export function CpmStrip({ cpm, target, market, t, lang }: Props) {
             <span
               className="sw"
               style={{
-                background: "var(--band)",
-                border: "1px solid var(--band-line)",
+                background: "var(--blue)",
+                border: "1.5px solid var(--ink)",
               }}
             />
             {t.legendTarget}
@@ -107,8 +107,8 @@ export function CpmStrip({ cpm, target, market, t, lang }: Props) {
             <span
               className="sw"
               style={{
-                background: "var(--market)",
-                border: "1px dashed var(--market-line)",
+                background: "var(--purple)",
+                border: "1.5px dashed var(--ink)",
               }}
             />
             {t.legendMarket}

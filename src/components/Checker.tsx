@@ -261,236 +261,238 @@ export function Checker() {
     <div className="layout">
       <form className="inputs" onSubmit={(e) => e.preventDefault()} aria-label={t.formLabel}>
         <p className="col-label">{t.inputs}</p>
-        <div className="card demo">
-          <label>
-            {t.demoLabel}
-            <select value={demoId} onChange={(e) => loadDemo(e.target.value)} disabled={!today}>
-              <option value="">{t.demoPlaceholder}</option>
-              {DEMO_CREATORS.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {lang === "id" ? `${DEMO_ID[c.id].label}: ${DEMO_ID[c.id].story}` : `${c.label}: ${c.story}`}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p className="hint">{t.demoHint}</p>
-        </div>
-
-        <fieldset className="card">
-          <legend>
-            <span className="step">1</span>
-            {t.stepQuote}
-          </legend>
-          <div className="grid2">
+        <div className="inputs-grid">
+          <div className="card demo">
             <label>
-              {t.platform}
-              <select value={platform} onChange={(e) => changePlatform(e.target.value as Platform)}>
-                {PLATFORMS.map((p) => (
-                  <option key={p} value={p}>
-                    {PLATFORM_LABEL[lang][p]}
+              {t.demoLabel}
+              <select value={demoId} onChange={(e) => loadDemo(e.target.value)} disabled={!today}>
+                <option value="">{t.demoPlaceholder}</option>
+                {DEMO_CREATORS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {lang === "id" ? `${DEMO_ID[c.id].label}: ${DEMO_ID[c.id].story}` : `${c.label}: ${c.story}`}
                   </option>
                 ))}
               </select>
             </label>
-            <label>
-              {t.followers}
-              <input inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} placeholder="250000" />
-              <Echo value={followers} kind="count" t={t} lang={lang} />
-            </label>
-            <div>
+            <p className="hint">{t.demoHint}</p>
+          </div>
+
+          <fieldset className="card">
+            <legend>
+              <span className="step">1</span>
+              {t.stepQuote}
+            </legend>
+            <div className="grid2">
               <label>
-                {t.deliverable}
-                <select value={deliverableChoice} onChange={(e) => setDeliverableChoice(e.target.value)}>
-                  {DELIVERABLES[platform].map((d) => (
-                    <option key={d} value={d}>
-                      {deliverableLabel(d, lang)}
+                {t.platform}
+                <select value={platform} onChange={(e) => changePlatform(e.target.value as Platform)}>
+                  {PLATFORMS.map((p) => (
+                    <option key={p} value={p}>
+                      {PLATFORM_LABEL[lang][p]}
                     </option>
                   ))}
-                  <option value={OTHER}>{t.other}</option>
                 </select>
               </label>
-              {deliverableChoice === OTHER && (
-                <label className="sr-label">
-                  <span className="sr-only">{t.describeDeliverable}</span>
-                  <input
-                    value={deliverableCustom}
-                    onChange={(e) => setDeliverableCustom(e.target.value)}
-                    placeholder={t.deliverablePlaceholder}
-                    autoFocus
+              <label>
+                {t.followers}
+                <input inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} placeholder="250000" />
+                <Echo value={followers} kind="count" t={t} lang={lang} />
+              </label>
+              <div>
+                <label>
+                  {t.deliverable}
+                  <select value={deliverableChoice} onChange={(e) => setDeliverableChoice(e.target.value)}>
+                    {DELIVERABLES[platform].map((d) => (
+                      <option key={d} value={d}>
+                        {deliverableLabel(d, lang)}
+                      </option>
+                    ))}
+                    <option value={OTHER}>{t.other}</option>
+                  </select>
+                </label>
+                {deliverableChoice === OTHER && (
+                  <label className="sr-label">
+                    <span className="sr-only">{t.describeDeliverable}</span>
+                    <input
+                      value={deliverableCustom}
+                      onChange={(e) => setDeliverableCustom(e.target.value)}
+                      placeholder={t.deliverablePlaceholder}
+                      autoFocus
+                    />
+                  </label>
+                )}
+              </div>
+              <label>
+                {t.quotedRate}
+                <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9.000.000" />
+                <Echo value={rate} kind="idr" t={t} lang={lang} />
+              </label>
+            </div>
+            <label style={{ marginTop: 4 }}>
+              {t.creatorName}
+              <input value={creatorName} onChange={(e) => setCreatorName(e.target.value)} />
+            </label>
+          </fieldset>
+
+          <fieldset className="card">
+            <legend>
+              <span className="step">2</span>
+              {t.stepPosts}
+            </legend>
+            <div className="seg" role="group" aria-label={t.inputMode}>
+              <button type="button" aria-pressed={mode === "full"} onClick={() => setMode("full")}>
+                {t.modeCsv}
+              </button>
+              <button type="button" aria-pressed={mode === "quick"} onClick={() => setMode("quick")}>
+                {t.modeQuick}
+              </button>
+            </div>
+            {mode === "full" ? (
+              <>
+                <label>
+                  {t.pasteCsv}
+                  <textarea
+                    value={postsText}
+                    onChange={(e) => {
+                      setPostsText(e.target.value);
+                      setDemoId("");
+                    }}
+                    spellCheck={false}
+                    placeholder={"post_date,views,likes,comments,shares,is_pinned,is_sponsored\n2026-11-02,120000,5400,210,90,false,false"}
                   />
                 </label>
-              )}
-            </div>
-            <label>
-              {t.quotedRate}
-              <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9.000.000" />
-              <Echo value={rate} kind="idr" t={t} lang={lang} />
-            </label>
-          </div>
-          <label style={{ marginTop: 4 }}>
-            {t.creatorName}
-            <input value={creatorName} onChange={(e) => setCreatorName(e.target.value)} />
-          </label>
-        </fieldset>
+                <div className="row" style={{ marginTop: 8 }}>
+                  <label className="btn">
+                    <UploadIcon />
+                    {t.uploadCsv}
+                    <input type="file" accept=".csv,text/csv" onChange={onFile} className="sr-only" />
+                  </label>
+                  <a className="link-sm row" style={{ gap: 5 }} href="/templates/posts.csv" download>
+                    <DownloadIcon />
+                    {t.downloadTemplate}
+                  </a>
+                </div>
+                <p className="hint">{t.csvHint}</p>
+              </>
+            ) : (
+              <>
+                <div className="grid2">
+                  <label>
+                    {t.medianViews}
+                    <input inputMode="numeric" value={quick.median} onChange={(e) => setQuick({ ...quick, median: e.target.value })} />
+                  </label>
+                  <label>
+                    {t.medianEngagements}
+                    <input
+                      inputMode="numeric"
+                      value={quick.engagements}
+                      onChange={(e) => setQuick({ ...quick, engagements: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    {t.lowViews}
+                    <input inputMode="numeric" value={quick.low} onChange={(e) => setQuick({ ...quick, low: e.target.value })} />
+                  </label>
+                  <label>
+                    {t.highViews}
+                    <input inputMode="numeric" value={quick.high} onChange={(e) => setQuick({ ...quick, high: e.target.value })} />
+                  </label>
+                </div>
+                <p className="hint">{t.quickHint}</p>
+              </>
+            )}
+          </fieldset>
 
-        <fieldset className="card">
-          <legend>
-            <span className="step">2</span>
-            {t.stepPosts}
-          </legend>
-          <div className="seg" role="group" aria-label={t.inputMode}>
-            <button type="button" aria-pressed={mode === "full"} onClick={() => setMode("full")}>
-              {t.modeCsv}
-            </button>
-            <button type="button" aria-pressed={mode === "quick"} onClick={() => setMode("quick")}>
-              {t.modeQuick}
-            </button>
-          </div>
-          {mode === "full" ? (
-            <>
-              <label>
-                {t.pasteCsv}
-                <textarea
-                  value={postsText}
-                  onChange={(e) => {
-                    setPostsText(e.target.value);
-                    setDemoId("");
-                  }}
-                  spellCheck={false}
-                  placeholder={"post_date,views,likes,comments,shares,is_pinned,is_sponsored\n2026-11-02,120000,5400,210,90,false,false"}
-                />
-              </label>
-              <div className="row" style={{ marginTop: 8 }}>
-                <label className="btn">
-                  <UploadIcon />
-                  {t.uploadCsv}
-                  <input type="file" accept=".csv,text/csv" onChange={onFile} className="sr-only" />
-                </label>
-                <a className="link-sm row" style={{ gap: 5 }} href="/templates/posts.csv" download>
-                  <DownloadIcon />
-                  {t.downloadTemplate}
-                </a>
-              </div>
-              <p className="hint">{t.csvHint}</p>
-            </>
-          ) : (
-            <>
+          <fieldset className="card">
+            <legend>
+              <span className="step">3</span>
+              {t.stepBudget}
+            </legend>
+            <div className="seg" role="group" aria-label={t.targetType}>
+              <button type="button" aria-pressed={targetMode === "single"} onClick={() => setTargetMode("single")}>
+                {t.oneTarget}
+              </button>
+              <button type="button" aria-pressed={targetMode === "range"} onClick={() => setTargetMode("range")}>
+                {t.range}
+              </button>
+            </div>
+            {targetMode === "single" ? (
               <div className="grid2">
                 <label>
-                  {t.medianViews}
-                  <input inputMode="numeric" value={quick.median} onChange={(e) => setQuick({ ...quick, median: e.target.value })} />
-                </label>
-                <label>
-                  {t.medianEngagements}
-                  <input
+                  {t.targetCpm}
+                  <Affixed
+                    pre="Rp"
                     inputMode="numeric"
-                    value={quick.engagements}
-                    onChange={(e) => setQuick({ ...quick, engagements: e.target.value })}
+                    value={targetSingle}
+                    onChange={(e) => setTargetSingle(e.target.value)}
+                    placeholder="20000"
                   />
                 </label>
                 <label>
-                  {t.lowViews}
-                  <input inputMode="numeric" value={quick.low} onChange={(e) => setQuick({ ...quick, low: e.target.value })} />
-                </label>
-                <label>
-                  {t.highViews}
-                  <input inputMode="numeric" value={quick.high} onChange={(e) => setQuick({ ...quick, high: e.target.value })} />
+                  {t.tolerance}
+                  <span className="assume">{t.assumption}</span>
+                  <Affixed suf="%" inputMode="numeric" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
                 </label>
               </div>
-              <p className="hint">{t.quickHint}</p>
-            </>
-          )}
-        </fieldset>
+            ) : (
+              <div className="grid2">
+                <label>
+                  {t.lowestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={targetLow} onChange={(e) => setTargetLow(e.target.value)} />
+                </label>
+                <label>
+                  {t.highestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={targetHigh} onChange={(e) => setTargetHigh(e.target.value)} />
+                </label>
+              </div>
+            )}
+            <p className="hint">{t.cpmHint}</p>
+          </fieldset>
 
-        <fieldset className="card">
-          <legend>
-            <span className="step">3</span>
-            {t.stepBudget}
-          </legend>
-          <div className="seg" role="group" aria-label={t.targetType}>
-            <button type="button" aria-pressed={targetMode === "single"} onClick={() => setTargetMode("single")}>
-              {t.oneTarget}
-            </button>
-            <button type="button" aria-pressed={targetMode === "range"} onClick={() => setTargetMode("range")}>
-              {t.range}
-            </button>
-          </div>
-          {targetMode === "single" ? (
-            <div className="grid2">
-              <label>
-                {t.targetCpm}
-                <Affixed
-                  pre="Rp"
-                  inputMode="numeric"
-                  value={targetSingle}
-                  onChange={(e) => setTargetSingle(e.target.value)}
-                  placeholder="20000"
-                />
-              </label>
-              <label>
-                {t.tolerance}
-                <span className="assume">{t.assumption}</span>
-                <Affixed suf="%" inputMode="numeric" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
-              </label>
+          <details className="card half">
+            <summary>
+              {t.marketRange} <span className="sum-note">{t.marketNote}</span>
+            </summary>
+            <div className="body">
+              <div className="grid2">
+                <label>
+                  {t.lowestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={marketLow} onChange={(e) => setMarketLow(e.target.value)} />
+                </label>
+                <label>
+                  {t.highestCpm}
+                  <Affixed pre="Rp" inputMode="numeric" value={marketHigh} onChange={(e) => setMarketHigh(e.target.value)} />
+                </label>
+              </div>
+              <p className="hint">{t.marketHint}</p>
             </div>
-          ) : (
-            <div className="grid2">
-              <label>
-                {t.lowestCpm}
-                <Affixed pre="Rp" inputMode="numeric" value={targetLow} onChange={(e) => setTargetLow(e.target.value)} />
-              </label>
-              <label>
-                {t.highestCpm}
-                <Affixed pre="Rp" inputMode="numeric" value={targetHigh} onChange={(e) => setTargetHigh(e.target.value)} />
-              </label>
-            </div>
-          )}
-          <p className="hint">{t.cpmHint}</p>
-        </fieldset>
+          </details>
 
-        <details className="card">
-          <summary>
-            {t.marketRange} <span className="sum-note">{t.marketNote}</span>
-          </summary>
-          <div className="body">
-            <div className="grid2">
-              <label>
-                {t.lowestCpm}
-                <Affixed pre="Rp" inputMode="numeric" value={marketLow} onChange={(e) => setMarketLow(e.target.value)} />
-              </label>
-              <label>
-                {t.highestCpm}
-                <Affixed pre="Rp" inputMode="numeric" value={marketHigh} onChange={(e) => setMarketHigh(e.target.value)} />
-              </label>
+          <details className="card half">
+            <summary>
+              {t.settings} <span className="sum-note">{t.settingsNote}</span>
+            </summary>
+            <div className="body">
+              <div className="grid2">
+                <label>
+                  {t.maturity}
+                  <span className="assume">{t.assumption}</span>
+                  <input inputMode="numeric" value={maturityDays} onChange={(e) => setMaturityDays(e.target.value)} />
+                </label>
+                <label>
+                  {t.brandedFactor}
+                  <span className="assume">{t.assumption}</span>
+                  <input inputMode="decimal" value={factor} onChange={(e) => setFactor(e.target.value)} />
+                </label>
+                <label>
+                  {t.asOf}
+                  <input type="date" value={asOfOverride || today || ""} onChange={(e) => setAsOfOverride(e.target.value)} />
+                </label>
+              </div>
+              <p className="hint">{t.settingsHint}</p>
             </div>
-            <p className="hint">{t.marketHint}</p>
-          </div>
-        </details>
-
-        <details className="card">
-          <summary>
-            {t.settings} <span className="sum-note">{t.settingsNote}</span>
-          </summary>
-          <div className="body">
-            <div className="grid2">
-              <label>
-                {t.maturity}
-                <span className="assume">{t.assumption}</span>
-                <input inputMode="numeric" value={maturityDays} onChange={(e) => setMaturityDays(e.target.value)} />
-              </label>
-              <label>
-                {t.brandedFactor}
-                <span className="assume">{t.assumption}</span>
-                <input inputMode="decimal" value={factor} onChange={(e) => setFactor(e.target.value)} />
-              </label>
-              <label>
-                {t.asOf}
-                <input type="date" value={asOfOverride || today || ""} onChange={(e) => setAsOfOverride(e.target.value)} />
-              </label>
-            </div>
-            <p className="hint">{t.settingsHint}</p>
-          </div>
-        </details>
+          </details>
+        </div>
       </form>
 
       <div className="results">

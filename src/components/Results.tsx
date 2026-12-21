@@ -128,8 +128,8 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
   }
 
   return (
-    <div aria-live="polite">
-      <section className="card hero" aria-labelledby="verdict-h">
+    <div className="bento">
+      <section className="card hero span-6" aria-labelledby="verdict-h">
         <div className={`hero-band v-${lead.verdict}`}>
           <div className="hero-kicker">
             <span>{leadSource}</span>
@@ -138,36 +138,36 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
               {t.confidenceLevel[reach.confidence]}
             </span>
           </div>
-          <h2 id="verdict-h" className="hero-verdict">
-            <span className="dot" />
-            {headline}
-          </h2>
-          {subline && <p className="hero-line">{subline}</p>}
-        </div>
-        <div className="stats">
-          <div className="stat">
-            <div className="k">{t.quoted}</div>
-            <div className="v">{formatIdr(quote.rateIdr, ui)}</div>
-            <div className="s">
-              {deliverableLabel(quote.deliverable, ui)} · {PLATFORM_SHORT[quote.platform]}
-            </div>
-          </div>
-          <div className="stat">
-            <div className="k">{t.suggestedRate}</div>
-            <div className="v">{fair ? formatIdr(fair.suggested, ui) : "—"}</div>
-            <div className="s">{fair ? t.rangeOf(`Rp\u00a0${formatCount(fair.low)}`, formatCount(fair.high)) : t.needsBand}</div>
-          </div>
-          <div className="stat">
-            <div className="k">{t.expectedViews}</div>
-            <div className="v">{reach.views ? formatCount(reach.views.p50) : "—"}</div>
-            <div className="s">
-              {reach.views ? t.likelyRange(formatCount(reach.views.p25), formatCount(reach.views.p75)) : t.noUsablePosts}
-            </div>
+          {/* Only the headline is announced on change, not the whole panel after every keystroke. */}
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="verdict-h" className="hero-verdict">
+              <span className="dot" />
+              {headline}
+            </h2>
+            {subline && <p className="hero-line">{subline}</p>}
           </div>
         </div>
       </section>
 
-      <section className="card" aria-labelledby="lenses-h">
+      <div className="card stat span-2 tint-yellow">
+        <div className="k">{t.quoted}</div>
+        <div className="v">{formatIdr(quote.rateIdr, ui)}</div>
+        <div className="s">
+          {deliverableLabel(quote.deliverable, ui)} · {PLATFORM_SHORT[quote.platform]}
+        </div>
+      </div>
+      <div className="card stat span-2 tint-blue">
+        <div className="k">{t.suggestedRate}</div>
+        <div className="v">{fair ? formatIdr(fair.suggested, ui) : "—"}</div>
+        <div className="s">{fair ? t.rangeOf(`Rp\u00a0${formatCount(fair.low)}`, formatCount(fair.high)) : t.needsBand}</div>
+      </div>
+      <div className="card stat span-2 tint-pink">
+        <div className="k">{t.expectedViews}</div>
+        <div className="v">{reach.views ? formatCount(reach.views.p50) : "—"}</div>
+        <div className="s">{reach.views ? t.likelyRange(formatCount(reach.views.p25), formatCount(reach.views.p75)) : t.noUsablePosts}</div>
+      </div>
+
+      <section className="card span-6" aria-labelledby="lenses-h">
         <h2 id="lenses-h" className="section-title">
           {t.threeLenses}
         </h2>
@@ -180,11 +180,42 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
           <span className={`dot ${rated.length > 1 && rated[0].verdict !== rated[1].verdict ? "warn-dot" : ""}`} />
           {agreement}
         </p>
+      </section>
+
+      <section className="card span-4" aria-label={t.chartTitle}>
         <CpmStrip cpm={prices.cpm} target={target} market={market} t={t} lang={ui} />
       </section>
 
+      <section className="card span-2 glance" aria-labelledby="glance-h">
+        <h2 id="glance-h" className="section-title">
+          {t.glance}
+        </h2>
+        <dl>
+          <div>
+            <dt>{t.tier}</dt>
+            <dd>{t.tiers[result.tier]}</dd>
+          </div>
+          <div>
+            <dt>{t.dataQuality}</dt>
+            <dd className="row" style={{ gap: 8 }}>
+              <Meter level={reach.confidence} />
+              {t.levels[reach.confidence]}
+            </dd>
+          </div>
+          <div>
+            <dt>{t.valueScore}</dt>
+            <dd>
+              {orDash(result.valueScore, (v) =>
+                v.toLocaleString(ui === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              )}
+              {result.valueScore !== null && <small>{result.valueScore >= 1 ? t.valueBetter : t.valueWorse}</small>}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       {reco && (
-        <section className="card" aria-labelledby="reco-h">
+        <section className="card span-6" aria-labelledby="reco-h">
           <div className="reco-head">
             <h2 id="reco-h" className="section-title">
               {reco.kind === "accept" ? t.recommendation : t.counteroffer}
@@ -211,7 +242,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         </section>
       )}
 
-      <section className="card" aria-labelledby="numbers-h">
+      <section className="card span-6" aria-labelledby="numbers-h">
         <h2 id="numbers-h" className="section-title">
           {t.numbers}
         </h2>
@@ -222,16 +253,6 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
               <dd>{t.fromMarket}</dd>
             </>
           )}
-          <dt>{t.valueScore}</dt>
-          <dd>
-            {orDash(
-              result.valueScore,
-              (v) =>
-                `${v.toLocaleString(ui === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${v >= 1 ? t.valueBetter : t.valueWorse}`,
-            )}
-          </dd>
-          <dt>{t.tier}</dt>
-          <dd>{t.tiers[result.tier]}</dd>
           <dt>{t.confidence}</dt>
           <dd>{t.confidenceNote[reach.confidence]}</dd>
         </dl>
@@ -281,7 +302,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
       </section>
 
       {reach.mode === "full" && (
-        <section className="card" aria-labelledby="posts-h">
+        <section className="card span-6" aria-labelledby="posts-h">
           <h2 id="posts-h" className="section-title">
             {t.postsUsed(reach.usedIds.length, reach.excluded.length)}
           </h2>
