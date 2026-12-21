@@ -220,6 +220,8 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
             <h2 id="reco-h" className="section-title">
               {reco.kind === "accept" ? t.recommendation : t.counteroffer}
             </h2>
+            <div className="seg-labelled">
+            <span className="seg-label" aria-hidden="true">{t.messageLang}</span>
             <div className="seg" role="group" aria-label={t.messageLang}>
               <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
                 EN
@@ -227,6 +229,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
               <button type="button" aria-pressed={lang === "id"} onClick={() => setLang("id")}>
                 ID
               </button>
+            </div>
             </div>
           </div>
           <div className={`reco ${reco.kind}`}>
@@ -257,7 +260,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
           <dd>{t.confidenceNote[reach.confidence]}</dd>
         </dl>
 
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={t.impliedPrices}>
           <table>
             <caption className="sr-only">{t.impliedPrices}</caption>
             <thead>
@@ -314,7 +317,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
           {excludedRows.length === 0 ? (
             <p className="empty">{t.allUsed}</p>
           ) : (
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="posts-h">
               <table>
                 <thead>
                   <tr>

@@ -1,16 +1,18 @@
 # RateLens
 
-A KOL quote fairness checker.
+Checks whether a KOL's quoted rate is fair for the views they're likely to get.
 
-Is a KOL's quoted rate fair for the reach they are likely to deliver? This tool turns a quote and a creator's recent posts into cost-per-view ranges and a clear, explained verdict. It runs entirely in your browser: nothing you paste is uploaded or stored.
+Paste a quote and the creator's recent posts, and RateLens works out what you'd pay per view and per 1,000 views, then compares that with your own budget. Everything runs in your browser. Nothing you paste is uploaded or stored.
 
-> Status: work in progress. The single-check screen works (Lens 1 and an optional market range, with synthetic demo creators). Rate history (Lens 2), batch mode and the calibration panel are next. See `PRD.md` for the plan.
+Live at **https://ratelens-kol.vercel.app**. The single-check screen works with your own target CPM (Lens 1) and an optional market range (Lens 3), and there are ten synthetic demo creators to try. Rate history (Lens 2), batch mode and the calibration panel come next; `PRD.md` has the plan.
 
 ## How it judges a quote
 
-- **Reach**: P25 / P50 / P75 views from the creator's recent mature posts (pinned, too-recent, duplicate and outlier posts are set aside and listed).
-- **Price**: cost per view, per 1,000 views (CPM) and per engagement, as best / typical / worst cases.
-- **Verdict**: compared with your own target CPM range (Lens 1), and optionally your past deals (Lens 2, coming) and a cited market range (Lens 3).
+It starts with reach. RateLens takes the creator's recent posts that are old enough to have settled, and reads the 25th, 50th and 75th percentile of their views. Pinned, too-recent, duplicate and outlier posts are set aside, and the result lists each one with the reason.
+
+Those three view counts turn the quote into a best, typical and worst case for cost per view, per 1,000 views (CPM) and per engagement.
+
+The verdict compares the typical CPM with the target range you set. A market range you trust can be added as a second check, and your own past deals will be a third once Lens 2 ships.
 
 All formulas, defaults and assumptions: [`docs/FORMULAS.md`](docs/FORMULAS.md).
 
@@ -34,4 +36,4 @@ All example data is synthetic. The repo contains no real creators, rates or deal
 
 ## Deploy
 
-Static export hosted on Vercel; headers and the Content-Security-Policy live in `vercel.json`. Steps and checks: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+The site is a static export hosted on Vercel, and every push to `main` redeploys it. Headers and the Content-Security-Policy are in `vercel.json`. Setup steps and checks: [`docs/DEPLOY.md`](docs/DEPLOY.md).

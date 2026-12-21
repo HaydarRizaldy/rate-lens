@@ -107,7 +107,7 @@ describe("recommend", () => {
     expect({ ...en, text: plain(en?.text) }).toEqual({
       kind: "counter",
       suggested: 11_250_000,
-      text: "Hi Sam, thanks for the quote. Based on your recent posts (median around 450K views), our budget for one video works out to Rp 4,500,000–Rp 18,000,000. Could we agree on Rp 11,250,000?",
+      text: "Hi Sam, thanks for the quote. Your recent posts typically get around 450K views, so our budget for one video is Rp 4,500,000–Rp 18,000,000. Would Rp 11,250,000 work for you?",
     });
     const id = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "id");
     expect(id?.text).toMatch(/^Halo, terima kasih/);

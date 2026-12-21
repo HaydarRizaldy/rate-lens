@@ -266,7 +266,8 @@ h2 {
   grid-column: span 1;
 }
 
-.inputs-grid > .half[open] {
+/* Once either tile is open, both go full width so the closed one isn't left half-width beside a gap. */
+.inputs-grid:has(> .half[open]) > .half {
   grid-column: span 2;
 }
 
@@ -436,7 +437,7 @@ input[type="radio"] {
   height: 17px;
   margin: 0 8px 0 0;
   padding: 0;
-  accent-color: #111;
+  accent-color: var(--ink);
   box-shadow: none;
   transform: none;
 }
@@ -654,6 +655,10 @@ details > summary {
   padding: 14px 16px;
   font-size: 14px;
   font-weight: 700;
+}
+
+/* Only closed tiles stretch their header to match a taller neighbour; an open one must leave room for its body. */
+details:not([open]) > summary {
   min-height: 100%;
 }
 
@@ -1110,6 +1115,7 @@ details > .body {
 /* Tables */
 .table-wrap {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: var(--bw) solid var(--ink);
   border-radius: 10px;
 }
@@ -1422,5 +1428,54 @@ td.hl {
 
   .stat .v {
     font-size: 18px;
+  }
+}
+
+/* Polish: message-language label, theme-aware browser surfaces, tables that fit phones */
+.seg-labelled {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seg-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+::selection {
+  background: var(--yellow);
+  color: #111;
+}
+
+input,
+textarea {
+  caret-color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 8px 4px;
+  }
+
+  thead th {
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+  }
+
+  td:not(:last-child) {
+    white-space: nowrap;
+  }
+
+  td .pill,
+  td .check {
+    white-space: normal;
+    text-align: left;
   }
 }

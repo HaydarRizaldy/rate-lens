@@ -28,7 +28,7 @@ export function recommend(quote: Quote, reach: Reach, fair: FairRate | null, lan
   const deliverable = quote.deliverable.trim();
   const text =
     lang === "id"
-      ? `Halo${name ? ` ${name}` : ""}, terima kasih atas penawarannya. Berdasarkan performa konten terbaru kamu (median sekitar ${views} views), budget kami untuk 1 ${deliverable} ada di kisaran ${formatIdr(fair.low, "id")}–${formatIdr(fair.high, "id")}. Apakah bisa di ${formatIdr(suggested, "id")}?`
-      : `Hi${name ? ` ${name}` : ""}, thanks for the quote. Based on your recent posts (median around ${views} views), our budget for one ${deliverable} works out to ${formatIdr(fair.low)}–${formatIdr(fair.high)}. Could we agree on ${formatIdr(suggested)}?`;
+      ? `Halo${name ? ` ${name}` : ""}, terima kasih atas penawarannya. Konten terbaru kamu biasanya dapat sekitar ${views} views, jadi budget kami untuk 1 ${deliverable} ada di ${formatIdr(fair.low, "id")}–${formatIdr(fair.high, "id")}. Kalau di ${formatIdr(suggested, "id")}, apakah bisa?`
+      : `Hi${name ? ` ${name}` : ""}, thanks for the quote. Your recent posts typically get around ${views} views, so our budget for one ${deliverable} is ${formatIdr(fair.low)}–${formatIdr(fair.high)}. Would ${formatIdr(suggested)} work for you?`;
   return { kind: "counter", text, suggested };
 }
