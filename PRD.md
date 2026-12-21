@@ -118,8 +118,10 @@ Evaluated in this order:
 
 ### 7.5 Suggested fair rate and counteroffer (C9)
 - Fair rate range = `band_low × P50 views ÷ 1000` to `band_high × P50 views ÷ 1000` (Lens 1 band; Lens 3 if Lens 1 is empty; none if neither); suggested rate = `band_mid × P50 views ÷ 1000`.
-- **Only when the quote is above the suggested rate** (Overpriced, Borderline-over, or Fair but above the band mid): counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
+- **Only when the quote is above the suggested rate and the verdict is not Fair** (Overpriced or Borderline-over): counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
 - When the quote is at or below the suggested rate: show "Accept — the quote is at or below the suggested rate" instead of a counteroffer (never ask a KOL for a higher price).
+- **Fair but above the suggested rate** (changed 2026-12-22): show "Fair — fine to accept; if you'd like to negotiate, try IDR C" instead of a counteroffer, so the advice never contradicts the verdict. The verdict used is the one from the lens whose band set the fair rate.
+- The value score is not shown on the single check (the headline already states the same gap as "X% above/below the suggested rate"); it is kept for ranking the batch shortlist (§7.6).
 - Tone and language: English and Bahasa Indonesia templates.
 
 ### 7.6 Batch shortlist
@@ -198,4 +200,6 @@ Benchmark research no longer blocks the engine (C1 + C11).
 - **Release:** stays local/private until Phase 5 is done; first public version is complete (no early v0.1).
 - **Percentiles:** linear interpolation (`PERCENTILE.INC`), so results can be checked in a spreadsheet.
 - **Language:** English UI; counteroffer templates in English and Bahasa Indonesia.
+- **Messages:** every engine, parser and form message carries a `code` plus values; the UI translates by code, and a code without an Indonesian text fails the type check (2026-12-22).
+- **Form state, draft and share link (2026-12-22):** the single-check form is one state object with one reducer. It is saved as a draft in the visitor's browser (localStorage) and survives a reload; "Clear form" resets it. "Copy link" puts the deflate-compressed form in the URL after `#`, which browsers never send to a server, with the as-of date pinned so the recipient sees the same result. The link holds the entered numbers, and the UI says so.
 - **Remote:** no GitHub repo or Vercel project is created until the owner asks; commits carry the owner's identity only.

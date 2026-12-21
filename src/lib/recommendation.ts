@@ -1,4 +1,4 @@
-import type { FairRate, Quote, Reach } from "../engine/index.ts";
+import type { FairRate, Quote, Reach, Verdict } from "../engine/index.ts";
 import { formatCount, formatIdr, type Lang } from "./format.ts";
 
 export type Recommendation =
@@ -7,11 +7,20 @@ export type Recommendation =
   | null;
 
 /**
- * PRD §7.5: a counteroffer only when the quote is above the suggested rate;
- * otherwise recommend accepting (never ask a KOL for a higher price).
+ * PRD §7.5: a counteroffer only when the quote is above the suggested rate and the verdict
+ * (from the lens whose band set the fair rate) isn't Fair. A Fair quote above the suggested
+ * rate gets "fine to accept, or try X", so the advice never contradicts the verdict.
+ * At or below the suggested rate: accept (never ask a KOL for a higher price).
  * Null when there is no fair rate (no band or no usable reach).
  */
-export function recommend(quote: Quote, reach: Reach, fair: FairRate | null, lang: Lang, creatorName = ""): Recommendation {
+export function recommend(
+  quote: Quote,
+  reach: Reach,
+  fair: FairRate | null,
+  verdict: Verdict,
+  lang: Lang,
+  creatorName = "",
+): Recommendation {
   if (fair === null || reach.views === null) return null;
   const suggested = Math.round(fair.suggested / 1000) * 1000;
   const name = creatorName.trim();
@@ -21,6 +30,14 @@ export function recommend(quote: Quote, reach: Reach, fair: FairRate | null, lan
       lang === "id"
         ? `Terima. ${formatIdr(quote.rateIdr, "id")} sudah di bawah atau sama dengan harga yang disarankan (${formatIdr(suggested, "id")}).`
         : `Accept. ${formatIdr(quote.rateIdr)} is at or below the suggested rate (${formatIdr(suggested)}).`;
+    return { kind: "accept", text, suggested };
+  }
+
+  if (verdict === "fair") {
+    const text =
+      lang === "id"
+        ? `Wajar. ${formatIdr(quote.rateIdr, "id")} masih dalam rentang kamu, jadi aman untuk diterima. Kalau mau menawar, kamu bisa coba ${formatIdr(suggested, "id")}, titik tengah rentang kamu.`
+        : `Fair. ${formatIdr(quote.rateIdr)} is within your range, so it's fine to accept. If you'd like to negotiate, you could try ${formatIdr(suggested)}, the middle of your range.`;
     return { kind: "accept", text, suggested };
   }
 

@@ -297,7 +297,8 @@ describe("runCheck", () => {
   it("is unrated when no posts are usable", () => {
     const r = runCheck({ quote: QUOTE, posts: [post(1, 1, { isPinned: true })], targetBand: { low: 1, high: 2 }, asOf: AS_OF });
     if (!r.ok) throw new Error("expected ok");
-    expect(r.lens1.reason).toMatch(/no usable reach/);
+    expect(r.lens1.reason?.code).toBe("no_reach");
+    expect(r.lens1.reason?.message).toMatch(/no usable reach/);
     expect(r.fairRate).toBeNull();
     expect(r.valueScore).toBeNull();
   });

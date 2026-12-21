@@ -1,6 +1,6 @@
-// Interface text in English and Bahasa Indonesia. The engine and parser keep English messages
-// (they are tested and cross-checked as they are); translateMessage() maps them for display.
-import type { ExclusionReason, Platform, Tier, Verdict } from "../engine/index.ts";
+// Interface text in English and Bahasa Indonesia. Engine, parser and form messages carry a code;
+// messageText() turns a code into text in either language.
+import type { ExclusionReason, Message, MessageCode, MessageParams, Platform, Tier, Verdict } from "../engine/index.ts";
 import { DELIVERABLES } from "./deliverables.ts";
 import type { Lang } from "./format.ts";
 
@@ -21,6 +21,13 @@ const en = {
   demoLabel: "Try an example (synthetic data)",
   demoPlaceholder: "Choose a demo creator…",
   demoHint: "Each demo fills the form below. Edit any field and the result updates live.",
+  clearForm: "Clear form",
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
+  shareHint: "The link holds everything you entered, so anyone you send it to can see those numbers. Nothing goes to a server.",
+  linkTooLong: "This check is too big to fit in a link. Share the CSV file instead.",
+  linkFailed: "Couldn't copy the link. Your browser may be blocking clipboard access.",
+  openedFromLink: (date: string) => `Opened from a shared link. Post age is measured as of ${date}, the day it was shared.`,
 
   stepQuote: "The quote",
   platform: "Platform",
@@ -150,9 +157,8 @@ const en = {
   numbers: "The numbers",
   fairRate: "Fair rate",
   fromMarket: "From the market range (no target set)",
-  valueScore: "Value score",
-  valueBetter: "better than the middle of your range",
-  valueWorse: "worse than the middle of your range",
+  glancePosts: "Posts used",
+  glancePostsOf: (n: number) => `of ${n} given`,
   glance: "At a glance",
   dataQuality: "Data quality",
   levels: { low: "Low", medium: "Medium", high: "High" },
@@ -209,6 +215,13 @@ const id: Strings = {
   demoLabel: "Coba contoh (data sintetis)",
   demoPlaceholder: "Pilih kreator demo…",
   demoHint: "Setiap demo mengisi formulir di bawah. Ubah isian apa pun, hasilnya langsung ikut berubah.",
+  clearForm: "Kosongkan formulir",
+  copyLink: "Salin link",
+  linkCopied: "Link disalin",
+  shareHint: "Link ini memuat semua yang kamu isi, jadi siapa pun yang menerimanya bisa melihat angka-angka itu. Tidak ada yang dikirim ke server.",
+  linkTooLong: "Pengecekan ini terlalu besar untuk dimuat dalam link. Bagikan file CSV-nya saja.",
+  linkFailed: "Link tidak bisa disalin. Mungkin browser kamu memblokir akses clipboard.",
+  openedFromLink: (date) => `Dibuka dari link yang dibagikan. Umur postingan dihitung per ${date}, tanggal link dibagikan.`,
 
   stepQuote: "Penawaran",
   platform: "Platform",
@@ -332,9 +345,8 @@ const id: Strings = {
   numbers: "Angka-angkanya",
   fairRate: "Harga wajar",
   fromMarket: "Dari rentang pasar (belum ada target)",
-  valueScore: "Skor nilai",
-  valueBetter: "lebih baik dari titik tengah rentang kamu",
-  valueWorse: "lebih buruk dari titik tengah rentang kamu",
+  glancePosts: "Postingan dipakai",
+  glancePostsOf: (n) => `dari ${n} yang diisi`,
   glance: "Sekilas",
   dataQuality: "Kualitas data",
   levels: { low: "Rendah", medium: "Sedang", high: "Tinggi" },
@@ -429,53 +441,38 @@ export function fieldLabel(field: string, lang: Lang): string {
   return field.replace(/_/g, " ");
 }
 
-const EXACT_ID: Record<string, string> = {
-  "give either posts (full mode) or quick stats (quick mode), not both":
-    "isi postingan (mode lengkap) atau angka cepat (mode cepat), jangan keduanya",
-  "followers must be a number above 0": "pengikut harus berupa angka di atas 0",
-  "deliverable is required": "jenis konten wajib diisi",
-  "rate_idr must be a number above 0": "harga harus berupa angka di atas 0",
-  "post_date must be a real date in YYYY-MM-DD format": "post_date harus tanggal yang valid dengan format YYYY-MM-DD",
-  "post_date must be YYYY-MM-DD or DD/MM/YYYY": "post_date harus berformat YYYY-MM-DD atau DD/MM/YYYY",
-  "is_pinned must be true or false": "is_pinned harus true atau false",
-  "is_sponsored must be true, false or empty": "is_sponsored harus true, false atau kosong",
-  "median_views must be a number above 0": "median views harus berupa angka di atas 0",
-  "low_views cannot be above median_views": "views terendah tidak boleh di atas median views",
-  "high_views cannot be below median_views": "views tertinggi tidak boleh di bawah median views",
-  "branded factor must be above 0 and at most 1": "faktor branded harus di atas 0 dan paling besar 1",
-  "maturity window must be a whole number of days, 0 or more": "batas umur postingan harus bilangan bulat hari, 0 atau lebih",
-  "max posts must be a whole number of 1 or more": "jumlah postingan maksimum harus bilangan bulat 1 atau lebih",
-  "enter both numbers, with the low value above 0 and not above the high value":
-    "isi kedua angka, dengan nilai terendah di atas 0 dan tidak melebihi nilai tertinggi",
-  "target CPM must be above 0 and tolerance between 0 and 99%": "target CPM harus di atas 0 dan toleransi antara 0 dan 99%",
-  "no band set": "belum ada rentang",
-  "no usable reach (no posts, or P25 views = 0)": "tidak ada jangkauan yang bisa dipakai (tidak ada postingan, atau views P25 = 0)",
-  "No is_pinned column: every post is treated as not pinned.": "Tidak ada kolom is_pinned: semua postingan dianggap tidak disematkan.",
-};
+/** Indonesian text for every message code; `satisfies` makes a code without a translation a type error. */
+const ID_MESSAGES = {
+  input_posts_or_quick: () => "isi postingan (mode lengkap) atau angka cepat (mode cepat), jangan keduanya",
+  platform_invalid: (p) => `platform harus salah satu dari ${p.platforms}`,
+  followers_invalid: () => "pengikut harus berupa angka di atas 0",
+  deliverable_required: () => "jenis konten wajib diisi",
+  rate_invalid: () => "harga harus berupa angka di atas 0",
+  post_date_invalid: () => "post_date harus tanggal yang valid dengan format YYYY-MM-DD",
+  post_date_format: () => "post_date harus berformat YYYY-MM-DD atau DD/MM/YYYY",
+  number_min_zero: (p) => `${p.field} harus berupa angka 0 atau lebih`,
+  is_pinned_invalid: () => "is_pinned harus true atau false",
+  is_sponsored_invalid: () => "is_sponsored harus true, false atau kosong",
+  median_views_invalid: () => "median views harus berupa angka di atas 0",
+  low_above_median: () => "views terendah tidak boleh di atas median views",
+  high_below_median: () => "views tertinggi tidak boleh di bawah median views",
+  band_invalid: (p) => `${p.field} perlu nilai terendah > 0 dan tertinggi ≥ terendah`,
+  branded_factor_invalid: () => "faktor branded harus di atas 0 dan paling besar 1",
+  maturity_invalid: () => "batas umur postingan harus bilangan bulat hari, 0 atau lebih",
+  max_posts_invalid: () => "jumlah postingan maksimum harus bilangan bulat 1 atau lebih",
+  missing_column: (p) => `kolom "${p.column}" tidak ada`,
+  csv_parse: (p) => `CSV tidak bisa dibaca: ${p.detail}`,
+  warn_no_engagement_columns: (p) =>
+    `Tidak ada kolom ${p.columns}: dihitung 0, jadi engagement terhitung lebih sedikit dan biaya per engagement terlihat lebih tinggi dari sebenarnya.`,
+  warn_no_pinned_column: () => "Tidak ada kolom is_pinned: semua postingan dianggap tidak disematkan.",
+  band_inputs_invalid: () => "isi kedua angka, dengan nilai terendah di atas 0 dan tidak melebihi nilai tertinggi",
+  target_invalid: () => "target CPM harus di atas 0 dan toleransi antara 0 dan 99%",
+  many_creators: (p) => `ada ${p.count} kreator (${p.sample}…); satu pengecekan hanya untuk satu kreator`,
+  no_band: () => "belum ada rentang",
+  no_reach: () => "tidak ada jangkauan yang bisa dipakai (tidak ada postingan, atau views P25 = 0)",
+} satisfies Record<MessageCode, (p: MessageParams) => string>;
 
-const PATTERNS_ID: [RegExp, (m: RegExpMatchArray) => string][] = [
-  [/^(\w+) must be a number of 0 or more$/, (m) => `${m[1]} harus berupa angka 0 atau lebih`],
-  [/^missing column "(.+)"$/, (m) => `kolom "${m[1]}" tidak ada`],
-  [/^platform must be one of (.+)$/, (m) => `platform harus salah satu dari ${m[1]}`],
-  [/^(.+) needs low > 0 and high ≥ low$/, (m) => `${m[1]} perlu nilai terendah > 0 dan tertinggi ≥ terendah`],
-  [
-    /^found (\d+) creators \((.+)\); a single check takes one creator at a time$/,
-    (m) => `ada ${m[1]} kreator (${m[2]}); satu pengecekan hanya untuk satu kreator`,
-  ],
-  [
-    /^No (.+) column: counted as 0, so engagements are undercounted and cost per engagement looks higher than it is\.$/,
-    (m) =>
-      `Tidak ada kolom ${m[1]}: dihitung 0, jadi engagement terhitung lebih sedikit dan biaya per engagement terlihat lebih tinggi dari sebenarnya.`,
-  ],
-];
-
-/** Translates an engine or parser message for display; anything unknown is shown in English. */
-export function translateMessage(message: string, lang: Lang): string {
-  if (lang === "en") return message;
-  if (message in EXACT_ID) return EXACT_ID[message];
-  for (const [re, f] of PATTERNS_ID) {
-    const m = message.match(re);
-    if (m) return f(m);
-  }
-  return message;
+/** Text for an engine, parser or form message in the interface language. */
+export function messageText(m: Message, lang: Lang): string {
+  return lang === "id" ? ID_MESSAGES[m.code](m.params) : m.message;
 }

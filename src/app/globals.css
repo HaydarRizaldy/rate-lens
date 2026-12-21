@@ -1275,6 +1275,57 @@ td.hl {
   margin: 0;
 }
 
+/* Results header (label + Copy link), demo card footer (hint + Clear), one-line notices */
+.results-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn.sm {
+  font-size: 12px;
+  padding: 4px 10px;
+  gap: 6px;
+}
+
+.demo-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.link-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--on-color);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.link-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.notice {
+  font-size: 13px;
+  font-weight: 500;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  padding: 9px 13px;
+  margin: 0 0 16px;
+}
+
 .errors,
 .warnings {
   display: flex;

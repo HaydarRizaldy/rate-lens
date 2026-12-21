@@ -1,5 +1,6 @@
 // Shared types for the pricing engine. The engine is pure: no DOM, no network,
 // no clock (the "as of" date is always passed in), so every result is reproducible.
+import type { Message } from "./messages.ts";
 
 export const PLATFORMS = ["tiktok", "instagram_reels", "instagram_feed", "youtube"] as const;
 export type Platform = (typeof PLATFORMS)[number];
@@ -110,9 +111,9 @@ export type VerdictResult = {
   /** Only for borderline. */
   lean: "over" | "under" | null;
   /** Why the verdict is unrated, when it is. */
-  reason: string | null;
+  reason: Message | null;
 };
 
 export type FairRate = { low: number; suggested: number; high: number; bandSource: "lens1" | "lens3" };
 
-export type ValidationError = { field: string; row: number | null; message: string };
+export type ValidationError = Message & { field: string; row: number | null };

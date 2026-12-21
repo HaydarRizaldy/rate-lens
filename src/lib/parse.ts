@@ -1,5 +1,11 @@
 import Papa from "papaparse";
-import { isValidIsoDate, type Post, type ValidationError } from "../engine/index.ts";
+import { isValidIsoDate, message, type Message, type MessageCode, type MessageParams, type Post, type ValidationError } from "../engine/index.ts";
+
+const err = (field: string, row: number | null, code: MessageCode, params?: MessageParams): ValidationError => ({
+  field,
+  row,
+  ...message(code, params),
+});
 
 /**
  * Parse a number typed or pasted by a person. Accepts plain digits, decimals with a dot,
@@ -49,13 +55,13 @@ export type ParsedPosts = {
   posts: Post[];
   creatorIds: string[];
   errors: ValidationError[];
-  warnings: string[];
+  warnings: Message[];
 };
 
 /** Parse the posts CSV (see public/templates/posts.csv). Row numbers in errors are 1-based data rows. */
 export function parsePostsCsv(text: string): ParsedPosts {
   const errors: ValidationError[] = [];
-  const warnings: string[] = [];
+  const warnings: Message[] = [];
   const result = Papa.parse<Record<string, string>>(text.trim(), {
     header: true,
     skipEmptyLines: "greedy",
@@ -65,26 +71,26 @@ export function parsePostsCsv(text: string): ParsedPosts {
 
   for (const required of ["post_date", "views"]) {
     if (!fields.includes(required)) {
-      errors.push({ field: required, row: null, message: `missing column "${required}"` });
+      errors.push(err(required, null, "missing_column", { column: required }));
     }
   }
   if (errors.length > 0) return { posts: [], creatorIds: [], errors, warnings };
 
   const missing = ["likes", "comments", "shares"].filter((f) => !fields.includes(f));
-  if (missing.length > 0) warnings.push(`No ${missing.join(", ")} column: counted as 0, so engagements are undercounted and cost per engagement looks higher than it is.`);
-  if (!fields.includes("is_pinned")) warnings.push("No is_pinned column: every post is treated as not pinned.");
+  if (missing.length > 0) warnings.push(message("warn_no_engagement_columns", { columns: missing.join(", ") }));
+  if (!fields.includes("is_pinned")) warnings.push(message("warn_no_pinned_column"));
 
   const posts: Post[] = [];
   const creators = new Set<string>();
   result.data.forEach((row, i) => {
     const r = i + 1;
     const postDate = parseDate(row.post_date);
-    if (postDate === null) errors.push({ field: "post_date", row: r, message: "post_date must be YYYY-MM-DD or DD/MM/YYYY" });
+    if (postDate === null) errors.push(err("post_date", r, "post_date_format"));
     const num = (f: string) => (fields.includes(f) ? parseNumber(row[f]) : 0);
     const isPinned = parseBool(row.is_pinned);
     const isSponsored = parseBool(row.is_sponsored);
-    if (isPinned === null) errors.push({ field: "is_pinned", row: r, message: "is_pinned must be true or false" });
-    if (isSponsored === null) errors.push({ field: "is_sponsored", row: r, message: "is_sponsored must be true, false or empty" });
+    if (isPinned === null) errors.push(err("is_pinned", r, "is_pinned_invalid"));
+    if (isSponsored === null) errors.push(err("is_sponsored", r, "is_sponsored_invalid"));
     const creatorId = (row.creator_id ?? "").trim();
     if (creatorId) creators.add(creatorId);
     posts.push({
@@ -101,7 +107,7 @@ export function parsePostsCsv(text: string): ParsedPosts {
   });
 
   for (const e of result.errors) {
-    errors.push({ field: "csv", row: e.row === undefined ? null : e.row + 1, message: e.message });
+    errors.push(err("csv", e.row === undefined ? null : e.row + 1, "csv_parse", { detail: e.message }));
   }
   return { posts, creatorIds: [...creators], errors, warnings };
 }

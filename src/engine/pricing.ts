@@ -1,3 +1,4 @@
+import { message } from "./messages.ts";
 import type { Band, FairRate, PriceRange, Prices, Range3, Reach, VerdictResult } from "./types.ts";
 
 const div = (a: number, b: number): number | null => (b > 0 ? a / b : null);
@@ -29,9 +30,9 @@ export const bandMid = (b: Band) => (b.low + b.high) / 2;
 
 /** CPM verdict rule shared by Lens 1 and Lens 3 (PRD §7.3). */
 export function cpmVerdict(cpm: PriceRange, band: Band | null): VerdictResult {
-  if (band === null) return { verdict: "unrated", lean: null, reason: "no band set" };
+  if (band === null) return { verdict: "unrated", lean: null, reason: message("no_band") };
   if (cpm.best === null || cpm.p50 === null || cpm.worst === null) {
-    return { verdict: "unrated", lean: null, reason: "no usable reach (no posts, or P25 views = 0)" };
+    return { verdict: "unrated", lean: null, reason: message("no_reach") };
   }
   if (cpm.best > band.high) return { verdict: "overpriced", lean: null, reason: null };
   if (cpm.worst < band.low) return { verdict: "underpriced", lean: null, reason: null };
