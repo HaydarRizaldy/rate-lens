@@ -1,4 +1,4 @@
-import type { Platform } from "../engine/index.ts";
+import { tierOf, type Platform } from "../engine/index.ts";
 
 // Seeded synthetic demo creators (PRD §6 v1 item 8). Nothing here is a real creator or a real rate.
 
@@ -83,4 +83,69 @@ export function demoPostsCsv(id: string, asOf: string): string {
     );
   });
   return rows.join("\n");
+}
+
+// Synthetic past deals (Lens 2). For each demo creator: their own earlier rates for the same
+// deliverable, and same-tier peers whose rates centre on quote × peerCentre, so the demos cover
+// every Lens 2 outcome. Periods are fixed months; brands are placeholders.
+type DealPlan = { own: [string, number][]; ownFlagged?: [string, number, string]; peerCentre: number; peers: number };
+
+const DEAL_PLANS: Record<string, DealPlan> = {
+  "demo-01": { own: [["2026-03", 6_800_000], ["2026-06", 7_000_000], ["2026-09", 7_200_000]], peerCentre: 1, peers: 6 },
+  "demo-02": { own: [["2026-04", 28_000_000], ["2026-08", 30_000_000]], peerCentre: 0.6, peers: 6 },
+  "demo-03": { own: [["2026-05", 2_200_000], ["2026-09", 2_300_000]], peerCentre: 1.6, peers: 6 },
+  "demo-04": { own: [], peerCentre: 1, peers: 6 },
+  "demo-05": { own: [["2026-06", 1_200_000], ["2026-09", 1_300_000]], ownFlagged: ["2026-10", 2_500_000, "Bundle: 3 reels + 2 stories"], peerCentre: 1, peers: 6 },
+  "demo-06": { own: [["2026-05", 5_500_000], ["2026-09", 6_000_000]], peerCentre: 0.9, peers: 6 },
+  "demo-07": { own: [["2026-07", 4_000_000]], peerCentre: 1, peers: 4 },
+  "demo-08": { own: [["2026-02", 22_000_000], ["2026-08", 25_000_000]], peerCentre: 1.1, peers: 6 },
+  "demo-09": { own: [], peerCentre: 0.8, peers: 6 },
+  "demo-10": { own: [["2026-06", 160_000_000]], peerCentre: 1.25, peers: 6 },
+};
+
+const BRANDS = ["Brand A", "Brand B", "Brand C", "Brand D", "Brand E", "Brand F"];
+const DEAL_HEADER = "creator_id,platform,deliverable,rate_idr,period,brand,notes,followers";
+
+function dealRows(index: number): string[] {
+  const p = PROFILES[index];
+  const plan = DEAL_PLANS[p.id];
+  const rand = mulberry32(20261222 + index);
+  const rows: string[] = [];
+  const row = (creator: string, rate: number, period: string, brand: string, notes: string, followers: number | "") =>
+    rows.push([creator, p.platform, p.deliverable, rate, period, brand, notes, followers].join(","));
+
+  plan.own.forEach(([period, rate], i) => row(p.id, rate, period, BRANDS[i % BRANDS.length], "", p.followers));
+  if (plan.ownFlagged) row(p.id, plan.ownFlagged[1], plan.ownFlagged[0], "Brand F", plan.ownFlagged[2], p.followers);
+
+  const tier = tierOf(p.followers);
+  for (let k = 1; k <= plan.peers; k++) {
+    const f = Math.round(p.followers * (0.85 + 0.3 * rand()));
+    const followers = tierOf(f) === tier ? f : p.followers;
+    const rate = Math.round((p.rateIdr * plan.peerCentre * Math.exp(0.25 * normal(rand))) / 50_000) * 50_000 || 50_000;
+    row(`peer-${index + 1}-${k}`, rate, `2026-0${4 + (k % 5)}`, BRANDS[k % BRANDS.length], "", followers);
+  }
+  // A boosted deal (flagged) and a peer without a follower count (can't be a peer) on one demo each.
+  if (p.id === "demo-01") {
+    row(`peer-${index + 1}-1`, p.rateIdr * 2, "2026-10", "Brand B", "Includes boost / paid ads", p.followers);
+    row(`peer-${index + 1}-x`, p.rateIdr, "2026-07", "Brand C", "", "");
+  }
+  return rows;
+}
+
+/** Past deals CSV: one demo creator's own deals and peers, or every demo creator's when no id is given. */
+export function demoDealsCsv(id?: string): string {
+  const indices = id === undefined ? PROFILES.map((_, i) => i) : [PROFILES.findIndex((p) => p.id === id)];
+  if (indices.includes(-1)) throw new Error(`unknown demo creator ${id}`);
+  return [DEAL_HEADER, ...indices.flatMap(dealRows)].join("\n");
+}
+
+/** Shortlist demo: a quotes CSV and one posts CSV for all ten demo creators. */
+export function demoShortlist(asOf: string): { quotesCsv: string; postsCsv: string; dealsCsv: string } {
+  const quotes = PROFILES.map((p) => [p.id, p.platform, p.followers, p.deliverable, p.rateIdr].join(","));
+  const posts = PROFILES.flatMap((p) => demoPostsCsv(p.id, asOf).split("\n").slice(1));
+  return {
+    quotesCsv: ["creator_id,platform,followers,deliverable,rate_idr", ...quotes].join("\n"),
+    postsCsv: ["creator_id,post_date,views,likes,comments,shares,is_pinned,is_sponsored", ...posts].join("\n"),
+    dealsCsv: demoDealsCsv(),
+  };
 }

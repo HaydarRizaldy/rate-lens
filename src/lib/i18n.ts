@@ -468,6 +468,13 @@ const ID_MESSAGES = {
   band_inputs_invalid: () => "isi kedua angka, dengan nilai terendah di atas 0 dan tidak melebihi nilai tertinggi",
   target_invalid: () => "target CPM harus di atas 0 dan toleransi antara 0 dan 99%",
   many_creators: (p) => `ada ${p.count} kreator (${p.sample}…); satu pengecekan hanya untuk satu kreator`,
+  creator_id_required: () => "creator_id wajib diisi",
+  period_invalid: () => "period harus bulan yang valid dengan format YYYY-MM",
+  duplicate_creator: (p) => `creator_id "${p.id}" muncul lebih dari sekali di daftar penawaran`,
+  post_creator_missing: () => "setiap postingan perlu creator_id di shortlist",
+  warn_posts_ignored: (p) => `${p.count} postingan milik kreator yang tidak punya penawaran, jadi tidak dihitung.`,
+  no_deals: () => "belum ada deal sebelumnya",
+  not_enough_peers: (p) => `pembanding belum cukup: ${p.count} dari ${p.needed}`,
   no_band: () => "belum ada rentang",
   no_reach: () => "tidak ada jangkauan yang bisa dipakai (tidak ada postingan, atau views P25 = 0)",
 } satisfies Record<MessageCode, (p: MessageParams) => string>;

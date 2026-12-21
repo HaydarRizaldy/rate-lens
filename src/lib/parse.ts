@@ -1,5 +1,16 @@
 import Papa from "papaparse";
-import { isValidIsoDate, message, type Message, type MessageCode, type MessageParams, type Post, type ValidationError } from "../engine/index.ts";
+import {
+  isValidIsoDate,
+  message,
+  type BatchQuote,
+  type Deal,
+  type Message,
+  type MessageCode,
+  type MessageParams,
+  type Platform,
+  type Post,
+  type ValidationError,
+} from "../engine/index.ts";
 
 const err = (field: string, row: number | null, code: MessageCode, params?: MessageParams): ValidationError => ({
   field,
@@ -110,4 +121,87 @@ export function parsePostsCsv(text: string): ParsedPosts {
     errors.push(err("csv", e.row === undefined ? null : e.row + 1, "csv_parse", { detail: e.message }));
   }
   return { posts, creatorIds: [...creators], errors, warnings };
+}
+
+const PLATFORM_ALIASES: Record<string, Platform> = {
+  tiktok: "tiktok",
+  tt: "tiktok",
+  instagram_reels: "instagram_reels",
+  ig_reels: "instagram_reels",
+  reels: "instagram_reels",
+  instagram_reel: "instagram_reels",
+  ig_reel: "instagram_reels",
+  instagram_feed: "instagram_feed",
+  ig_feed: "instagram_feed",
+  instagram: "instagram_feed",
+  youtube: "youtube",
+  yt: "youtube",
+};
+
+/** "IG Reels", "instagram-reels" and "TikTok" all map to engine platforms; anything else is passed on for the engine to reject. */
+export function parsePlatform(raw: string | undefined): Platform {
+  const key = normaliseHeader(raw ?? "");
+  return PLATFORM_ALIASES[key] ?? (key as Platform);
+}
+
+/** YYYY-MM, or MM/YYYY, normalised to YYYY-MM; anything else is passed on for the engine to reject. */
+export function parsePeriod(raw: string | undefined): string {
+  const s = (raw ?? "").trim();
+  const m = /^(\d{1,2})\/(\d{4})$/.exec(s);
+  return m ? `${m[2]}-${m[1].padStart(2, "0")}` : s;
+}
+
+function readCsv(text: string, required: readonly string[]) {
+  const result = Papa.parse<Record<string, string>>(text.trim(), {
+    header: true,
+    skipEmptyLines: "greedy",
+    transformHeader: normaliseHeader,
+  });
+  const fields = result.meta.fields ?? [];
+  const errors: ValidationError[] = required.filter((f) => !fields.includes(f)).map((column) => err(column, null, "missing_column", { column }));
+  for (const e of result.errors) errors.push(err("csv", e.row === undefined ? null : e.row + 1, "csv_parse", { detail: e.message }));
+  return { rows: result.data, fields, errors };
+}
+
+export type ParsedDeals = { deals: Deal[]; creatorIds: string[]; errors: ValidationError[] };
+
+/** Past deals CSV (public/templates/past-deals.csv). Row checks happen in the engine (validateDeals). */
+export function parseDealsCsv(text: string): ParsedDeals {
+  const { rows, errors } = readCsv(text, ["creator_id", "platform", "deliverable", "rate_idr", "period"]);
+  if (errors.some((e) => e.code === "missing_column")) return { deals: [], creatorIds: [], errors };
+  const creators = new Set<string>();
+  const deals = rows.map((row): Deal => {
+    const creatorId = (row.creator_id ?? "").trim();
+    if (creatorId) creators.add(creatorId);
+    const followers = (row.followers ?? "").trim();
+    return {
+      creatorId,
+      platform: parsePlatform(row.platform),
+      deliverable: (row.deliverable ?? "").trim(),
+      rateIdr: parseNumber(row.rate_idr),
+      period: parsePeriod(row.period),
+      brand: (row.brand ?? "").trim() || undefined,
+      notes: (row.notes ?? "").trim() || undefined,
+      followers: followers === "" ? undefined : parseNumber(followers),
+    };
+  });
+  return { deals, creatorIds: [...creators], errors };
+}
+
+export type ParsedQuotes = { quotes: BatchQuote[]; errors: ValidationError[] };
+
+/** Shortlist quotes CSV (public/templates/quotes.csv): one row per creator. Row checks happen in the engine (runBatch). */
+export function parseQuotesCsv(text: string): ParsedQuotes {
+  const { rows, errors } = readCsv(text, ["creator_id", "platform", "followers", "deliverable", "rate_idr"]);
+  if (errors.some((e) => e.code === "missing_column")) return { quotes: [], errors };
+  const quotes = rows.map(
+    (row): BatchQuote => ({
+      creatorId: (row.creator_id ?? "").trim(),
+      platform: parsePlatform(row.platform),
+      followers: parseNumber(row.followers),
+      deliverable: (row.deliverable ?? "").trim(),
+      rateIdr: parseNumber(row.rate_idr),
+    }),
+  );
+  return { quotes, errors };
 }

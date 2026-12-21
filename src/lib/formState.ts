@@ -1,7 +1,7 @@
 // Everything typed into the single-check form, as one object with one reducer. Keeping it in one
 // place is what makes the saved draft and the shareable link cheap: both are just this object.
-import { DEFAULT_SETTINGS, PLATFORMS, type Platform } from "../engine/index.ts";
-import { DEMO_CREATORS, DEMO_TARGET_CPM, demoPostsCsv } from "./demo.ts";
+import { DEFAULT_KEYWORDS, DEFAULT_LENS2, DEFAULT_SETTINGS, PLATFORMS, type Platform } from "../engine/index.ts";
+import { DEMO_CREATORS, DEMO_TARGET_CPM, demoDealsCsv, demoPostsCsv } from "./demo.ts";
 import { choiceAfterPlatformChange, DELIVERABLES, OTHER, toChoice } from "./deliverables.ts";
 
 export type FormState = {
@@ -28,6 +28,12 @@ export type FormState = {
   factor: string;
   asOfOverride: string;
   includeOutlierIds: string[];
+  dealsText: string;
+  /** Which creator in the deals file this quote is from ("" = none; every creator is then a peer). */
+  dealCreatorId: string;
+  ownTolerance: string;
+  keywords: string;
+  includeDealIds: string[];
   demoId: string;
 };
 
@@ -55,6 +61,11 @@ export const DEFAULT_FORM: FormState = {
   factor: String(DEFAULT_SETTINGS.brandedFactor),
   asOfOverride: "",
   includeOutlierIds: [],
+  dealsText: "",
+  dealCreatorId: "",
+  ownTolerance: String(DEFAULT_LENS2.tolerance * 100),
+  keywords: DEFAULT_KEYWORDS.join(", "),
+  includeDealIds: [],
   demoId: "",
 };
 
@@ -63,6 +74,7 @@ export type FormAction =
   | { type: "platform"; platform: Platform }
   | { type: "demo"; id: string; today: string }
   | { type: "toggleOutlier"; id: string }
+  | { type: "toggleDeal"; id: string }
   | { type: "replace"; state: FormState }
   | { type: "clear" };
 
@@ -91,6 +103,9 @@ export function formReducer(s: FormState, a: FormAction): FormState {
         targetSingle: String(DEMO_TARGET_CPM),
         tolerance: "15",
         includeOutlierIds: [],
+        dealsText: demoDealsCsv(c.id),
+        dealCreatorId: c.id,
+        includeDealIds: [],
       };
     }
     case "toggleOutlier":
@@ -99,6 +114,11 @@ export function formReducer(s: FormState, a: FormAction): FormState {
         includeOutlierIds: s.includeOutlierIds.includes(a.id)
           ? s.includeOutlierIds.filter((x) => x !== a.id)
           : [...s.includeOutlierIds, a.id],
+      };
+    case "toggleDeal":
+      return {
+        ...s,
+        includeDealIds: s.includeDealIds.includes(a.id) ? s.includeDealIds.filter((x) => x !== a.id) : [...s.includeDealIds, a.id],
       };
     case "replace":
       return a.state;
@@ -115,13 +135,13 @@ const MAX_IDS = 500;
  * dropped, wrong types fall back to the default, and enums are checked against their allowed values.
  */
 export function sanitizeForm(raw: unknown): FormState {
-  const out: FormState = { ...DEFAULT_FORM, includeOutlierIds: [] };
+  const out: FormState = { ...DEFAULT_FORM, includeOutlierIds: [], includeDealIds: [] };
   if (typeof raw !== "object" || raw === null) return out;
   const r = raw as Record<string, unknown>;
   for (const key of Object.keys(DEFAULT_FORM) as (keyof FormState)[]) {
     const v = r[key];
-    if (key === "includeOutlierIds") {
-      if (Array.isArray(v)) out.includeOutlierIds = v.filter((x): x is string => typeof x === "string" && x.length < 200).slice(0, MAX_IDS);
+    if (key === "includeOutlierIds" || key === "includeDealIds") {
+      if (Array.isArray(v)) out[key] = v.filter((x): x is string => typeof x === "string" && x.length < 200).slice(0, MAX_IDS);
     } else if (typeof v === "string" && v.length <= MAX_TEXT) {
       (out as Record<string, unknown>)[key] = v;
     }

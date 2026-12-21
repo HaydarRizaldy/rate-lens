@@ -6,3 +6,5 @@ export * from "./reach.ts";
 export * from "./pricing.ts";
 export * from "./tiers.ts";
 export * from "./check.ts";
+export * from "./lens2.ts";
+export * from "./batch.ts";
