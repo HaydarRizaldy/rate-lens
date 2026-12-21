@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Band, CheckResult, Post, Quote, VerdictResult } from "@/engine";
 import { formatCount, formatCpm, formatIdr, formatSmallIdr, orDash, type Lang } from "@/lib/format";
-import { deliverableLabel, translateMessage, type Strings } from "@/lib/i18n";
+import { deliverableLabel, messageText, type Strings } from "@/lib/i18n";
 import { recommend } from "@/lib/recommendation";
 import { CpmStrip } from "./CpmStrip";
 import { CheckIcon, CopyIcon } from "./icons";
@@ -88,7 +88,8 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
           ? t.agreeBoth(verdictText(rated[0], t))
           : t.disagree(verdictText(result.lens1, t), verdictText(result.lens3, t));
 
-  const reco = recommend(quote, reach, result.fairRate, lang, creatorName);
+  const bandVerdict = result.fairRate?.bandSource === "lens3" ? result.lens3.verdict : result.lens1.verdict;
+  const reco = recommend(quote, reach, result.fairRate, bandVerdict, lang, creatorName);
   const lead = result.lens1.verdict !== "unrated" ? result.lens1 : result.lens3.verdict !== "unrated" ? result.lens3 : result.lens1;
   const leadSource = lead === result.lens1 ? (target ? t.againstTarget : t.noTarget) : t.againstMarket;
   const fair = result.fairRate;
@@ -101,7 +102,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
   const subline =
     lead.verdict === "unrated"
       ? target
-        ? t.unratedBecause(lead.reason ? translateMessage(lead.reason, ui) : t.notEnoughData)
+        ? t.unratedBecause(lead.reason ? messageText(lead.reason, ui) : t.notEnoughData)
         : t.setTargetFirst
       : fair
         ? `${gapText(quote.rateIdr, fair.suggested, t, ui)}${prices.cpm.p50 !== null ? t.typicalCost(formatCpm(prices.cpm.p50, ui)) : ""}`
@@ -203,12 +204,16 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
             </dd>
           </div>
           <div>
-            <dt>{t.valueScore}</dt>
+            <dt>{t.glancePosts}</dt>
             <dd>
-              {orDash(result.valueScore, (v) =>
-                v.toLocaleString(ui === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+              {reach.mode === "quick" ? (
+                t.modeQuick
+              ) : (
+                <>
+                  {reach.usedIds.length}
+                  <small>{t.glancePostsOf(reach.usedIds.length + reach.excluded.length)}</small>
+                </>
               )}
-              {result.valueScore !== null && <small>{result.valueScore >= 1 ? t.valueBetter : t.valueWorse}</small>}
             </dd>
           </div>
         </dl>

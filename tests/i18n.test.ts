@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { runCheck, validateQuote } from "@/engine";
+import { message, MESSAGE_CODES, runCheck, validateQuote } from "@/engine";
 import { DEMO_CREATORS } from "@/lib/demo";
 import { DELIVERABLES } from "@/lib/deliverables";
-import { DEMO_ID, deliverableLabel, fieldLabel, STRINGS, translateMessage } from "@/lib/i18n";
+import { DEMO_ID, deliverableLabel, fieldLabel, messageText, STRINGS } from "@/lib/i18n";
 import { parsePostsCsv } from "@/lib/parse";
 
 /** Calls every string or string function, so a missing or empty translation shows up. */
@@ -46,36 +46,36 @@ describe("interface strings", () => {
   });
 });
 
-describe("translateMessage", () => {
-  it("leaves English as it is", () => {
-    expect(translateMessage("deliverable is required", "en")).toBe("deliverable is required");
+describe("messageText", () => {
+  it("uses the engine's English text as it is", () => {
+    expect(messageText(message("deliverable_required"), "en")).toBe("deliverable is required");
   });
 
-  it("translates exact and patterned engine and parser messages", () => {
-    expect(translateMessage("deliverable is required", "id")).toBe("jenis konten wajib diisi");
-    expect(translateMessage("likes must be a number of 0 or more", "id")).toBe("likes harus berupa angka 0 atau lebih");
-    expect(translateMessage('missing column "views"', "id")).toBe('kolom "views" tidak ada');
-    expect(translateMessage("platform must be one of tiktok, youtube", "id")).toBe("platform harus salah satu dari tiktok, youtube");
-    expect(translateMessage("target band needs low > 0 and high ≥ low", "id")).toBe(
-      "target band perlu nilai terendah > 0 dan tertinggi ≥ terendah",
-    );
-    expect(translateMessage("found 2 creators (a, b…); a single check takes one creator at a time", "id")).toBe(
+  it("translates by code, filling in the values", () => {
+    expect(messageText(message("deliverable_required"), "id")).toBe("jenis konten wajib diisi");
+    expect(messageText(message("number_min_zero", { field: "likes" }), "id")).toBe("likes harus berupa angka 0 atau lebih");
+    expect(messageText(message("missing_column", { column: "views" }), "id")).toBe('kolom "views" tidak ada');
+    expect(messageText(message("many_creators", { count: 2, sample: "a, b" }), "id")).toBe(
       "ada 2 kreator (a, b…); satu pengecekan hanya untuk satu kreator",
     );
   });
 
-  it("falls back to English for a message it does not know", () => {
-    expect(translateMessage("something new", "id")).toBe("something new");
+  it("has a non-empty Indonesian text, different from the English, for every code", () => {
+    const params = { platforms: "tiktok", field: "x", column: "x", detail: "x", columns: "x", count: 2, sample: "x" };
+    for (const code of MESSAGE_CODES) {
+      const m = message(code, params);
+      expect(m.message.length).toBeGreaterThan(0);
+      expect(messageText(m, "id")).not.toBe(m.message);
+    }
   });
 
-  it("covers the messages the parser and engine actually produce", () => {
+  it("covers what the parser and engine actually produce", () => {
     const parsed = parsePostsCsv("post_date,views\nyesterday,-5");
-    const warnings = parsed.warnings.map((w) => translateMessage(w, "id"));
-    expect(warnings.every((w) => w.startsWith("Tidak ada kolom"))).toBe(true);
-    for (const e of parsed.errors) expect(translateMessage(e.message, "id")).not.toBe(e.message);
+    expect(parsed.warnings.map((w) => w.code).sort()).toEqual(["warn_no_engagement_columns", "warn_no_pinned_column"]);
+    expect(parsed.errors.map((e) => e.code)).toContain("post_date_format");
 
     const quoteErrors = validateQuote({ platform: "tiktok", followers: 0, deliverable: " ", rateIdr: -1 });
-    for (const e of quoteErrors) expect(translateMessage(e.message, "id")).not.toBe(e.message);
+    expect(quoteErrors.map((e) => e.code)).toEqual(["followers_invalid", "deliverable_required", "rate_invalid"]);
 
     const noBand = runCheck({
       quote: { platform: "tiktok", followers: 1000, deliverable: "video", rateIdr: 1_000_000 },
@@ -85,6 +85,6 @@ describe("translateMessage", () => {
       asOf: "2026-12-01",
     });
     if (!noBand.ok) throw new Error("expected ok");
-    expect(translateMessage(noBand.lens1.reason ?? "", "id")).toBe("belum ada rentang");
+    expect(noBand.lens1.reason && messageText(noBand.lens1.reason, "id")).toBe("belum ada rentang");
   });
 });

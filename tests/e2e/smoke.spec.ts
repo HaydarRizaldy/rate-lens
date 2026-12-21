@@ -115,3 +115,43 @@ test("unknown paths show the 404 page", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("link", { name: "Go to RateLens" })).toBeVisible();
 });
+
+test("the form survives a reload, and Clear form empties it", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Quoted rate (IDR)").fill("7500000");
+  await page.waitForTimeout(100);
+  await page.reload();
+  await expect(page.getByLabel("Quoted rate (IDR)")).toHaveValue("7500000");
+  await page.getByRole("button", { name: "Clear form" }).click();
+  await expect(page.getByLabel("Quoted rate (IDR)")).toHaveValue("");
+  await page.reload();
+  await expect(page.getByLabel("Try an example (synthetic data)")).toBeEnabled();
+  await expect(page.getByLabel("Quoted rate (IDR)")).toHaveValue("");
+});
+
+test("a copied link reopens the same check", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only in Playwright");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page);
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-02");
+  await page.getByRole("button", { name: "Copy link" }).click();
+  await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(url).toMatch(/#c1\./);
+
+  const other = await context.newPage();
+  await other.goto(url);
+  await expect(other.locator(".lens").first()).toContainText("Overpriced");
+  await expect(other.getByText(/Opened from a shared link/)).toBeVisible();
+  await expect(other.getByLabel("Quoted rate (IDR)")).toHaveValue("45000000");
+  expect(new URL(other.url()).hash).toBe("");
+});
+
+test("a Fair quote above the suggested rate gets advice, not a counteroffer", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-05");
+  await expect(page.locator(".lens").first()).toContainText("Fair");
+  await expect(page.getByRole("heading", { name: "Recommendation" })).toBeVisible();
+  await expect(page.locator(".reco")).toContainText("fine to accept");
+  await expect(page.getByRole("button", { name: "Copy message" })).toHaveCount(0);
+});

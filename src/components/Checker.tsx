@@ -1,23 +1,42 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore, type ChangeEvent, type InputHTMLAttributes } from "react";
+import {
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+  useSyncExternalStore,
+  type ChangeEvent,
+  type InputHTMLAttributes,
+} from "react";
 import {
   bandFromTarget,
-  DEFAULT_SETTINGS,
+  message,
   PLATFORMS,
   runCheck,
   type Band,
+  type Message,
   type Platform,
   type Post,
   type QuickStats,
   type ValidationError,
 } from "@/engine";
-import { DEMO_CREATORS, DEMO_TARGET_CPM, demoPostsCsv } from "@/lib/demo";
+import { DEMO_CREATORS } from "@/lib/demo";
 import { parseNumber, parseOptionalNumber, parsePostsCsv } from "@/lib/parse";
-import { choiceAfterPlatformChange, DELIVERABLES, OTHER, toChoice } from "@/lib/deliverables";
+import { DELIVERABLES, OTHER } from "@/lib/deliverables";
 import { formatCount, formatIdr, type Lang } from "@/lib/format";
-import { DEMO_ID, deliverableLabel, fieldLabel, PLATFORM_LABEL, translateMessage, type Strings } from "@/lib/i18n";
-import { AlertIcon, DownloadIcon, LensMark, UploadIcon } from "./icons";
+import {
+  decodeShare,
+  DEFAULT_FORM,
+  encodeShare,
+  formReducer,
+  MAX_SHARE_HASH,
+  readDraft,
+  writeDraft,
+  type FormState,
+} from "@/lib/formState";
+import { DEMO_ID, deliverableLabel, fieldLabel, messageText, PLATFORM_LABEL, type Strings } from "@/lib/i18n";
+import { AlertIcon, DownloadIcon, LensMark, LinkIcon, UploadIcon } from "./icons";
 import { usePrefs } from "./prefs";
 import { Results } from "./Results";
 
@@ -33,18 +52,11 @@ function useToday(): string | null {
   );
 }
 
-type Mode = "full" | "quick";
-type TargetMode = "single" | "range";
-
 function bandFromInputs(low: string, high: string, field: string, errors: ValidationError[]): Band | null {
   if (low.trim() === "" && high.trim() === "") return null;
   const band = { low: parseNumber(low), high: parseNumber(high) };
   if (!(band.low > 0) || !(band.high >= band.low)) {
-    errors.push({
-      field,
-      row: null,
-      message: "enter both numbers, with the low value above 0 and not above the high value",
-    });
+    errors.push({ field, row: null, ...message("band_inputs_invalid") });
     return null;
   }
   return band;
@@ -84,82 +96,88 @@ export function Checker() {
   const today = useToday();
   const { t, lang } = usePrefs();
 
-  const [creatorName, setCreatorName] = useState("");
-  const [platform, setPlatform] = useState<Platform>("tiktok");
-  const [followers, setFollowers] = useState("");
-  const [deliverableChoice, setDeliverableChoice] = useState(DELIVERABLES.tiktok[0]);
-  const [deliverableCustom, setDeliverableCustom] = useState("");
+  const [form, dispatch] = useReducer(formReducer, DEFAULT_FORM);
+  const set = (patch: Partial<FormState>) => dispatch({ type: "set", patch });
+  const {
+    creatorName,
+    platform,
+    followers,
+    deliverableChoice,
+    deliverableCustom,
+    rate,
+    mode,
+    postsText,
+    targetMode,
+    targetSingle,
+    tolerance,
+    targetLow,
+    targetHigh,
+    marketLow,
+    marketHigh,
+    maturityDays,
+    factor,
+    asOfOverride,
+    includeOutlierIds,
+    demoId,
+  } = form;
   const deliverable = deliverableChoice === OTHER ? deliverableCustom : deliverableChoice;
-
-  function changePlatform(p: Platform) {
-    setPlatform(p);
-    setDeliverableChoice((c) => choiceAfterPlatformChange(p, c));
-  }
-  const [rate, setRate] = useState("");
-
-  const [mode, setMode] = useState<Mode>("full");
-  const [postsText, setPostsText] = useState("");
-  const [quick, setQuick] = useState({
-    median: "",
-    low: "",
-    high: "",
-    engagements: "",
-  });
-
-  const [targetMode, setTargetMode] = useState<TargetMode>("single");
-  const [targetSingle, setTargetSingle] = useState("");
-  const [tolerance, setTolerance] = useState("15");
-  const [targetLow, setTargetLow] = useState("");
-  const [targetHigh, setTargetHigh] = useState("");
-
-  const [marketLow, setMarketLow] = useState("");
-  const [marketHigh, setMarketHigh] = useState("");
-
-  const [maturityDays, setMaturityDays] = useState(String(DEFAULT_SETTINGS.maturityDays));
-  const [factor, setFactor] = useState(String(DEFAULT_SETTINGS.brandedFactor));
-  const [asOfOverride, setAsOfOverride] = useState("");
-  const [includeOutlierIds, setIncludeOutlierIds] = useState<string[]>([]);
-  const [demoId, setDemoId] = useState("");
-
   const asOf = asOfOverride || today;
 
-  function loadDemo(id: string) {
-    setDemoId(id);
-    const c = DEMO_CREATORS.find((d) => d.id === id);
-    if (!c || !today) return;
-    setCreatorName("");
-    setPlatform(c.platform);
-    setFollowers(String(c.followers));
-    const d = toChoice(c.platform, c.deliverable);
-    setDeliverableChoice(d.choice);
-    setDeliverableCustom(d.custom);
-    setRate(String(c.rateIdr));
-    setMode("full");
-    setPostsText(demoPostsCsv(c.id, today));
-    setTargetMode("single");
-    setTargetSingle(String(DEMO_TARGET_CPM));
-    setTolerance("15");
-    setIncludeOutlierIds([]);
-  }
+  // On first load: a shared link wins over the saved draft. Only after that does saving start,
+  // so the empty initial form never overwrites a draft.
+  const [ready, setReady] = useState(false);
+  const [openedFromLink, setOpenedFromLink] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const shared = window.location.hash ? await decodeShare(window.location.hash) : null;
+      if (cancelled) return;
+      if (shared) {
+        dispatch({ type: "replace", state: shared });
+        setOpenedFromLink(true);
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } else {
+        const draft = readDraft();
+        if (draft) dispatch({ type: "replace", state: draft });
+      }
+      setReady(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  useEffect(() => {
+    if (ready) writeDraft(form === DEFAULT_FORM ? null : form);
+  }, [form, ready]);
 
   function onFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    file.text().then((text) => {
-      setPostsText(text);
-      setDemoId("");
-      setIncludeOutlierIds([]);
-    });
+    file.text().then((text) => set({ postsText: text, demoId: "", includeOutlierIds: [] }));
     e.target.value = "";
+  }
+
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "tooLong" | "failed">("idle");
+  async function copyLink() {
+    try {
+      // Pin the as-of date so whoever opens the link sees the same result on a later day.
+      const hash = await encodeShare({ ...form, asOfOverride: asOf ?? "" });
+      if (hash.length > MAX_SHARE_HASH) return setShareStatus("tooLong");
+      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${hash}`);
+      setShareStatus("copied");
+    } catch {
+      setShareStatus("failed");
+    }
+    setTimeout(() => setShareStatus("idle"), 2500);
   }
 
   const computed = useMemo(() => {
     const inputErrors: ValidationError[] = [];
-    let warnings: string[] = [];
+    let warnings: Message[] = [];
     let posts: Post[] = [];
     let quickStats: QuickStats | undefined;
 
-    const filled = rate.trim() !== "" && (mode === "full" ? postsText.trim() !== "" : quick.median.trim() !== "");
+    const filled = rate.trim() !== "" && (mode === "full" ? postsText.trim() !== "" : form.quickMedian.trim() !== "");
     if (!filled || !asOf) return { state: "empty" as const };
 
     if (mode === "full") {
@@ -171,15 +189,15 @@ export function Checker() {
         inputErrors.push({
           field: "creator_id",
           row: null,
-          message: `found ${parsed.creatorIds.length} creators (${parsed.creatorIds.slice(0, 3).join(", ")}…); a single check takes one creator at a time`,
+          ...message("many_creators", { count: parsed.creatorIds.length, sample: parsed.creatorIds.slice(0, 3).join(", ") }),
         });
       }
     } else {
       quickStats = {
-        medianViews: parseNumber(quick.median),
-        lowViews: parseOptionalNumber(quick.low),
-        highViews: parseOptionalNumber(quick.high),
-        medianEngagements: parseOptionalNumber(quick.engagements),
+        medianViews: parseNumber(form.quickMedian),
+        lowViews: parseOptionalNumber(form.quickLow),
+        highViews: parseOptionalNumber(form.quickHigh),
+        medianEngagements: parseOptionalNumber(form.quickEngagements),
       };
     }
 
@@ -189,11 +207,7 @@ export function Checker() {
         const t = parseNumber(targetSingle);
         const tol = parseNumber(tolerance) / 100;
         if (!(t > 0) || !(tol >= 0 && tol < 1)) {
-          inputErrors.push({
-            field: "target",
-            row: null,
-            message: "target CPM must be above 0 and tolerance between 0 and 99%",
-          });
+          inputErrors.push({ field: "target", row: null, ...message("target_invalid") });
         } else {
           target = bandFromTarget(t, tol);
         }
@@ -225,21 +239,16 @@ export function Checker() {
       },
     });
     if (!result.ok) return { state: "errors" as const, errors: result.errors, warnings };
-    return {
-      state: "ok" as const,
-      result,
-      quote,
-      target,
-      market,
-      posts,
-      warnings,
-    };
+    return { state: "ok" as const, result, quote, target, market, posts, warnings };
   }, [
     asOf,
     rate,
     mode,
     postsText,
-    quick,
+    form.quickMedian,
+    form.quickLow,
+    form.quickHigh,
+    form.quickEngagements,
     targetMode,
     targetSingle,
     tolerance,
@@ -255,17 +264,18 @@ export function Checker() {
     includeOutlierIds,
   ]);
 
-  const toggleOutlier = (id: string) => setIncludeOutlierIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  const toggleOutlier = (id: string) => dispatch({ type: "toggleOutlier", id });
 
   return (
     <div className="layout">
       <form className="inputs" onSubmit={(e) => e.preventDefault()} aria-label={t.formLabel}>
         <p className="col-label">{t.inputs}</p>
+        {openedFromLink && asOfOverride && <p className="notice">{t.openedFromLink(asOfOverride)}</p>}
         <div className="inputs-grid">
           <div className="card demo">
             <label>
               {t.demoLabel}
-              <select value={demoId} onChange={(e) => loadDemo(e.target.value)} disabled={!today}>
+              <select value={demoId} onChange={(e) => today && dispatch({ type: "demo", id: e.target.value, today })} disabled={!today}>
                 <option value="">{t.demoPlaceholder}</option>
                 {DEMO_CREATORS.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -274,7 +284,12 @@ export function Checker() {
                 ))}
               </select>
             </label>
-            <p className="hint">{t.demoHint}</p>
+            <div className="demo-foot">
+              <p className="hint">{t.demoHint}</p>
+              <button type="button" className="link-btn" onClick={() => dispatch({ type: "clear" })} disabled={form === DEFAULT_FORM}>
+                {t.clearForm}
+              </button>
+            </div>
           </div>
 
           <fieldset className="card">
@@ -285,7 +300,7 @@ export function Checker() {
             <div className="grid2">
               <label>
                 {t.platform}
-                <select value={platform} onChange={(e) => changePlatform(e.target.value as Platform)}>
+                <select value={platform} onChange={(e) => dispatch({ type: "platform", platform: e.target.value as Platform })}>
                   {PLATFORMS.map((p) => (
                     <option key={p} value={p}>
                       {PLATFORM_LABEL[lang][p]}
@@ -295,13 +310,13 @@ export function Checker() {
               </label>
               <label>
                 {t.followers}
-                <input inputMode="numeric" value={followers} onChange={(e) => setFollowers(e.target.value)} placeholder="250000" />
+                <input inputMode="numeric" value={followers} onChange={(e) => set({ followers: e.target.value })} placeholder="250000" />
                 <Echo value={followers} kind="count" t={t} lang={lang} />
               </label>
               <div>
                 <label>
                   {t.deliverable}
-                  <select value={deliverableChoice} onChange={(e) => setDeliverableChoice(e.target.value)}>
+                  <select value={deliverableChoice} onChange={(e) => set({ deliverableChoice: e.target.value })}>
                     {DELIVERABLES[platform].map((d) => (
                       <option key={d} value={d}>
                         {deliverableLabel(d, lang)}
@@ -315,7 +330,7 @@ export function Checker() {
                     <span className="sr-only">{t.describeDeliverable}</span>
                     <input
                       value={deliverableCustom}
-                      onChange={(e) => setDeliverableCustom(e.target.value)}
+                      onChange={(e) => set({ deliverableCustom: e.target.value })}
                       placeholder={t.deliverablePlaceholder}
                       autoFocus
                     />
@@ -324,13 +339,13 @@ export function Checker() {
               </div>
               <label>
                 {t.quotedRate}
-                <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="9000000" />
+                <Affixed pre="Rp" inputMode="numeric" value={rate} onChange={(e) => set({ rate: e.target.value })} placeholder="9000000" />
                 <Echo value={rate} kind="idr" t={t} lang={lang} />
               </label>
             </div>
             <label style={{ marginTop: 4 }}>
               {t.creatorName}
-              <input value={creatorName} onChange={(e) => setCreatorName(e.target.value)} />
+              <input value={creatorName} onChange={(e) => set({ creatorName: e.target.value })} />
             </label>
           </fieldset>
 
@@ -340,10 +355,10 @@ export function Checker() {
               {t.stepPosts}
             </legend>
             <div className="seg" role="group" aria-label={t.inputMode}>
-              <button type="button" aria-pressed={mode === "full"} onClick={() => setMode("full")}>
+              <button type="button" aria-pressed={mode === "full"} onClick={() => set({ mode: "full" })}>
                 {t.modeCsv}
               </button>
-              <button type="button" aria-pressed={mode === "quick"} onClick={() => setMode("quick")}>
+              <button type="button" aria-pressed={mode === "quick"} onClick={() => set({ mode: "quick" })}>
                 {t.modeQuick}
               </button>
             </div>
@@ -353,10 +368,7 @@ export function Checker() {
                   {t.pasteCsv}
                   <textarea
                     value={postsText}
-                    onChange={(e) => {
-                      setPostsText(e.target.value);
-                      setDemoId("");
-                    }}
+                    onChange={(e) => set({ postsText: e.target.value, demoId: "" })}
                     spellCheck={false}
                     placeholder={"post_date,views,likes,comments,shares,is_pinned,is_sponsored\n2026-11-02,120000,5400,210,90,false,false"}
                   />
@@ -379,23 +391,23 @@ export function Checker() {
                 <div className="grid2">
                   <label>
                     {t.medianViews}
-                    <input inputMode="numeric" value={quick.median} onChange={(e) => setQuick({ ...quick, median: e.target.value })} />
+                    <input inputMode="numeric" value={form.quickMedian} onChange={(e) => set({ quickMedian: e.target.value })} />
                   </label>
                   <label>
                     {t.medianEngagements}
                     <input
                       inputMode="numeric"
-                      value={quick.engagements}
-                      onChange={(e) => setQuick({ ...quick, engagements: e.target.value })}
+                      value={form.quickEngagements}
+                      onChange={(e) => set({ quickEngagements: e.target.value })}
                     />
                   </label>
                   <label>
                     {t.lowViews}
-                    <input inputMode="numeric" value={quick.low} onChange={(e) => setQuick({ ...quick, low: e.target.value })} />
+                    <input inputMode="numeric" value={form.quickLow} onChange={(e) => set({ quickLow: e.target.value })} />
                   </label>
                   <label>
                     {t.highViews}
-                    <input inputMode="numeric" value={quick.high} onChange={(e) => setQuick({ ...quick, high: e.target.value })} />
+                    <input inputMode="numeric" value={form.quickHigh} onChange={(e) => set({ quickHigh: e.target.value })} />
                   </label>
                 </div>
                 <p className="hint">{t.quickHint}</p>
@@ -409,10 +421,10 @@ export function Checker() {
               {t.stepBudget}
             </legend>
             <div className="seg" role="group" aria-label={t.targetType}>
-              <button type="button" aria-pressed={targetMode === "single"} onClick={() => setTargetMode("single")}>
+              <button type="button" aria-pressed={targetMode === "single"} onClick={() => set({ targetMode: "single" })}>
                 {t.oneTarget}
               </button>
-              <button type="button" aria-pressed={targetMode === "range"} onClick={() => setTargetMode("range")}>
+              <button type="button" aria-pressed={targetMode === "range"} onClick={() => set({ targetMode: "range" })}>
                 {t.range}
               </button>
             </div>
@@ -424,25 +436,25 @@ export function Checker() {
                     pre="Rp"
                     inputMode="numeric"
                     value={targetSingle}
-                    onChange={(e) => setTargetSingle(e.target.value)}
+                    onChange={(e) => set({ targetSingle: e.target.value })}
                     placeholder="20000"
                   />
                 </label>
                 <label>
                   {t.tolerance}
                   <span className="assume">{t.assumption}</span>
-                  <Affixed suf="%" inputMode="numeric" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
+                  <Affixed suf="%" inputMode="numeric" value={tolerance} onChange={(e) => set({ tolerance: e.target.value })} />
                 </label>
               </div>
             ) : (
               <div className="grid2">
                 <label>
                   {t.lowestCpm}
-                  <Affixed pre="Rp" inputMode="numeric" value={targetLow} onChange={(e) => setTargetLow(e.target.value)} />
+                  <Affixed pre="Rp" inputMode="numeric" value={targetLow} onChange={(e) => set({ targetLow: e.target.value })} />
                 </label>
                 <label>
                   {t.highestCpm}
-                  <Affixed pre="Rp" inputMode="numeric" value={targetHigh} onChange={(e) => setTargetHigh(e.target.value)} />
+                  <Affixed pre="Rp" inputMode="numeric" value={targetHigh} onChange={(e) => set({ targetHigh: e.target.value })} />
                 </label>
               </div>
             )}
@@ -457,11 +469,11 @@ export function Checker() {
               <div className="grid2">
                 <label>
                   {t.lowestCpm}
-                  <Affixed pre="Rp" inputMode="numeric" value={marketLow} onChange={(e) => setMarketLow(e.target.value)} />
+                  <Affixed pre="Rp" inputMode="numeric" value={marketLow} onChange={(e) => set({ marketLow: e.target.value })} />
                 </label>
                 <label>
                   {t.highestCpm}
-                  <Affixed pre="Rp" inputMode="numeric" value={marketHigh} onChange={(e) => setMarketHigh(e.target.value)} />
+                  <Affixed pre="Rp" inputMode="numeric" value={marketHigh} onChange={(e) => set({ marketHigh: e.target.value })} />
                 </label>
               </div>
               <p className="hint">{t.marketHint}</p>
@@ -477,16 +489,16 @@ export function Checker() {
                 <label>
                   {t.maturity}
                   <span className="assume">{t.assumption}</span>
-                  <input inputMode="numeric" value={maturityDays} onChange={(e) => setMaturityDays(e.target.value)} />
+                  <input inputMode="numeric" value={maturityDays} onChange={(e) => set({ maturityDays: e.target.value })} />
                 </label>
                 <label>
                   {t.brandedFactor}
                   <span className="assume">{t.assumption}</span>
-                  <input inputMode="decimal" value={factor} onChange={(e) => setFactor(e.target.value)} />
+                  <input inputMode="decimal" value={factor} onChange={(e) => set({ factor: e.target.value })} />
                 </label>
                 <label>
                   {t.asOf}
-                  <input type="date" value={asOfOverride || today || ""} onChange={(e) => setAsOfOverride(e.target.value)} />
+                  <input type="date" value={asOfOverride || today || ""} onChange={(e) => set({ asOfOverride: e.target.value })} />
                 </label>
               </div>
               <p className="hint">{t.settingsHint}</p>
@@ -496,7 +508,20 @@ export function Checker() {
       </form>
 
       <div className="results">
-        <p className="col-label">{t.result}</p>
+        <div className="results-head">
+          <p className="col-label">{t.result}</p>
+          {computed.state === "ok" && (
+            <button type="button" className="btn sm" onClick={copyLink} title={t.shareHint}>
+              <LinkIcon />
+              {shareStatus === "copied" ? t.linkCopied : t.copyLink}
+            </button>
+          )}
+        </div>
+        <p className="sr-only" role="status">
+          {shareStatus === "copied" ? t.linkCopied : ""}
+        </p>
+        {shareStatus === "tooLong" && <p className="notice">{t.linkTooLong}</p>}
+        {shareStatus === "failed" && <p className="notice">{t.linkFailed}</p>}
         {computed.state === "empty" && (
           <div className="card empty-state">
             <div className="icon">
@@ -526,7 +551,7 @@ export function Checker() {
             <AlertIcon />
             <ul>
               {computed.warnings.map((w) => (
-                <li key={w}>{translateMessage(w, lang)}</li>
+                <li key={w.code}>{messageText(w, lang)}</li>
               ))}
             </ul>
           </div>
@@ -540,7 +565,7 @@ export function Checker() {
                 {computed.errors.slice(0, 12).map((e, i) => (
                   <li key={i}>
                     {e.row !== null ? t.row(e.row) : ""}
-                    {fieldLabel(e.field, lang)}: {translateMessage(e.message, lang)}
+                    {fieldLabel(e.field, lang)}: {messageText(e, lang)}
                   </li>
                 ))}
                 {computed.errors.length > 12 && <li>{t.andMore(computed.errors.length - 12)}</li>}

@@ -3,6 +3,7 @@ import { cpmVerdict, fairRate, impliedPrices, valueScore } from "./pricing.ts";
 import { tierOf, type Tier } from "./tiers.ts";
 import { validateBand, validatePosts, validateQuickStats, validateQuote, validateSettings } from "./validate.ts";
 import { DEFAULT_SETTINGS } from "./types.ts";
+import { message } from "./messages.ts";
 import type {
   Band,
   FairRate,
@@ -51,7 +52,7 @@ export function runCheck(input: CheckInput): CheckResult {
   const hasPosts = input.posts !== undefined;
   const hasQuick = input.quick !== undefined;
   if (hasPosts === hasQuick) {
-    errors.push({ field: "input", row: null, message: "give either posts (full mode) or quick stats (quick mode), not both" });
+    errors.push({ field: "input", row: null, ...message("input_posts_or_quick") });
   }
   if (input.posts) errors.push(...validatePosts(input.posts));
   if (input.quick) errors.push(...validateQuickStats(input.quick));

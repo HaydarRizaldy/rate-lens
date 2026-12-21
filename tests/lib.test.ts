@@ -53,7 +53,7 @@ describe("parsePostsCsv", () => {
     expect(r.errors).toEqual([]);
     expect(r.posts[0]).toMatchObject({ likes: 0, comments: 0, shares: 0, isPinned: false });
     expect(r.warnings).toHaveLength(2);
-    expect(r.warnings[0]).toMatch(/looks higher/);
+    expect(r.warnings[0].message).toMatch(/looks higher/);
   });
   it("uses a post_id column when present", () => {
     const r = parsePostsCsv("post_id,post_date,views\nabc,2026-11-02,100");
@@ -97,25 +97,33 @@ describe("recommend", () => {
   const fair: FairRate = { low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1" };
 
   it("recommends accepting when the quote is at or below the suggested rate", () => {
-    const r = recommend(quote, reach, fair, "en");
+    const r = recommend(quote, reach, fair, "underpriced", "en");
     expect(r?.kind).toBe("accept");
     expect(plain(r?.text)).toBe("Accept. Rp 9,000,000 is at or below the suggested rate (Rp 11,250,000).");
-    expect(recommend({ ...quote, rateIdr: 11_250_000 }, reach, fair, "id")?.kind).toBe("accept");
+    expect(recommend({ ...quote, rateIdr: 11_250_000 }, reach, fair, "fair", "id")?.kind).toBe("accept");
   });
   it("writes a counteroffer when the quote is above the suggested rate", () => {
-    const en = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "en", "Sam");
+    const en = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "overpriced", "en", "Sam");
     expect({ ...en, text: plain(en?.text) }).toEqual({
       kind: "counter",
       suggested: 11_250_000,
       text: "Hi Sam, thanks for the quote. Your recent posts typically get around 450K views, so our budget for one video is Rp 4,500,000–Rp 18,000,000. Would Rp 11,250,000 work for you?",
     });
-    const id = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "id");
+    const id = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "borderline", "id");
     expect(id?.text).toMatch(/^Halo, terima kasih/);
     expect(plain(id?.text)).toContain("Rp 11.250.000");
   });
+  it("says fine to accept, or try the suggested rate, when a Fair quote is above it", () => {
+    const r = recommend({ ...quote, rateIdr: 12_000_000 }, reach, fair, "fair", "en");
+    expect(r?.kind).toBe("accept");
+    expect(plain(r?.text)).toBe(
+      "Fair. Rp 12,000,000 is within your range, so it's fine to accept. If you'd like to negotiate, you could try Rp 11,250,000, the middle of your range.",
+    );
+    expect(plain(recommend({ ...quote, rateIdr: 12_000_000 }, reach, fair, "fair", "id")?.text)).toMatch(/^Wajar\. Rp 12\.000\.000/);
+  });
   it("gives nothing without a fair rate or reach", () => {
-    expect(recommend(quote, reach, null, "en")).toBeNull();
-    expect(recommend(quote, { views: null } as Reach, fair, "en")).toBeNull();
+    expect(recommend(quote, reach, null, "overpriced", "en")).toBeNull();
+    expect(recommend(quote, { views: null } as Reach, fair, "overpriced", "en")).toBeNull();
   });
 });
 
