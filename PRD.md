@@ -1,6 +1,6 @@
 # RateLens — PRD
 
-- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) in progress; Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) built and in review (gate: owner reviews the preview); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
 - **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)

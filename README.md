@@ -2,9 +2,9 @@
 
 Checks whether a KOL's quoted rate is fair for the views they're likely to get.
 
-Paste a quote and the creator's recent posts, and RateLens works out what you'd pay per view and per 1,000 views, then compares that with your own budget. Everything runs in your browser. Nothing you paste is uploaded or stored.
+Paste a quote and the creator's recent posts, and RateLens works out what you'd pay per view and per 1,000 views, then compares that with your own budget and, if you add them, your own past deals. Everything runs in your browser and nothing you paste is uploaded. The form is kept as a draft in your browser only, and "Copy link" puts a check in the link itself, after the `#`.
 
-Live at **https://ratelens-kol.vercel.app**. The single-check screen works with your own target CPM (Lens 1) and an optional market range (Lens 3), and there are ten synthetic demo creators to try. Rate history (Lens 2), batch mode and the calibration panel come next; `PRD.md` has the plan.
+Live at **https://ratelens-kol.vercel.app**. There are two screens. **Single check** judges one quote against your target CPM (Lens 1), your past deals (Lens 2) and an optional market range (Lens 3). **Shortlist** ranks many creators at once and exports the table as CSV. Ten synthetic demo creators, with synthetic deal history, show how it works. The calibration panel comes next; `PRD.md` has the plan.
 
 ## How it judges a quote
 
@@ -12,7 +12,7 @@ It starts with reach. RateLens takes the creator's recent posts that are old eno
 
 Those three view counts turn the quote into a best, typical and worst case for cost per view, per 1,000 views (CPM) and per engagement.
 
-The verdict compares the typical CPM with the target range you set. A market range you trust can be added as a second check, and your own past deals will be a third once Lens 2 ships.
+The verdict compares the typical CPM with the target range you set. Your own past deals add a second check: the creator's earlier rates for the same deliverable, and what similar creators in your records charged. Deals that mention a bundle, boost or discount are left out, since their price isn't comparable. A market range you trust can be added as a third check.
 
 All formulas, defaults and assumptions: [`docs/FORMULAS.md`](docs/FORMULAS.md).
 

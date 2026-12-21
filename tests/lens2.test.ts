@@ -169,9 +169,9 @@ describe("runBatch", () => {
     });
     if (r.ok) throw new Error("expected errors");
     expect(r.errors.map((e) => [e.field, e.row, e.code])).toEqual([
-      ["creator_id", 2, "duplicate_creator"],
-      ["rate_idr", 3, "rate_invalid"],
-      ["creator_id", 1, "post_creator_missing"],
+      ["quotes creator_id", 2, "duplicate_creator"],
+      ["quotes rate_idr", 3, "rate_invalid"],
+      ["posts creator_id", 1, "post_creator_missing"],
       ["deals period", 1, "period_invalid"],
     ]);
   });

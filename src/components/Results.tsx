@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Band, CheckResult, Post, Quote, VerdictResult } from "@/engine";
+import type { Band, CheckResult, Deal, Lens2Result, Post, Quote, VerdictResult } from "@/engine";
 import { formatCount, formatCpm, formatIdr, formatSmallIdr, orDash, type Lang } from "@/lib/format";
 import { deliverableLabel, messageText, type Strings } from "@/lib/i18n";
 import { recommend } from "@/lib/recommendation";
@@ -67,9 +67,20 @@ type Props = {
   posts: Post[];
   creatorName: string;
   onToggleOutlier: (id: string) => void;
+  /** Null when no past deals were given. */
+  lens2: Lens2Result | null;
+  deals: Deal[];
+  dealCreatorId: string;
+  onToggleDeal: (id: string) => void;
 };
 
-export function Results({ quote, result, target, market, posts, creatorName, onToggleOutlier }: Props) {
+/** "+50%" / "−6%" */
+function signedPct(x: number, lang: Lang): string {
+  const pct = Math.round(x * 100);
+  return `${pct > 0 ? "+" : pct < 0 ? "−" : "±"}${Math.abs(pct).toLocaleString(lang === "id" ? "id-ID" : "en-US")}%`;
+}
+
+export function Results({ quote, result, target, market, posts, creatorName, onToggleOutlier, lens2, deals, dealCreatorId, onToggleDeal }: Props) {
   const { t, lang: ui } = usePrefs();
   // The message language follows the interface until the user picks one for the message.
   const [msgLang, setMsgLang] = useState<Lang | null>(null);
@@ -78,20 +89,34 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
   const [copied, setCopied] = useState(false);
   const { reach, prices } = result;
 
-  const rated = [result.lens1, result.lens3].filter((v) => v.verdict !== "unrated");
+  const lenses = [
+    { v: result.lens1, says: t.saysTarget },
+    ...(lens2 ? [{ v: lens2.verdict, says: t.saysDeals }] : []),
+    { v: result.lens3, says: t.saysMarket },
+  ].filter((l) => l.v.verdict !== "unrated");
+  const allAgree = lenses.every((l) => l.v.verdict === lenses[0]?.v.verdict);
   const agreement =
-    rated.length === 0
+    lenses.length === 0
       ? t.agreeNone
-      : rated.length === 1
-        ? t.agreeOne(verdictText(rated[0], t))
-        : rated[0].verdict === rated[1].verdict
-          ? t.agreeBoth(verdictText(rated[0], t))
-          : t.disagree(verdictText(result.lens1, t), verdictText(result.lens3, t));
+      : lenses.length === 1
+        ? t.agreeOne(verdictText(lenses[0].v, t))
+        : allAgree
+          ? t.agreeAll(lenses.length, verdictText(lenses[0].v, t))
+          : t.disagree(lenses.map((l) => l.says(verdictText(l.v, t))).join(", "));
 
   const bandVerdict = result.fairRate?.bandSource === "lens3" ? result.lens3.verdict : result.lens1.verdict;
-  const reco = recommend(quote, reach, result.fairRate, bandVerdict, lang, creatorName);
-  const lead = result.lens1.verdict !== "unrated" ? result.lens1 : result.lens3.verdict !== "unrated" ? result.lens3 : result.lens1;
-  const leadSource = lead === result.lens1 ? (target ? t.againstTarget : t.noTarget) : t.againstMarket;
+  const own = lens2?.ownHistory ?? null;
+  const reco = recommend(quote, reach, result.fairRate, bandVerdict, lang, creatorName, own && { rate: own.latest.rate, period: own.latest.period });
+  // Lens 1 leads; then the market range; then past deals.
+  const lead =
+    result.lens1.verdict !== "unrated"
+      ? result.lens1
+      : result.lens3.verdict !== "unrated"
+        ? result.lens3
+        : lens2 && lens2.verdict.verdict !== "unrated"
+          ? lens2.verdict
+          : result.lens1;
+  const leadSource = lead === result.lens1 ? (target ? t.againstTarget : t.noTarget) : lead === result.lens3 ? t.againstMarket : t.againstDeals;
   const fair = result.fairRate;
   const headline =
     lead.verdict === "unrated"
@@ -100,7 +125,9 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         ? `${t.verdict.borderline} · ${t.leans(lead.lean)}`
         : t.verdict[lead.verdict];
   const subline =
-    lead.verdict === "unrated"
+    lens2 && lead === lens2.verdict && lens2.peers
+      ? t.peerLine(formatIdr(lens2.peers.p25, ui), formatIdr(lens2.peers.p75, ui), lens2.peers.count)
+      : lead.verdict === "unrated"
       ? target
         ? t.unratedBecause(lead.reason ? messageText(lead.reason, ui) : t.notEnoughData)
         : t.setTargetFirst
@@ -174,11 +201,24 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         </h2>
         <div className="lenses">
           <LensCard t={t} name={t.lens1} result={result.lens1} sub={target ? t.confidenceShort[reach.confidence] : t.setTargetCpm} />
-          <LensCard t={t} name={t.lens2} result={null} sub={t.comingSoon} />
+          <LensCard
+            t={t}
+            name={t.lens2}
+            result={lens2?.verdict ?? null}
+            sub={
+              !lens2
+                ? t.addPastDeals
+                : lens2.ownHistory
+                  ? `${t.ownFlag[lens2.ownHistory.flag]} (${signedPct(lens2.ownHistory.vsLatest, ui)})`
+                  : lens2.verdict.reason
+                    ? messageText(lens2.verdict.reason, ui)
+                    : t.peersShort(lens2.peerCount)
+            }
+          />
           <LensCard t={t} name={t.lens3} result={result.lens3} sub={market ? t.confidenceShort[reach.confidence] : t.noRangeSet} />
         </div>
         <p className="agreement">
-          <span className={`dot ${rated.length > 1 && rated[0].verdict !== rated[1].verdict ? "warn-dot" : ""}`} />
+          <span className={`dot ${lenses.length > 1 && !allAgree ? "warn-dot" : ""}`} />
           {agreement}
         </p>
       </section>
@@ -309,6 +349,8 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         {reach.sponsoredRatioHint !== null && <p className="note">{t.sponsoredHint(reach.sponsoredRatioHint.toFixed(2))}</p>}
       </section>
 
+      {lens2 && <DealsSection lens2={lens2} deals={deals} hasCreator={dealCreatorId !== ""} onToggleDeal={onToggleDeal} />}
+
       {reach.mode === "full" && (
         <section className="card span-6" aria-labelledby="posts-h">
           <h2 id="posts-h" className="section-title">
@@ -362,5 +404,125 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         </section>
       )}
     </div>
+  );
+}
+
+function DealsSection({
+  lens2,
+  deals,
+  hasCreator,
+  onToggleDeal,
+}: {
+  lens2: Lens2Result;
+  deals: Deal[];
+  hasCreator: boolean;
+  onToggleDeal: (id: string) => void;
+}) {
+  const { t, lang } = usePrefs();
+  const own = lens2.ownHistory;
+  const byId = new Map(deals.map((d, i) => [`deal-${i + 1}`, d]));
+  return (
+    <section className="card span-6" aria-labelledby="deals-h">
+      <h2 id="deals-h" className="section-title">
+        {t.dealsTitle}
+      </h2>
+      <div className="deals-grid">
+        <div>
+          <h3 className="sub-title">{t.ownHistory}</h3>
+          {own ? (
+            <>
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={t.ownHistory}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t.period}</th>
+                      <th scope="col">{t.rate}</th>
+                      <th scope="col">{t.change}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {own.points.map((p) => (
+                      <tr key={p.period}>
+                        <td>{p.period}</td>
+                        <td>{formatIdr(p.rate, lang)}</td>
+                        <td>{p.changePct === null ? "—" : signedPct(p.changePct, lang)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="note">
+                {t.ownLine(formatIdr(own.latest.rate, lang), own.latest.period, signedPct(own.vsLatest, lang), t.ownFlag[own.flag])}
+              </p>
+            </>
+          ) : (
+            <p className="empty">{hasCreator ? t.noOwnDeals : t.pickCreator}</p>
+          )}
+        </div>
+        <div>
+          <h3 className="sub-title">{t.peers}</h3>
+          {lens2.peers ? (
+            <>
+              <dl className="kv">
+                <dt>{t.middleHalf}</dt>
+                <dd>
+                  {formatIdr(lens2.peers.p25, lang)} – {formatIdr(lens2.peers.p75, lang)}
+                </dd>
+                <dt>{t.median}</dt>
+                <dd>{formatIdr(lens2.peers.p50, lang)}</dd>
+              </dl>
+              <p className="note">{t.peersLine(lens2.peers.count, t.tiers[lens2.tier].toLowerCase())}</p>
+            </>
+          ) : (
+            <p className="empty">{lens2.verdict.reason ? messageText(lens2.verdict.reason, lang) : ""}</p>
+          )}
+          {lens2.peersSkippedNoFollowers > 0 && <p className="note">{t.skippedNoFollowers(lens2.peersSkippedNoFollowers)}</p>}
+        </div>
+      </div>
+
+      {lens2.flagged.length > 0 && (
+        <>
+          <h3 className="sub-title" id="flagged-h">
+            {t.flaggedTitle}
+          </h3>
+          <p className="note" style={{ margin: "-4px 0 10px" }}>
+            {t.flaggedNote}
+          </p>
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="flagged-h">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t.deal}</th>
+                  <th scope="col">{t.creator}</th>
+                  <th scope="col">{t.period}</th>
+                  <th scope="col">{t.rate}</th>
+                  <th scope="col">{t.reason}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lens2.flagged.map((f) => {
+                  const d = byId.get(f.id);
+                  return (
+                    <tr key={f.id}>
+                      <td>{f.id}</td>
+                      <td>{d?.creatorId ?? "—"}</td>
+                      <td>{d?.period ?? "—"}</td>
+                      <td>{d ? formatIdr(d.rateIdr, lang) : "—"}</td>
+                      <td>
+                        <span className="pill warn">{t.mentions(f.keyword)}</span>{" "}
+                        <label className="check">
+                          <input type="checkbox" checked={f.kept} onChange={() => onToggleDeal(f.id)} />
+                          {t.useDealAnyway}
+                        </label>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </section>
   );
 }

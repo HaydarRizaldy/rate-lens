@@ -39,14 +39,14 @@ export function runBatch(input: BatchInput): BatchResult {
   input.quotes.forEach((q, i) => {
     const row = i + 1;
     const key = normaliseKey(q.creatorId ?? "");
-    if (!key) errors.push({ field: "creator_id", row, ...message("creator_id_required") });
-    else if (seen.has(key)) errors.push({ field: "creator_id", row, ...message("duplicate_creator", { id: q.creatorId.trim() }) });
+    if (!key) errors.push({ field: "quotes creator_id", row, ...message("creator_id_required") });
+    else if (seen.has(key)) errors.push({ field: "quotes creator_id", row, ...message("duplicate_creator", { id: q.creatorId.trim() }) });
     seen.add(key);
-    for (const e of validateQuote(q)) errors.push({ ...e, row });
+    for (const e of validateQuote(q)) errors.push({ ...e, field: `quotes ${e.field}`, row });
   });
-  errors.push(...validatePosts(input.posts));
+  errors.push(...validatePosts(input.posts).map((e) => ({ ...e, field: `posts ${e.field}` })));
   input.posts.forEach((p, i) => {
-    if (!p.creatorId || !p.creatorId.trim()) errors.push({ field: "creator_id", row: i + 1, ...message("post_creator_missing") });
+    if (!p.creatorId || !p.creatorId.trim()) errors.push({ field: "posts creator_id", row: i + 1, ...message("post_creator_missing") });
   });
   const deals = input.deals ?? [];
   errors.push(...validateDeals(deals).map((e) => ({ ...e, field: `deals ${e.field}` })));

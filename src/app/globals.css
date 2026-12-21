@@ -1275,6 +1275,86 @@ td.hl {
   margin: 0;
 }
 
+/* View switch and shortlist table */
+.view-tabs {
+  margin: 0 0 18px;
+}
+
+.pill.v-fair {
+  background: var(--blue);
+  color: var(--on-color);
+}
+
+.pill.v-overpriced {
+  background: var(--red);
+  color: var(--on-color);
+}
+
+.pill.v-underpriced {
+  background: var(--green);
+  color: var(--on-color);
+}
+
+.pill.v-borderline {
+  background: var(--yellow);
+  color: var(--on-color);
+}
+
+.pill.v-unrated {
+  border-style: dashed;
+}
+
+.shortlist-table td small,
+.shortlist-table th small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.shortlist-table td,
+.shortlist-table th {
+  white-space: nowrap;
+}
+
+/* Creator and the two verdict columns read left to right; numbers stay right-aligned. */
+.shortlist-table :is(th, td):nth-child(2),
+.shortlist-table :is(th, td):nth-child(4),
+.shortlist-table :is(th, td):nth-child(5) {
+  text-align: left;
+}
+
+legend .sum-note {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Past deals (Lens 2) section */
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 8px;
+}
+
+.sub-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.deals-grid .note {
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .deals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Results header (label + Copy link), demo card footer (hint + Clear), one-line notices */
 .results-head {
   display: flex;

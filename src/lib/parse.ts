@@ -159,7 +159,11 @@ function readCsv(text: string, required: readonly string[]) {
   });
   const fields = result.meta.fields ?? [];
   const errors: ValidationError[] = required.filter((f) => !fields.includes(f)).map((column) => err(column, null, "missing_column", { column }));
-  for (const e of result.errors) errors.push(err("csv", e.row === undefined ? null : e.row + 1, "csv_parse", { detail: e.message }));
+  for (const e of result.errors) {
+    // A one-column file has no delimiter to detect; the missing-column errors already say what's wrong.
+    if (e.code === "UndetectableDelimiter") continue;
+    errors.push(err("csv", e.row === undefined ? null : e.row + 1, "csv_parse", { detail: e.message }));
+  }
   return { rows: result.data, fields, errors };
 }
 

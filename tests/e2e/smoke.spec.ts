@@ -155,3 +155,28 @@ test("a Fair quote above the suggested rate gets advice, not a counteroffer", as
   await expect(page.locator(".reco")).toContainText("fine to accept");
   await expect(page.getByRole("button", { name: "Copy message" })).toHaveCount(0);
 });
+
+test("past deals rate Lens 2 and can re-include a flagged deal", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-01");
+  const lens2 = page.locator(".lens").nth(1);
+  await expect(lens2).toContainText("Fair");
+  await expect(lens2).toContainText("within own history");
+  await expect(page.getByRole("heading", { name: "Past deals (Lens 2)" })).toBeVisible();
+  await expect(page.getByText(/1 other creator was left out/)).toBeVisible();
+  await page.getByRole("checkbox", { name: "use anyway" }).check();
+  await expect(page.getByRole("checkbox", { name: "use anyway" })).toBeChecked();
+});
+
+test("the shortlist ranks the demo and exports a CSV", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Shortlist" }).click();
+  await page.getByRole("button", { name: "Load the demo shortlist" }).click();
+  await expect(page.getByRole("heading", { name: "Shortlist: 10 creators" })).toBeVisible();
+  await expect(page.locator(".shortlist-table tbody tr")).toHaveCount(10);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export CSV" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^ratelens-shortlist-\d{4}-\d{2}-\d{2}\.csv$/);
+  // Switching back keeps the single check as it was.
+  await page.getByRole("button", { name: "Single check" }).click();
+  await expect(page.getByLabel("Try an example (synthetic data)")).toBeVisible();
+});

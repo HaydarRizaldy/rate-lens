@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Checker } from "./Checker";
+import { EMPTY_SHORTLIST, Shortlist } from "./Shortlist";
 import { LensMark, LockIcon, MonitorIcon, MoonIcon, SunIcon } from "./icons";
 import { usePrefs, type Theme } from "./prefs";
 
@@ -13,6 +14,8 @@ const THEMES: { value: Theme; icon: () => ReactNode; label: "themeLight" | "them
 
 export function App() {
   const { t, lang, theme, setLang, setTheme } = usePrefs();
+  const [view, setView] = useState<"single" | "shortlist">("single");
+  const [shortlist, setShortlist] = useState(EMPTY_SHORTLIST);
   return (
     <main className="page">
       <header className="header">
@@ -54,7 +57,19 @@ export function App() {
           </div>
         </div>
       </header>
-      <Checker />
+      <div className="seg view-tabs" role="group" aria-label={t.viewGroup}>
+        <button type="button" aria-pressed={view === "single"} onClick={() => setView("single")}>
+          {t.tabSingle}
+        </button>
+        <button type="button" aria-pressed={view === "shortlist"} onClick={() => setView("shortlist")}>
+          {t.tabShortlist}
+        </button>
+      </div>
+      {/* The single check stays mounted (hidden) so its result and draft survive a switch; the shortlist's inputs live here. */}
+      <div hidden={view !== "single"}>
+        <Checker />
+      </div>
+      {view === "shortlist" && <Shortlist state={shortlist} onChange={setShortlist} />}
       <footer className="footer">{t.footer}</footer>
     </main>
   );

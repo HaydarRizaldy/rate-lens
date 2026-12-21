@@ -1,4 +1,4 @@
-# Formulas and rules (engine v1, Phase 1)
+# Formulas and rules (engine v1, Phases 1 and 3)
 
 Everything the pricing engine computes, in the order it computes it. Code: `src/engine/`. Spec: `PRD.md` §7. Every default below can be changed by the user; defaults that are assumptions rather than sourced facts are marked **(assumption)**.
 
@@ -96,11 +96,45 @@ nano < 10K ≤ micro < 100K ≤ mid < 500K ≤ macro < 1M ≤ mega (followers). 
 | Fair rate | 10K × 450 · 25K × 450 · 40K × 450 | 4.5M – **11.25M** – 18M |
 | Value score | 25,000 ÷ 20,000 | 1.25 |
 
-## 10. How the numbers are verified
+## 10. Lens 2: rate history (Phase 3)
 
-- **Unit tests** (`tests/engine.test.ts`): every rule above, with expected values worked out by hand in the comments; 100% line coverage.
-- **Independent cross-check** (`scripts/crosscheck.py`): a separate Python implementation written from the PRD with `numpy.percentile` recomputes 123 seeded synthetic scenarios (`scripts/make-fixtures.py`) and must match the TypeScript engine on every field to within 1e-9. CI runs it on every push.
+Compares the quoted **rate in IDR** with the user's own past deals. It doesn't use reach. Code: `src/engine/lens2.ts`. Spec: PRD §7.3.
 
-## 11. Not in Phase 1
+1. **Normalise** creator ids and deliverables: trim, lower-case, collapse inner spaces. A deal *matches* when platform and normalised deliverable equal the quote's.
+2. **Flag package deals.** Split the notes into lower-case tokens `[a-z0-9]+`. A deal is flagged when a token starts with a keyword: `bundle, bundling, package, paket, boost, ads, discount, diskon, promo, visit, kunjungan, extra, bonus, tambahan` **(assumption)**. Flagged deals are left out unless re-included by id (`deal-<row>`).
+3. **Own history** (when the quote names a creator): the creator's clean matching deals grouped by period (`YYYY-MM`); each period's rate is the median of its rates; `change = rate ÷ previous rate − 1`. With the latest period's rate `L` and tolerance `τ` = 0.30 **(assumption)**:
+   - quote > L × (1 + τ) → **above own history**
+   - quote < L × (1 − τ) → **below own history**
+   - otherwise → **within own history**
+4. **Peers:** each *other* creator counts once. Using only their clean matching deals that carry `followers`, take the latest period: rate = median of that period's rates, followers = median of that period's followers. They're a peer when `tier(followers) = tier(quote followers)`. Creators whose matching deals have no follower count are skipped and counted.
+5. **Verdict:** with ≥ 5 peers **(assumption)**, P25 / P50 / P75 of peer rates (linear interpolation). Quote > P75 → **Overpriced**; quote < P25 → **Underpriced**; otherwise **Fair**. No deals → Unrated ("no past deals"); fewer peers → Unrated ("not enough peers: n of 5").
 
-Lens 2 (rate history, Phase 3), batch grouping (Phase 3), calibration (Phase 4), CSV parsing and the UI (Phase 2). Display rounding (money to IDR 1,000, CPM to IDR 100) happens in the UI; the engine keeps full precision.
+**Worked example** (`tests/lens2.test.ts`). Quote: TikTok video, 250K followers (mid tier), Rp 10,000,000, creator `cr-1`.
+
+| Step | Working | Result |
+|---|---|---|
+| Flagged | "Bundled with 2 stories" → token `bundled` starts with `bundle` | deal-4 left out |
+| Own history | 2026-03: median(8M, 9M) = 8.5M; 2026-06: 7.5M (−11.8%) | latest 7.5M |
+| Own flag | 10M > 7.5M × 1.3 = 9.75M | **above** (+33%) |
+| Peers | p1 6M, p2 7M (latest of 5M → 7M), p3 8M, p4 9M, p5 10M, p6 11M; p7 is macro, p8 has no followers, p9 is Instagram | 6 peers, 1 skipped |
+| Peer range | P25 = 7M + 0.25 × 1M; P75 = 9M + 0.75 × 1M | 7.25M – 8.5M – 9.75M |
+| Verdict | 10M > 9.75M | **Overpriced** |
+
+## 11. Batch shortlist (Phase 3)
+
+Code: `src/engine/batch.ts`. Spec: PRD §7.6.
+
+- **Inputs:** a quotes file (one row per `creator_id`), one posts file for everyone (`creator_id` on every row), optional past deals, and one target band. Default settings (§2).
+- **Matching:** posts join quotes on the normalised `creator_id`. Posts for creators without a quote are ignored and counted; a creator without posts is listed with no reach. A repeated `creator_id` in the quotes is an error.
+- **Per creator:** the single check (§2–7) and Lens 2 (§10), with the quote's `creator_id` as the creator.
+- **Ranking:** value score (§7), highest first; no value score goes last; ties by `creator_id` as written (plain string order).
+- **Export** (`src/lib/exportCsv.ts`): `rank, creator_id, platform, deliverable, followers, tier, rate_idr, posts_used, data_quality, p50_views, p50_cpm, lens1, lens2, own_history, lens3, fair_low, suggested_rate, fair_high, value_score`. Money is rounded to IDR 1,000, CPM to IDR 100, views to whole numbers and the value score to 2 decimals. Borderline verdicts are written as `borderline-over` / `borderline-under`.
+
+## 12. How the numbers are verified
+
+- **Unit tests** (`tests/engine.test.ts`, `tests/lens2.test.ts`): every rule above, with expected values worked out by hand in the comments.
+- **Independent cross-check** (`scripts/crosscheck.py`): a separate Python implementation written from the PRD with `numpy.percentile` recomputes seeded synthetic scenarios and must match the TypeScript engine on every field to within 1e-9. It covers 123 single checks (`scripts/make-fixtures.py`), 120 Lens 2 scenarios and 25 shortlists with 111 creators (`scripts/make-fixtures-phase3.py`). The Lens 2 and batch reference was written from the PRD, without reference to the TypeScript. CI runs it on every push.
+
+## 13. Not yet
+
+Calibration (Phase 4). Display rounding (money to IDR 1,000, CPM to IDR 100) happens in the UI; the engine keeps full precision.

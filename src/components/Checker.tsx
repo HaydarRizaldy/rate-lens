@@ -14,6 +14,7 @@ import {
   message,
   PLATFORMS,
   runCheck,
+  runLens2,
   type Band,
   type Message,
   type Platform,
@@ -22,7 +23,7 @@ import {
   type ValidationError,
 } from "@/engine";
 import { DEMO_CREATORS } from "@/lib/demo";
-import { parseNumber, parseOptionalNumber, parsePostsCsv } from "@/lib/parse";
+import { parseDealsCsv, parseNumber, parseOptionalNumber, parsePostsCsv } from "@/lib/parse";
 import { DELIVERABLES, OTHER } from "@/lib/deliverables";
 import { formatCount, formatIdr, type Lang } from "@/lib/format";
 import {
@@ -118,6 +119,11 @@ export function Checker() {
     factor,
     asOfOverride,
     includeOutlierIds,
+    dealsText,
+    dealCreatorId,
+    ownTolerance,
+    keywords,
+    includeDealIds,
     demoId,
   } = form;
   const deliverable = deliverableChoice === OTHER ? deliverableCustom : deliverableChoice;
@@ -150,12 +156,17 @@ export function Checker() {
     if (ready) writeDraft(form === DEFAULT_FORM ? null : form);
   }, [form, ready]);
 
-  function onFile(e: ChangeEvent<HTMLInputElement>) {
+  function onFile(e: ChangeEvent<HTMLInputElement>, kind: "posts" | "deals") {
     const file = e.target.files?.[0];
     if (!file) return;
-    file.text().then((text) => set({ postsText: text, demoId: "", includeOutlierIds: [] }));
+    file.text().then((text) =>
+      set(kind === "posts" ? { postsText: text, demoId: "", includeOutlierIds: [] } : { dealsText: text, demoId: "", includeDealIds: [] }),
+    );
     e.target.value = "";
   }
+
+  // Parsed on its own so the creator picker works before the rest of the form is filled in.
+  const parsedDeals = useMemo(() => (dealsText.trim() ? parseDealsCsv(dealsText) : null), [dealsText]);
 
   const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "tooLong" | "failed">("idle");
   async function copyLink() {
@@ -217,6 +228,12 @@ export function Checker() {
     }
     const market = bandFromInputs(marketLow, marketHigh, "market range", inputErrors);
 
+    const tol = parseNumber(ownTolerance) / 100;
+    if (parsedDeals) {
+      inputErrors.push(...parsedDeals.errors.map((e) => ({ ...e, field: `deals ${e.field}` })));
+      if (!(tol >= 0 && tol < 1)) inputErrors.push({ field: "deals", row: null, ...message("own_tolerance_invalid") });
+    }
+
     if (inputErrors.length > 0) return { state: "errors" as const, errors: inputErrors, warnings };
 
     const quote = {
@@ -239,7 +256,20 @@ export function Checker() {
       },
     });
     if (!result.ok) return { state: "errors" as const, errors: result.errors, warnings };
-    return { state: "ok" as const, result, quote, target, market, posts, warnings };
+
+    const deals = parsedDeals?.deals ?? [];
+    let lens2 = null;
+    if (parsedDeals) {
+      const l2 = runLens2({
+        quote,
+        creatorId: dealCreatorId,
+        deals,
+        settings: { tolerance: tol, keywords: keywords.split(","), includeDealIds },
+      });
+      if (!l2.ok) return { state: "errors" as const, errors: l2.errors.map((e) => ({ ...e, field: `deals ${e.field}` })), warnings };
+      lens2 = l2;
+    }
+    return { state: "ok" as const, result, lens2, deals, quote, target, market, posts, warnings };
   }, [
     asOf,
     rate,
@@ -262,6 +292,11 @@ export function Checker() {
     maturityDays,
     factor,
     includeOutlierIds,
+    parsedDeals,
+    dealCreatorId,
+    ownTolerance,
+    keywords,
+    includeDealIds,
   ]);
 
   const toggleOutlier = (id: string) => dispatch({ type: "toggleOutlier", id });
@@ -377,7 +412,7 @@ export function Checker() {
                   <label className="btn">
                     <UploadIcon />
                     {t.uploadCsv}
-                    <input type="file" accept=".csv,text/csv" onChange={onFile} className="sr-only" />
+                    <input type="file" accept=".csv,text/csv" onChange={(e) => onFile(e, "posts")} className="sr-only" />
                   </label>
                   <a className="link-sm row" style={{ gap: 5 }} href="/templates/posts.csv" download>
                     <DownloadIcon />
@@ -460,6 +495,64 @@ export function Checker() {
             )}
             <p className="hint">{t.cpmHint}</p>
           </fieldset>
+
+          <details className="card">
+            <summary>
+              {t.pastDeals}{" "}
+              <span className="sum-note">
+                {t.pastDealsNote}
+                {parsedDeals && parsedDeals.deals.length > 0 ? ` · ${t.dealsCount(parsedDeals.deals.length)}` : ""}
+              </span>
+            </summary>
+            <div className="body">
+              <label>
+                {t.pasteDeals}
+                <textarea
+                  value={dealsText}
+                  onChange={(e) => set({ dealsText: e.target.value, demoId: "" })}
+                  spellCheck={false}
+                  placeholder={"creator_id,platform,deliverable,rate_idr,period,brand,notes,followers\ncreator_a,tiktok,video,6500000,2026-06,Brand A,,240000"}
+                />
+              </label>
+              <div className="row" style={{ marginTop: 8 }}>
+                <label className="btn">
+                  <UploadIcon />
+                  {t.uploadCsv}
+                  <input type="file" accept=".csv,text/csv" onChange={(e) => onFile(e, "deals")} className="sr-only" />
+                </label>
+                <a className="link-sm row" style={{ gap: 5 }} href="/templates/past-deals.csv" download>
+                  <DownloadIcon />
+                  {t.downloadTemplate}
+                </a>
+              </div>
+              <p className="hint">{t.dealsHint}</p>
+              <div className="grid2" style={{ marginTop: 12 }}>
+                <label>
+                  {t.dealCreator}
+                  <select value={dealCreatorId} onChange={(e) => set({ dealCreatorId: e.target.value })}>
+                    <option value="">{t.dealCreatorNone}</option>
+                    {(parsedDeals?.creatorIds ?? []).map((id) => (
+                      <option key={id} value={id}>
+                        {id}
+                      </option>
+                    ))}
+                    {dealCreatorId && !parsedDeals?.creatorIds.includes(dealCreatorId) && <option value={dealCreatorId}>{dealCreatorId}</option>}
+                  </select>
+                </label>
+                <label>
+                  {t.ownTolerance}
+                  <span className="assume">{t.assumption}</span>
+                  <Affixed suf="%" inputMode="numeric" value={ownTolerance} onChange={(e) => set({ ownTolerance: e.target.value })} />
+                </label>
+              </div>
+              <label>
+                {t.keywordsLabel}
+                <span className="assume">{t.assumption}</span>
+                <input value={keywords} onChange={(e) => set({ keywords: e.target.value })} spellCheck={false} />
+              </label>
+              <p className="hint">{t.keywordsHint}</p>
+            </div>
+          </details>
 
           <details className="card half">
             <summary>
@@ -577,6 +670,10 @@ export function Checker() {
           <Results
             quote={computed.quote}
             result={computed.result}
+            lens2={computed.lens2}
+            deals={computed.deals}
+            dealCreatorId={dealCreatorId}
+            onToggleDeal={(id) => dispatch({ type: "toggleDeal", id })}
             target={computed.target}
             market={computed.market}
             posts={computed.posts}

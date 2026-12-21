@@ -35,6 +35,7 @@ const EN = {
   duplicate_creator: (p: MessageParams) => `creator_id "${p.id}" appears more than once in the quotes`,
   post_creator_missing: () => "every post needs a creator_id in a shortlist",
   warn_posts_ignored: (p: MessageParams) => `${p.count} posts belong to creators with no quote, so they were left out.`,
+  own_tolerance_invalid: () => "own-history band must be between 0 and 99%",
   no_deals: () => "no past deals",
   not_enough_peers: (p: MessageParams) => `not enough peers: ${p.count} of ${p.needed}`,
   no_band: () => "no band set",
