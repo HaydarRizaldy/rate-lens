@@ -9,7 +9,7 @@ export default defineConfig({
     ...(process.env.CI ? {} : { channel: "chrome" }),
   },
   webServer: {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
+    command: "node scripts/serve.mjs 4173",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
   },

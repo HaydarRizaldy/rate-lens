@@ -31,3 +31,7 @@ npm run e2e            # smoke-test the built site (uses your installed Chrome l
 ## Data
 
 All example data is synthetic. The repo contains no real creators, rates or deals.
+
+## Deploy
+
+Static export hosted on Vercel; headers and the Content-Security-Policy live in `vercel.json`. Steps and checks: [`docs/DEPLOY.md`](docs/DEPLOY.md).
