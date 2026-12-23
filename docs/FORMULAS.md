@@ -74,9 +74,12 @@ Checked in this order:
 
 Band = Lens 1 (target) if set, else Lens 3 (market), else none.
 
-- **Fair rate range** = `band low × P50 views ÷ 1,000` to `band high × P50 views ÷ 1,000`
-- **Suggested rate** = `band mid × P50 views ÷ 1,000`, where band mid = (low + high) ÷ 2
+- **Views used (V)** = P50 (typical, default) or P25 (weak case), a setting. It changes only the fair rate, suggested rate and message, never a verdict. V = 0 gives no fair rate.
+- **Fair rate range** = `band low × V ÷ 1,000` to `band high × V ÷ 1,000`
+- **Suggested rate** = `band mid × V ÷ 1,000`, where band mid = (low + high) ÷ 2
 - **Value score** (batch ranking) = `band mid ÷ typical CPM`; above 1 is better value than the middle of your range
+
+**Sponsored-post warning:** shown when the estimate uses the non-sponsored pool, the branded factor is 1.0 and there is usable reach. Not shown in quick mode, where the source of the numbers is unknown.
 
 ## 8. Tiers
 
@@ -145,7 +148,7 @@ Code: `src/engine/calibration.ts`, run inside the batch. Spec: PRD §7.7.
 ## 13. How the numbers are verified
 
 - **Unit tests** (`tests/engine.test.ts`, `tests/lens2.test.ts`): every rule above, with expected values worked out by hand in the comments.
-- **Independent cross-check** (`scripts/crosscheck.py`): a separate Python implementation written from the PRD with `numpy.percentile` recomputes seeded synthetic scenarios and must match the TypeScript engine on every field to within 1e-9. It covers 123 single checks (`scripts/make-fixtures.py`), 120 Lens 2 scenarios, and 45 shortlists with 362 creators of whom 218 are eligible for calibration (`scripts/make-fixtures-phase3.py`). The Lens 2, batch and calibration reference was written from the PRD, without reference to the TypeScript. CI runs it on every push.
+- **Independent cross-check** (`scripts/crosscheck.py`): a separate Python implementation written from the PRD with `numpy.percentile` recomputes seeded synthetic scenarios and must match the TypeScript engine on every field to within 1e-9. It covers 164 single checks, 41 of them priced on the weak case (`scripts/make-fixtures.py`), 120 Lens 2 scenarios, and 45 shortlists with 362 creators of whom 218 are eligible for calibration (`scripts/make-fixtures-phase3.py`). The Lens 2, batch and calibration reference was written from the PRD, without reference to the TypeScript. CI runs it on every push.
 
 ## 14. Not yet
 

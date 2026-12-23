@@ -100,8 +100,9 @@ def reference(sc):
     t, m = sc.get("targetBand"), sc.get("marketBand")
     band = t or m
     fair = None
-    if band and views:
-        k = views["p50"] / 1000
+    basis = views["p25" if s.get("priceOn") == "weak" else "p50"] if views else 0
+    if band and basis > 0:
+        k = basis / 1000
         fair = {"low": band["low"] * k, "suggested": (band["low"] + band["high"]) / 2 * k, "high": band["high"] * k}
     value = (band["low"] + band["high"]) / 2 / cpm["p50"] if band and cpm["p50"] else None
     return {

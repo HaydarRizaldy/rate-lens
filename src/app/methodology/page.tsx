@@ -45,7 +45,7 @@ export default function Methodology() {
           <li>
             <strong>Choose comparable posts.</strong> If the creator has 3 or more sponsored posts, only those are used, since sponsored content
             usually gets fewer views than normal posts. Otherwise their normal posts are used, multiplied by a branded factor that is off (1.0) by
-            default <A />.
+            default <A />. When it&apos;s off, the result warns that the quote may look fairer than it is.
           </li>
           <li>
             <strong>Keep the 12 newest</strong>, then set aside outliers: views below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR, when 6 or more posts
@@ -138,6 +138,10 @@ export default function Methodology() {
           fixed template, citing the creator&apos;s typical views and, if you have one, your last deal with them. A Fair quote above the suggested
           rate gets &quot;fine to accept, or try the suggested rate&quot;. RateLens never suggests paying more than was quoted.
         </p>
+        <p>
+          In Settings you can base the suggested rate on the <strong>weak case</strong> (P25 views) instead of typical views. That gives a lower,
+          more careful offer. It never changes a verdict.
+        </p>
       </section>
 
       <section className="card" id="shortlist">
@@ -174,6 +178,7 @@ export default function Methodology() {
               {[
                 ["Minimum post age", "7 days", true],
                 ["Branded factor", "1.0 (off)", true],
+                ["Suggested rate based on", "typical views (P50)", true],
                 ["Posts kept", "12 newest", true],
                 ["Outlier rule", "1.5 × IQR, from 6 posts", false],
                 ["Target tolerance", "± 15%", true],

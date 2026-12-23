@@ -6,6 +6,10 @@ Paste a quote and the creator's recent posts, and RateLens works out what you'd 
 
 Live at **https://ratelens-kol.vercel.app**. There are two screens. **Single check** judges one quote against your target CPM (Lens 1), your past deals (Lens 2) and an optional market range (Lens 3). **Shortlist** ranks many creators at once and exports the table as CSV. The shortlist also runs a **calibration check**: for each creator it hides the newest post, predicts it from the rest and reports how often the real views land in the predicted range. Ten synthetic demo creators, with synthetic deal history, show how it works. [How it works](https://ratelens-kol.vercel.app/methodology) explains every rule in plain language; `PRD.md` has the plan.
 
+![Single check: an overpriced synthetic creator, with the verdict, suggested rate and three lenses](docs/images/single-check.png)
+
+![Shortlist: ten synthetic creators ranked by value score](docs/images/shortlist.png)
+
 ## How it judges a quote
 
 It starts with reach. RateLens takes the creator's recent posts that are old enough to have settled, and reads the 25th, 50th and 75th percentile of their views. Pinned, too-recent, duplicate and outlier posts are set aside, and the result lists each one with the reason.
@@ -37,3 +41,7 @@ All example data is synthetic. The repo contains no real creators, rates or deal
 ## Deploy
 
 The site is a static export hosted on Vercel, and every push to `main` redeploys it. Headers and the Content-Security-Policy are in `vercel.json`. Setup steps and checks: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+## Licence
+
+[MIT](LICENSE)

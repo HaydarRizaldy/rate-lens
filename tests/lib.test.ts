@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { bandFromTarget, runCheck, type FairRate, type Quote, type Reach } from "@/engine";
+import { bandFromTarget, runCheck, type FairRate, type Quote, type Reach, type Verdict } from "@/engine";
 import { DEMO_CREATORS, DEMO_TARGET_CPM, demoPostsCsv } from "@/lib/demo";
 import { formatCount, formatCpm, formatIdr, formatSmallIdr, orDash } from "@/lib/format";
 import { parseDate, parseNumber, parseOptionalNumber, parsePostsCsv } from "@/lib/parse";
 import { recommend } from "@/lib/recommendation";
 
 /** Display strings join "Rp" with a non-breaking space; compare them as plain text. */
+const rated = (verdict: Verdict) => ({ verdict, lean: null });
 const plain = (s: string | undefined) => s?.replace(/\u00a0/g, " ");
 
 describe("parseNumber", () => {
@@ -94,36 +95,47 @@ describe("format", () => {
 describe("recommend", () => {
   const quote: Quote = { platform: "tiktok", followers: 250_000, deliverable: "video", rateIdr: 9_000_000 };
   const reach = { views: { p25: 275_000, p50: 450_000, p75: 625_000 } } as Reach;
-  const fair: FairRate = { low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1" };
+  const fair: FairRate = { low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1", pricedOn: "typical" };
 
   it("recommends accepting when the quote is at or below the suggested rate", () => {
-    const r = recommend(quote, reach, fair, "underpriced", "en");
+    const r = recommend(quote, reach, fair, rated("underpriced"), "en");
     expect(r?.kind).toBe("accept");
     expect(plain(r?.text)).toBe("Accept. Rp 9,000,000 is at or below the suggested rate (Rp 11,250,000).");
-    expect(recommend({ ...quote, rateIdr: 11_250_000 }, reach, fair, "fair", "id")?.kind).toBe("accept");
+    expect(recommend({ ...quote, rateIdr: 11_250_000 }, reach, fair, rated("fair"), "id")?.kind).toBe("accept");
   });
   it("writes a counteroffer when the quote is above the suggested rate", () => {
-    const en = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "overpriced", "en", "Sam");
+    const en = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, rated("overpriced"), "en", "Sam");
     expect({ ...en, text: plain(en?.text) }).toEqual({
       kind: "counter",
       suggested: 11_250_000,
       text: "Hi Sam, thanks for the quote. Your recent posts typically get around 450K views, so our budget for one video is Rp 4,500,000–Rp 18,000,000. Would Rp 11,250,000 work for you?",
     });
-    const id = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, "borderline", "id");
+    const id = recommend({ ...quote, rateIdr: 15_000_000 }, reach, fair, rated("borderline"), "id");
     expect(id?.text).toMatch(/^Halo, terima kasih/);
     expect(plain(id?.text)).toContain("Rp 11.250.000");
   });
   it("says fine to accept, or try the suggested rate, when a Fair quote is above it", () => {
-    const r = recommend({ ...quote, rateIdr: 12_000_000 }, reach, fair, "fair", "en");
+    const r = recommend({ ...quote, rateIdr: 12_000_000 }, reach, fair, rated("fair"), "en");
     expect(r?.kind).toBe("accept");
     expect(plain(r?.text)).toBe(
       "Fair. Rp 12,000,000 is within your range, so it's fine to accept. If you'd like to negotiate, you could try Rp 11,250,000, the middle of your range.",
     );
-    expect(plain(recommend({ ...quote, rateIdr: 12_000_000 }, reach, fair, "fair", "id")?.text)).toMatch(/^Wajar\. Rp 12\.000\.000/);
+    expect(plain(recommend({ ...quote, rateIdr: 12_000_000 }, reach, fair, rated("fair"), "id")?.text)).toMatch(/^Wajar\. Rp 12\.000\.000/);
+  });
+  it("prices on the weak case without contradicting the verdict", () => {
+    const weak: FairRate = { low: 2_750_000, suggested: 6_875_000, high: 11_000_000, bandSource: "lens1", pricedOn: "weak" };
+    expect(plain(recommend({ ...quote, rateIdr: 20_000_000 }, reach, weak, rated("overpriced"), "en")?.text)).toMatch(/Your quieter recent posts get around 275K views/);
+    const fairQuote = recommend(quote, reach, weak, rated("fair"), "en");
+    expect(fairQuote?.kind).toBe("accept");
+    expect(plain(fairQuote?.text)).toMatch(/is within your range\. To allow for a weak post, you could try Rp 6,875,000/);
+    const under = recommend(quote, reach, weak, { verdict: "borderline", lean: "under" }, "en");
+    expect(under?.kind).toBe("accept");
+    expect(plain(under?.text)).toMatch(/is below your range/);
+    expect(recommend(quote, reach, weak, { verdict: "borderline", lean: "over" }, "id")?.kind).toBe("counter");
   });
   it("gives nothing without a fair rate or reach", () => {
-    expect(recommend(quote, reach, null, "overpriced", "en")).toBeNull();
-    expect(recommend(quote, { views: null } as Reach, fair, "overpriced", "en")).toBeNull();
+    expect(recommend(quote, reach, null, rated("overpriced"), "en")).toBeNull();
+    expect(recommend(quote, { views: null } as Reach, fair, rated("overpriced"), "en")).toBeNull();
   });
 });
 

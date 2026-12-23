@@ -27,6 +27,12 @@ describe("formReducer", () => {
 });
 
 describe("sanitizeForm", () => {
+  it("keeps weak-case pricing, and older drafts without it get the default", () => {
+    expect(sanitizeForm({ priceOn: "weak" }).priceOn).toBe("weak");
+    expect(sanitizeForm({ priceOn: "free" }).priceOn).toBe("typical");
+    expect(sanitizeForm({}).priceOn).toBe("typical");
+  });
+
   it("drops unknown keys, wrong types and values outside the allowed set", () => {
     const s = sanitizeForm({
       rate: "9000000",

@@ -42,6 +42,8 @@ export type Settings = {
   maturityDays: number;
   /** Branded discount factor applied to non-sponsored reach (C2). 1 = off. */
   brandedFactor: number;
+  /** Views the fair rate is based on: P50 ("typical") or P25 ("weak"). Verdicts don't use it. */
+  priceOn: "typical" | "weak";
   /** How many of the newest posts to keep. */
   maxPosts: number;
   /** Below this many posts, confidence is low and no outlier rule runs. */
@@ -57,6 +59,7 @@ export type Settings = {
 export const DEFAULT_SETTINGS: Settings = {
   maturityDays: 7,
   brandedFactor: 1,
+  priceOn: "typical",
   maxPosts: 12,
   minPosts: 6,
   highConfidencePosts: 10,
@@ -114,6 +117,6 @@ export type VerdictResult = {
   reason: Message | null;
 };
 
-export type FairRate = { low: number; suggested: number; high: number; bandSource: "lens1" | "lens3" };
+export type FairRate = { low: number; suggested: number; high: number; bandSource: "lens1" | "lens3"; pricedOn: Settings["priceOn"] };
 
 export type ValidationError = Message & { field: string; row: number | null };

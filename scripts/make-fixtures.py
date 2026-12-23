@@ -62,6 +62,9 @@ for k, quick in enumerate([
         "asOf": AS_OF.isoformat(),
     })
 
+# Weak-case pricing: repeat every third scenario with the fair rate based on P25 views.
+scenarios += [{**s, "name": f"{s['name']}-weak", "settings": {**s["settings"], "priceOn": "weak"}} for s in scenarios[::3]]
+
 with open("tests/fixtures/scenarios.json", "w") as f:
     json.dump(scenarios, f, indent=1)
 print(f"wrote {len(scenarios)} scenarios")

@@ -199,3 +199,41 @@ test("the methodology page loads from the footer link", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "7. Calibration check" })).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test("weak-case pricing lowers the suggested rate, and normal posts get a warning", async ({ page }) => {
+  await open(page);
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-02");
+  await expect(page.getByText(/This estimate uses posts that aren't marked as sponsored/)).toBeVisible();
+  const suggested = page.locator(".stat.tint-blue");
+  const typical = await suggested.locator(".v").innerText();
+  await page.locator("summary", { hasText: "Settings" }).click();
+  await page.getByLabel("Base the suggested rate on").selectOption("weak");
+  await expect(suggested).toContainText("weak case", { ignoreCase: true });
+  expect(await suggested.locator(".v").innerText()).not.toBe(typical);
+  await expect(page.locator(".reco")).toContainText("Your quieter recent posts");
+  // Demo 6 has enough sponsored posts, so nothing needs a warning.
+  await page.getByLabel("Try an example (synthetic data)").selectOption("demo-06");
+  await expect(page.getByText(/aren't marked as sponsored/)).toHaveCount(0);
+});
+
+test("a 5,000-row posts file ranks 250 creators quickly", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Shortlist" }).click();
+  const ids = Array.from({ length: 250 }, (_, i) => `cr-${String(i + 1).padStart(3, "0")}`);
+  const quotes = ["creator_id,platform,followers,deliverable,rate_idr", ...ids.map((id, i) => `${id},tiktok,${20_000 + i * 1000},video,${1_000_000 + i * 50_000}`)];
+  const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+  const posts = ["creator_id,post_date,views,likes,comments,shares,is_pinned,is_sponsored"];
+  ids.forEach((id, i) => {
+    for (let k = 0; k < 20; k++) posts.push(`${id},${day(10 + k * 2)},${50_000 + ((i * 7919 + k * 104_729) % 90_000)},1000,20,10,false,false`);
+  });
+  expect(posts).toHaveLength(5001);
+  const files = page.locator('.shortlist input[type="file"]');
+  const csv = (name: string, rows: string[]) => ({ name, mimeType: "text/csv", buffer: Buffer.from(rows.join("\n")) });
+  await files.nth(0).setInputFiles(csv("quotes.csv", quotes));
+  const start = Date.now();
+  await files.nth(1).setInputFiles(csv("posts.csv", posts));
+  await expect(page.locator(".shortlist-table tbody tr")).toHaveCount(250);
+  const ms = Date.now() - start;
+  console.log(`5,000 rows: ${ms} ms`);
+  expect(ms).toBeLessThan(5000); // generous: CI machines are slow
+});

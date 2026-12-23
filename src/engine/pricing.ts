@@ -1,5 +1,5 @@
 import { message } from "./messages.ts";
-import type { Band, FairRate, PriceRange, Prices, Range3, Reach, VerdictResult } from "./types.ts";
+import type { Band, FairRate, PriceRange, Prices, Range3, Reach, Settings, VerdictResult } from "./types.ts";
 
 const div = (a: number, b: number): number | null => (b > 0 ? a / b : null);
 
@@ -50,15 +50,17 @@ export function chooseBand(lens1: Band | null, lens3: Band | null): { band: Band
   return null;
 }
 
-export function fairRate(reach: Reach, lens1: Band | null, lens3: Band | null): FairRate | null {
+export function fairRate(reach: Reach, lens1: Band | null, lens3: Band | null, priceOn: Settings["priceOn"]): FairRate | null {
   const chosen = chooseBand(lens1, lens3);
   if (!chosen || reach.views === null) return null;
-  const v = reach.views.p50 / 1000;
+  const v = (priceOn === "weak" ? reach.views.p25 : reach.views.p50) / 1000;
+  if (v === 0) return null; // a suggested rate of Rp 0 is not an offer
   return {
     low: chosen.band.low * v,
     suggested: bandMid(chosen.band) * v,
     high: chosen.band.high * v,
     bandSource: chosen.source,
+    pricedOn: priceOn,
   };
 }
 

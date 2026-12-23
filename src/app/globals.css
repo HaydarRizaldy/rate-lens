@@ -1485,6 +1485,10 @@ td small {
   margin: 0 0 16px;
 }
 
+.bento > .notice {
+  margin: 0;
+}
+
 .errors,
 .warnings {
   display: flex;

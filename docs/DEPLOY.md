@@ -58,6 +58,10 @@ other sites.
 
 ## Before making the repo public (PRD §11, Phase 5/7)
 
-- [ ] Lens 2 (past deals) is still "coming soon" on the live site.
-- [ ] LICENSE (MIT), README screenshots, Lighthouse ≥ 90.
+- [x] Lens 2 (past deals), shortlist, calibration check and methodology page.
+- [x] LICENSE (MIT), README screenshots.
+- [x] Lighthouse ≥ 90 (2026-12-23, local build, median of repeated runs): performance 91 to 100, accessibility 100. Run it on
+      an idle machine: background load lowers the performance score.
+- [x] 5,000-row posts file (250 creators) ranks in under a second; kept as an e2e test.
+- [ ] Make the GitHub repo public.
 - [ ] Portfolio case study entry.
