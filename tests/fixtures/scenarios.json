@@ -13180,5 +13180,4088 @@
    "brandedFactor": 1
   },
   "asOf": "2026-12-18"
+ },
+ {
+  "name": "s00-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-09-25",
+    "views": 98016,
+    "likes": 10819,
+    "comments": 505,
+    "shares": 372,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-16",
+    "views": 1765,
+    "likes": 176,
+    "comments": 2,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-08",
+    "views": 9579,
+    "likes": 949,
+    "comments": 19,
+    "shares": 25,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-31",
+    "views": 4120,
+    "likes": 488,
+    "comments": 2,
+    "shares": 3,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-05",
+    "views": 6283,
+    "likes": 562,
+    "comments": 1,
+    "shares": 7,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-09-27",
+    "views": 6355,
+    "likes": 576,
+    "comments": 41,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-06",
+    "views": 7754,
+    "likes": 476,
+    "comments": 30,
+    "shares": 16,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-09-20",
+    "views": 3077,
+    "likes": 354,
+    "comments": 28,
+    "shares": 6,
+    "isPinned": true
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-12-07",
+    "views": 6919,
+    "likes": 111,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": true
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-10-27",
+    "views": 3996,
+    "likes": 400,
+    "comments": 13,
+    "shares": 17,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-11-22",
+    "views": 15190,
+    "likes": 1486,
+    "comments": 108,
+    "shares": 68,
+    "isPinned": true
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-12-08",
+    "views": 3827,
+    "likes": 145,
+    "comments": 10,
+    "shares": 3,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-09-25",
+    "views": 98016,
+    "likes": 10819,
+    "comments": 505,
+    "shares": 372,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 11365704.687961964,
+   "high": 15377129.87194854
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s03-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-24",
+    "views": 593879,
+    "likes": 45060,
+    "comments": 3740,
+    "shares": 539,
+    "isPinned": true
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-16",
+    "views": 603251,
+    "likes": 40703,
+    "comments": 2666,
+    "shares": 210,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-13",
+    "views": 551325,
+    "likes": 16969,
+    "comments": 1104,
+    "shares": 356,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-16",
+    "views": 915340,
+    "likes": 100628,
+    "comments": 4416,
+    "shares": 4641,
+    "isPinned": true
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-12-07",
+    "views": 241816,
+    "likes": 7373,
+    "comments": 16,
+    "shares": 74,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-12",
+    "views": 422691,
+    "likes": 7712,
+    "comments": 606,
+    "shares": 70,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-09-19",
+    "views": 459484,
+    "likes": 22227,
+    "comments": 1212,
+    "shares": 115,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-12-02",
+    "views": 135206,
+    "likes": 6420,
+    "comments": 385,
+    "shares": 265,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-09-27",
+    "views": 811650,
+    "likes": 61480,
+    "comments": 4818,
+    "shares": 749,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-15",
+    "views": 1076836,
+    "likes": 100418,
+    "comments": 9488,
+    "shares": 3126,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s06-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-07",
+    "views": 42588,
+    "likes": 4002,
+    "comments": 374,
+    "shares": 3,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-08",
+    "views": 70209,
+    "likes": 4904,
+    "comments": 412,
+    "shares": 190,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-08",
+    "views": 41899,
+    "likes": 1152,
+    "comments": 54,
+    "shares": 23,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-25",
+    "views": 60758,
+    "likes": 3188,
+    "comments": 180,
+    "shares": 106,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-17",
+    "views": 38492,
+    "likes": 3720,
+    "comments": 170,
+    "shares": 149,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-20",
+    "views": 38081,
+    "likes": 3912,
+    "comments": 249,
+    "shares": 109,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-23",
+    "views": 18050,
+    "likes": 430,
+    "comments": 4,
+    "shares": 12,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-04",
+    "views": 33559,
+    "likes": 4016,
+    "comments": 52,
+    "shares": 134,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-12-03",
+    "views": 59068,
+    "likes": 1665,
+    "comments": 66,
+    "shares": 71,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 941386.5398240251,
+   "high": 1273640.6127030929
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s09-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-13",
+    "views": 4321,
+    "likes": 70,
+    "comments": 4,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-08",
+    "views": 3265,
+    "likes": 306,
+    "comments": 23,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-01",
+    "views": 4208,
+    "likes": 183,
+    "comments": 8,
+    "shares": 8,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-12-03",
+    "views": 7170,
+    "likes": 637,
+    "comments": 59,
+    "shares": 13,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-21",
+    "views": 3377,
+    "likes": 70,
+    "comments": 3,
+    "shares": 3,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-17",
+    "views": 4704,
+    "likes": 120,
+    "comments": 6,
+    "shares": 3,
+    "isPinned": true
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-20",
+    "views": 129204,
+    "likes": 14892,
+    "comments": 877,
+    "shares": 206,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-12",
+    "views": 15980,
+    "likes": 983,
+    "comments": 92,
+    "shares": 41,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-09-25",
+    "views": 3814,
+    "likes": 427,
+    "comments": 10,
+    "shares": 5,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-03",
+    "views": 3146,
+    "likes": 96,
+    "comments": 4,
+    "shares": 4,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-12-12",
+    "views": 7334,
+    "likes": 259,
+    "comments": 9,
+    "shares": 12,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-10-18",
+    "views": 3490,
+    "likes": 65,
+    "comments": 0,
+    "shares": 1,
+    "isPinned": false
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-10-30",
+    "views": 49044,
+    "likes": 1043,
+    "comments": 27,
+    "shares": 27,
+    "isPinned": false
+   },
+   {
+    "postId": "p14",
+    "postDate": "2026-09-27",
+    "views": 925,
+    "likes": 102,
+    "comments": 7,
+    "shares": 3,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-11-13",
+    "views": 4321,
+    "likes": 70,
+    "comments": 4,
+    "shares": 2,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s12-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-27",
+    "views": 2434,
+    "likes": 64,
+    "comments": 1,
+    "shares": 1,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-11",
+    "views": 6378,
+    "likes": 400,
+    "comments": 12,
+    "shares": 13,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s15-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-18",
+    "views": 326818,
+    "likes": 14371,
+    "comments": 1094,
+    "shares": 450,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-09-20",
+    "views": 220305,
+    "likes": 14116,
+    "comments": 1323,
+    "shares": 214,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-24",
+    "views": 71531,
+    "likes": 1059,
+    "comments": 21,
+    "shares": 31,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-24",
+    "views": 256116,
+    "likes": 21043,
+    "comments": 673,
+    "shares": 1012,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-23",
+    "views": 140497,
+    "likes": 9607,
+    "comments": 747,
+    "shares": 284,
+    "isPinned": true
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-22",
+    "views": 197943,
+    "likes": 22063,
+    "comments": 1187,
+    "shares": 289,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-15",
+    "views": 124074,
+    "likes": 14030,
+    "comments": 1273,
+    "shares": 184,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-05",
+    "views": 120383,
+    "likes": 8483,
+    "comments": 672,
+    "shares": 162,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-04",
+    "views": 197523,
+    "likes": 3476,
+    "comments": 210,
+    "shares": 91,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-10-18",
+    "views": 112153,
+    "likes": 8211,
+    "comments": 170,
+    "shares": 391,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-10-19",
+    "views": 361988,
+    "likes": 31372,
+    "comments": 2130,
+    "shares": 156,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-10-13",
+    "views": 277789,
+    "likes": 8874,
+    "comments": 219,
+    "shares": 241,
+    "isPinned": false
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-11-29",
+    "views": 1200636,
+    "likes": 91748,
+    "comments": 8399,
+    "shares": 3465,
+    "isPinned": false
+   },
+   {
+    "postId": "p14",
+    "postDate": "2026-11-29",
+    "views": 65184,
+    "likes": 4921,
+    "comments": 325,
+    "shares": 133,
+    "isPinned": false
+   },
+   {
+    "postId": "p15",
+    "postDate": "2026-09-23",
+    "views": 102665,
+    "likes": 1723,
+    "comments": 41,
+    "shares": 71,
+    "isPinned": false
+   },
+   {
+    "postId": "p16",
+    "postDate": "2026-09-21",
+    "views": 1374540,
+    "likes": 59876,
+    "comments": 2710,
+    "shares": 2074,
+    "isPinned": false
+   },
+   {
+    "postId": "p17",
+    "postDate": "2026-11-01",
+    "views": 98895,
+    "likes": 2999,
+    "comments": 79,
+    "shares": 146,
+    "isPinned": false
+   },
+   {
+    "postId": "p18",
+    "postDate": "2026-09-27",
+    "views": 197191,
+    "likes": 5867,
+    "comments": 158,
+    "shares": 151,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 6218.33902779784,
+   "high": 8413.046919961782
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s18-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-20",
+    "views": 201612,
+    "likes": 16782,
+    "comments": 227,
+    "shares": 594,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-09-25",
+    "views": 303660,
+    "likes": 11522,
+    "comments": 710,
+    "shares": 328,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-09",
+    "views": 39416,
+    "likes": 546,
+    "comments": 4,
+    "shares": 13,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-13",
+    "views": 13358,
+    "likes": 1208,
+    "comments": 78,
+    "shares": 15,
+    "isPinned": true
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-23",
+    "views": 38182,
+    "likes": 3895,
+    "comments": 347,
+    "shares": 174,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 275315.70230891026,
+   "high": 372485.95018264325
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s21-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-09-29",
+    "views": 38448,
+    "likes": 1392,
+    "comments": 103,
+    "shares": 45,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s24-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-12",
+    "views": 3508129,
+    "likes": 206074,
+    "comments": 10238,
+    "shares": 7138,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-26",
+    "views": 1796437,
+    "likes": 214176,
+    "comments": 15996,
+    "shares": 4073,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-09-19",
+    "views": 1399136,
+    "likes": 128792,
+    "comments": 12462,
+    "shares": 1505,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-12",
+    "views": 1476452,
+    "likes": 59376,
+    "comments": 689,
+    "shares": 2570,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-17",
+    "views": 1109179,
+    "likes": 109944,
+    "comments": 3041,
+    "shares": 3936,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-18",
+    "views": 1562455,
+    "likes": 91342,
+    "comments": 4464,
+    "shares": 2100,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-12-11",
+    "views": 2588196,
+    "likes": 297053,
+    "comments": 21675,
+    "shares": 8663,
+    "isPinned": true
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-31",
+    "views": 3409114,
+    "likes": 193532,
+    "comments": 8117,
+    "shares": 2121,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-11-21",
+    "views": 2712497,
+    "likes": 222418,
+    "comments": 19462,
+    "shares": 3483,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-04",
+    "views": 372005,
+    "likes": 13109,
+    "comments": 762,
+    "shares": 13,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-12-08",
+    "views": 3228999,
+    "likes": 291459,
+    "comments": 4,
+    "shares": 6432,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-10-22",
+    "views": 2210770,
+    "likes": 182613,
+    "comments": 6840,
+    "shares": 4169,
+    "isPinned": false
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-11-14",
+    "views": 45848988,
+    "likes": 1856684,
+    "comments": 56346,
+    "shares": 35509,
+    "isPinned": false
+   },
+   {
+    "postId": "p14",
+    "postDate": "2026-12-15",
+    "views": 3936222,
+    "likes": 198113,
+    "comments": 18937,
+    "shares": 9206,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-12-12",
+    "views": 3508129,
+    "likes": 206074,
+    "comments": 10238,
+    "shares": 7138,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s27-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 3000000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-10",
+    "views": 362337,
+    "likes": 42305,
+    "comments": 3757,
+    "shares": 410,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-16",
+    "views": 1012338,
+    "likes": 117113,
+    "comments": 8752,
+    "shares": 678,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-09-30",
+    "views": 633549,
+    "likes": 16169,
+    "comments": 1438,
+    "shares": 144,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-05",
+    "views": 618446,
+    "likes": 57212,
+    "comments": 5045,
+    "shares": 2119,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-12-05",
+    "views": 363760,
+    "likes": 28496,
+    "comments": 2095,
+    "shares": 1207,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-24",
+    "views": 112257,
+    "likes": 10600,
+    "comments": 592,
+    "shares": 387,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-17",
+    "views": 665097,
+    "likes": 65372,
+    "comments": 5725,
+    "shares": 2688,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-12-05",
+    "views": 354404,
+    "likes": 22509,
+    "comments": 804,
+    "shares": 795,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-10-10",
+    "views": 362337,
+    "likes": 42305,
+    "comments": 3757,
+    "shares": 410,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s30-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 3000000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-09",
+    "views": 338373,
+    "likes": 23222,
+    "comments": 512,
+    "shares": 771,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-01",
+    "views": 458783,
+    "likes": 41820,
+    "comments": 4015,
+    "shares": 1763,
+    "isPinned": true
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-01",
+    "views": 608707,
+    "likes": 68444,
+    "comments": 5152,
+    "shares": 2328,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-15",
+    "views": 247222,
+    "likes": 22699,
+    "comments": 1969,
+    "shares": 91,
+    "isPinned": true
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-01",
+    "views": 707049,
+    "likes": 34236,
+    "comments": 3404,
+    "shares": 1436,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-07",
+    "views": 588762,
+    "likes": 63997,
+    "comments": 314,
+    "shares": 2536,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-12-04",
+    "views": 537643,
+    "likes": 14211,
+    "comments": 933,
+    "shares": 211,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-22",
+    "views": 557977,
+    "likes": 12856,
+    "comments": 722,
+    "shares": 268,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-17",
+    "views": 1226070,
+    "likes": 109000,
+    "comments": 10864,
+    "shares": 4424,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-11-03",
+    "views": 700319,
+    "likes": 52192,
+    "comments": 4698,
+    "shares": 90,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s33-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 3000000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-09-24",
+    "views": 65920,
+    "likes": 1791,
+    "comments": 53,
+    "shares": 40,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-14",
+    "views": 41242,
+    "likes": 3623,
+    "comments": 268,
+    "shares": 34,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-12",
+    "views": 43968,
+    "likes": 1168,
+    "comments": 113,
+    "shares": 28,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-12-01",
+    "views": 22207,
+    "likes": 2070,
+    "comments": 191,
+    "shares": 77,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-10",
+    "views": 26081,
+    "likes": 2654,
+    "comments": 123,
+    "shares": 42,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-02",
+    "views": 30110,
+    "likes": 3235,
+    "comments": 230,
+    "shares": 81,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-13",
+    "views": 17164,
+    "likes": 288,
+    "comments": 27,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-24",
+    "views": 34028,
+    "likes": 2171,
+    "comments": 82,
+    "shares": 53,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-11-26",
+    "views": 87730,
+    "likes": 6904,
+    "comments": 391,
+    "shares": 198,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-11-25",
+    "views": 22160,
+    "likes": 1845,
+    "comments": 142,
+    "shares": 50,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-11-01",
+    "views": 111696,
+    "likes": 6265,
+    "comments": 291,
+    "shares": 172,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-12-01",
+    "views": 105309,
+    "likes": 5251,
+    "comments": 304,
+    "shares": 159,
+    "isPinned": false
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-10-17",
+    "views": 47952,
+    "likes": 3064,
+    "comments": 220,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p14",
+    "postDate": "2026-11-06",
+    "views": 13203,
+    "likes": 1086,
+    "comments": 29,
+    "shares": 30,
+    "isPinned": false
+   },
+   {
+    "postId": "p15",
+    "postDate": "2026-09-26",
+    "views": 22549,
+    "likes": 2673,
+    "comments": 102,
+    "shares": 130,
+    "isPinned": false
+   },
+   {
+    "postId": "p16",
+    "postDate": "2026-10-13",
+    "views": 23933,
+    "likes": 308,
+    "comments": 26,
+    "shares": 3,
+    "isPinned": true
+   },
+   {
+    "postId": "p17",
+    "postDate": "2026-10-04",
+    "views": 35487,
+    "likes": 2176,
+    "comments": 215,
+    "shares": 23,
+    "isPinned": true
+   },
+   {
+    "postId": "p18",
+    "postDate": "2026-10-06",
+    "views": 129729,
+    "likes": 8698,
+    "comments": 371,
+    "shares": 276,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-09-24",
+    "views": 65920,
+    "likes": 1791,
+    "comments": 53,
+    "shares": 40,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 947214.2645493248,
+   "high": 1281525.1814490864
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s36-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-26",
+    "views": 104567,
+    "likes": 2731,
+    "comments": 67,
+    "shares": 60,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-20",
+    "views": 75310,
+    "likes": 6353,
+    "comments": 589,
+    "shares": 291,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-03",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-12-16",
+    "views": 177641,
+    "likes": 15114,
+    "comments": 485,
+    "shares": 312,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-09-19",
+    "views": 234740,
+    "likes": 18200,
+    "comments": 24,
+    "shares": 636,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-14",
+    "views": 107322,
+    "likes": 12000,
+    "comments": 709,
+    "shares": 582,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-15",
+    "views": 94629,
+    "likes": 1107,
+    "comments": 100,
+    "shares": 48,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-12-13",
+    "views": 183360,
+    "likes": 21099,
+    "comments": 1714,
+    "shares": 563,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-11-10",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-10",
+    "views": 40735,
+    "likes": 546,
+    "comments": 36,
+    "shares": 26,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-11-18",
+    "views": 105957,
+    "likes": 3902,
+    "comments": 103,
+    "shares": 147,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-11-19",
+    "views": 104740,
+    "likes": 1118,
+    "comments": 70,
+    "shares": 38,
+    "isPinned": true
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-10-04",
+    "views": 243575,
+    "likes": 7019,
+    "comments": 306,
+    "shares": 333,
+    "isPinned": false
+   },
+   {
+    "postId": "p14",
+    "postDate": "2026-11-29",
+    "views": 47416,
+    "likes": 642,
+    "comments": 23,
+    "shares": 24,
+    "isPinned": false
+   },
+   {
+    "postId": "p15",
+    "postDate": "2026-12-01",
+    "views": 572941,
+    "likes": 5810,
+    "comments": 343,
+    "shares": 184,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 162862.45028586773,
+   "high": 220343.31509264457
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s39-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-09-26",
+    "views": 21031,
+    "likes": 2089,
+    "comments": 111,
+    "shares": 63,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-17",
+    "views": 12549,
+    "likes": 754,
+    "comments": 36,
+    "shares": 16,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-09-28",
+    "views": 9336,
+    "likes": 133,
+    "comments": 2,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-13",
+    "views": 6373,
+    "likes": 485,
+    "comments": 47,
+    "shares": 4,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-04",
+    "views": 6492,
+    "likes": 394,
+    "comments": 11,
+    "shares": 9,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-01",
+    "views": 5788,
+    "likes": 63,
+    "comments": 2,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-03",
+    "views": 9548,
+    "likes": 551,
+    "comments": 13,
+    "shares": 25,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-29",
+    "views": 3202,
+    "likes": 221,
+    "comments": 8,
+    "shares": 9,
+    "isPinned": true
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-25",
+    "views": 35001,
+    "likes": 2809,
+    "comments": 100,
+    "shares": 53,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 110453.90910221267,
+   "high": 149437.64172652303
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s42-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 20000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-16",
+    "views": 2292561,
+    "likes": 140068,
+    "comments": 267,
+    "shares": 4048,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-25",
+    "views": 2197664,
+    "likes": 186748,
+    "comments": 7064,
+    "shares": 3544,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-03",
+    "views": 3769685,
+    "likes": 75135,
+    "comments": 5657,
+    "shares": 1960,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 4250.0,
+   "high": 5750.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s45-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 20000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-05",
+    "views": 24426456,
+    "likes": 558360,
+    "comments": 36942,
+    "shares": 2169,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-09",
+    "views": 3072674,
+    "likes": 134603,
+    "comments": 13231,
+    "shares": 6369,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-18",
+    "views": 2188332,
+    "likes": 247246,
+    "comments": 19623,
+    "shares": 3731,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-30",
+    "views": 9745536,
+    "likes": 366529,
+    "comments": 15432,
+    "shares": 2305,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-09",
+    "views": 1762038,
+    "likes": 42715,
+    "comments": 1213,
+    "shares": 1586,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-31",
+    "views": 3467505,
+    "likes": 168497,
+    "comments": 5556,
+    "shares": 4852,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-09-26",
+    "views": 36179892,
+    "likes": 1081746,
+    "comments": 85734,
+    "shares": 2011,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 12750.0,
+   "high": 17250.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s48-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-09-26",
+    "views": 1249207,
+    "likes": 138510,
+    "comments": 6774,
+    "shares": 5059,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-09-29",
+    "views": 1316323,
+    "likes": 27938,
+    "comments": 2391,
+    "shares": 888,
+    "isPinned": true
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s51-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-04",
+    "views": 1753361,
+    "likes": 99226,
+    "comments": 5564,
+    "shares": 4295,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-16",
+    "views": 697760,
+    "likes": 67346,
+    "comments": 1778,
+    "shares": 1066,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-01",
+    "views": 526288,
+    "likes": 60596,
+    "comments": 5944,
+    "shares": 1792,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-15",
+    "views": 340578,
+    "likes": 16495,
+    "comments": 719,
+    "shares": 460,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-09",
+    "views": 691654,
+    "likes": 38149,
+    "comments": 3814,
+    "shares": 1723,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-21",
+    "views": 811877,
+    "likes": 89896,
+    "comments": 2361,
+    "shares": 3078,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-12-15",
+    "views": 209968,
+    "likes": 5598,
+    "comments": 421,
+    "shares": 79,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-04",
+    "views": 369322,
+    "likes": 24848,
+    "comments": 29,
+    "shares": 668,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-12-13",
+    "views": 531539,
+    "likes": 19660,
+    "comments": 728,
+    "shares": 442,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-08",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-12-16",
+    "views": 540249,
+    "likes": 43644,
+    "comments": 2599,
+    "shares": 1870,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s54-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-08",
+    "views": 3774,
+    "likes": 368,
+    "comments": 25,
+    "shares": 16,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-14",
+    "views": 8815,
+    "likes": 410,
+    "comments": 26,
+    "shares": 18,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-12",
+    "views": 2251,
+    "likes": 115,
+    "comments": 4,
+    "shares": 1,
+    "isPinned": true
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-22",
+    "views": 6473,
+    "likes": 520,
+    "comments": 2,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-04",
+    "views": 5999,
+    "likes": 145,
+    "comments": 12,
+    "shares": 6,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-12",
+    "views": 4799,
+    "likes": 171,
+    "comments": 7,
+    "shares": 3,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-21",
+    "views": 9652,
+    "likes": 583,
+    "comments": 44,
+    "shares": 24,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-09-27",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-23",
+    "views": 4842,
+    "likes": 457,
+    "comments": 23,
+    "shares": 22,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 1283470.7660754607,
+   "high": 1736460.448219741
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s57-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-03",
+    "views": 845616,
+    "likes": 46666,
+    "comments": 3660,
+    "shares": 785,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-18",
+    "views": 492099,
+    "likes": 9120,
+    "comments": 408,
+    "shares": 14,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-18",
+    "views": 534460,
+    "likes": 18567,
+    "comments": 597,
+    "shares": 611,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-06",
+    "views": 723117,
+    "likes": 18303,
+    "comments": 653,
+    "shares": 63,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-12-18",
+    "views": 361336,
+    "likes": 18833,
+    "comments": 1139,
+    "shares": 670,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-08",
+    "views": 521551,
+    "likes": 35550,
+    "comments": 1671,
+    "shares": 660,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-12-08",
+    "views": 439606,
+    "likes": 32809,
+    "comments": 606,
+    "shares": 1095,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-04",
+    "views": 167263,
+    "likes": 17141,
+    "comments": 1018,
+    "shares": 324,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-11-18",
+    "views": 438786,
+    "likes": 33081,
+    "comments": 1763,
+    "shares": 95,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-02",
+    "views": 774808,
+    "likes": 73082,
+    "comments": 4816,
+    "shares": 439,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-10-06",
+    "views": 400373,
+    "likes": 36041,
+    "comments": 9,
+    "shares": 1738,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-09-28",
+    "views": 1015311,
+    "likes": 92713,
+    "comments": 965,
+    "shares": 4402,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s60-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-10",
+    "views": 1355947,
+    "likes": 103862,
+    "comments": 6311,
+    "shares": 2361,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-13",
+    "views": 1049869,
+    "likes": 80196,
+    "comments": 1625,
+    "shares": 1630,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-21",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-12-16",
+    "views": 1983564,
+    "likes": 134002,
+    "comments": 5888,
+    "shares": 5776,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-10",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": true
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-19",
+    "views": 2157566,
+    "likes": 155392,
+    "comments": 12521,
+    "shares": 7189,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-08",
+    "views": 1654103,
+    "likes": 170190,
+    "comments": 13331,
+    "shares": 2661,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-15",
+    "views": 1398336,
+    "likes": 142133,
+    "comments": 13486,
+    "shares": 3528,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-11-21",
+    "views": 4580886,
+    "likes": 528072,
+    "comments": 10027,
+    "shares": 15902,
+    "isPinned": true
+   }
+  ],
+  "targetBand": {
+   "low": 1705.5033867551945,
+   "high": 2307.4457585511454
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s63-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-20",
+    "views": 92669,
+    "likes": 6328,
+    "comments": 526,
+    "shares": 125,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-17",
+    "views": 75787,
+    "likes": 4799,
+    "comments": 186,
+    "shares": 43,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-30",
+    "views": 74481,
+    "likes": 2807,
+    "comments": 62,
+    "shares": 75,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-17",
+    "views": 95201,
+    "likes": 6518,
+    "comments": 258,
+    "shares": 51,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-09-20",
+    "views": 190611,
+    "likes": 15585,
+    "comments": 1501,
+    "shares": 664,
+    "isPinned": false
+   }
+  ],
+  "targetBand": null,
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s66-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-01",
+    "views": 367829,
+    "likes": 23868,
+    "comments": 1715,
+    "shares": 175,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-28",
+    "views": 87846,
+    "likes": 8198,
+    "comments": 70,
+    "shares": 270,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-15",
+    "views": 2170644,
+    "likes": 88482,
+    "comments": 4041,
+    "shares": 277,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-12",
+    "views": 315686,
+    "likes": 27639,
+    "comments": 2682,
+    "shares": 1136,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-09",
+    "views": 388059,
+    "likes": 6131,
+    "comments": 598,
+    "shares": 273,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-14",
+    "views": 158106,
+    "likes": 13084,
+    "comments": 721,
+    "shares": 254,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-30",
+    "views": 3125856,
+    "likes": 301085,
+    "comments": 25216,
+    "shares": 10692,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-10",
+    "views": 167305,
+    "likes": 9346,
+    "comments": 183,
+    "shares": 51,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-15",
+    "views": 88625,
+    "likes": 1363,
+    "comments": 131,
+    "shares": 13,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-10-25",
+    "views": 81328,
+    "likes": 5872,
+    "comments": 521,
+    "shares": 30,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-10-30",
+    "views": 180995,
+    "likes": 8068,
+    "comments": 582,
+    "shares": 328,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-11-22",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-10-22",
+    "views": 300347,
+    "likes": 20555,
+    "comments": 515,
+    "shares": 497,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-10-01",
+    "views": 367829,
+    "likes": 23868,
+    "comments": 1715,
+    "shares": 175,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 12321.673966713724,
+   "high": 16670.500072612685
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s69-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-08",
+    "views": 187113,
+    "likes": 5171,
+    "comments": 399,
+    "shares": 87,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-27",
+    "views": 119042,
+    "likes": 9605,
+    "comments": 440,
+    "shares": 226,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-13",
+    "views": 98016,
+    "likes": 10653,
+    "comments": 365,
+    "shares": 428,
+    "isPinned": true
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-21",
+    "views": 133327,
+    "likes": 9504,
+    "comments": 593,
+    "shares": 320,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-15",
+    "views": 237659,
+    "likes": 20607,
+    "comments": 1258,
+    "shares": 74,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-15",
+    "views": 255288,
+    "likes": 18583,
+    "comments": 430,
+    "shares": 557,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-02",
+    "views": 336597,
+    "likes": 3936,
+    "comments": 37,
+    "shares": 32,
+    "isPinned": false
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-12-08",
+    "views": 187113,
+    "likes": 5171,
+    "comments": 399,
+    "shares": 87,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 726042.505433518,
+   "high": 982292.8014688772
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s72-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [],
+  "targetBand": {
+   "low": 4250.0,
+   "high": 5750.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s75-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-22",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-21",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": true
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-11-04",
+    "views": 85317,
+    "likes": 3669,
+    "comments": 115,
+    "shares": 142,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-04",
+    "views": 33161,
+    "likes": 1016,
+    "comments": 13,
+    "shares": 12,
+    "isPinned": true
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-04",
+    "views": 13800,
+    "likes": 788,
+    "comments": 44,
+    "shares": 18,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-15",
+    "views": 29613,
+    "likes": 1209,
+    "comments": 20,
+    "shares": 0,
+    "isPinned": true
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-09-23",
+    "views": 95397,
+    "likes": 4104,
+    "comments": 280,
+    "shares": 156,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-12-14",
+    "views": 57434,
+    "likes": 4387,
+    "comments": 203,
+    "shares": 213,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-12-11",
+    "views": 34390,
+    "likes": 2037,
+    "comments": 146,
+    "shares": 52,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-14",
+    "views": 66641,
+    "likes": 1959,
+    "comments": 115,
+    "shares": 15,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-11-09",
+    "views": 79530,
+    "likes": 3595,
+    "comments": 261,
+    "shares": 46,
+    "isPinned": true
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-11-16",
+    "views": 57278,
+    "likes": 1921,
+    "comments": 55,
+    "shares": 87,
+    "isPinned": false
+   },
+   {
+    "postId": "p13",
+    "postDate": "2026-11-21",
+    "views": 57732,
+    "likes": 3465,
+    "comments": 259,
+    "shares": 105,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s78-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 3000000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-16",
+    "views": 77154,
+    "likes": 7111,
+    "comments": 412,
+    "shares": 147,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-27",
+    "views": 74248,
+    "likes": 6436,
+    "comments": 426,
+    "shares": 152,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-25",
+    "views": 102658,
+    "likes": 10537,
+    "comments": 388,
+    "shares": 360,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-12-18",
+    "views": 193812,
+    "likes": 11024,
+    "comments": 461,
+    "shares": 478,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-12-15",
+    "views": 113119,
+    "likes": 4266,
+    "comments": 113,
+    "shares": 37,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-23",
+    "views": 75001,
+    "likes": 7226,
+    "comments": 473,
+    "shares": 193,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-09-21",
+    "views": 147958,
+    "likes": 8382,
+    "comments": 358,
+    "shares": 331,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-08",
+    "views": 103193,
+    "likes": 1152,
+    "comments": 97,
+    "shares": 32,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 4250.0,
+   "high": 5750.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s81-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 20000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-28",
+    "views": 106103,
+    "likes": 2675,
+    "comments": 214,
+    "shares": 97,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-22",
+    "views": 133650,
+    "likes": 3541,
+    "comments": 330,
+    "shares": 18,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-01",
+    "views": 164088,
+    "likes": 2693,
+    "comments": 7,
+    "shares": 21,
+    "isPinned": true
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-17",
+    "views": 81638,
+    "likes": 4560,
+    "comments": 71,
+    "shares": 16,
+    "isPinned": true
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-15",
+    "views": 450731,
+    "likes": 29027,
+    "comments": 490,
+    "shares": 872,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-09-30",
+    "views": 524437,
+    "likes": 38432,
+    "comments": 3428,
+    "shares": 793,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-09-27",
+    "views": 139577,
+    "likes": 16315,
+    "comments": 1229,
+    "shares": 38,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-11",
+    "views": 324922,
+    "likes": 31310,
+    "comments": 1028,
+    "shares": 68,
+    "isPinned": true
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-07",
+    "views": 77450,
+    "likes": 1747,
+    "comments": 166,
+    "shares": 16,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-13",
+    "views": 95070,
+    "likes": 4780,
+    "comments": 181,
+    "shares": 211,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 128660.90434076087,
+   "high": 174070.6352845588
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s84-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-09-24",
+    "views": 557005,
+    "likes": 36755,
+    "comments": 3277,
+    "shares": 1762,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-19",
+    "views": 274990,
+    "likes": 27788,
+    "comments": 1840,
+    "shares": 405,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-13",
+    "views": 524406,
+    "likes": 48461,
+    "comments": 1030,
+    "shares": 829,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-26",
+    "views": 583763,
+    "likes": 22294,
+    "comments": 1064,
+    "shares": 945,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-09",
+    "views": 675578,
+    "likes": 77683,
+    "comments": 6744,
+    "shares": 3303,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-10",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   }
+  ],
+  "targetBand": null,
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s87-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-16",
+    "views": 46754,
+    "likes": 5070,
+    "comments": 432,
+    "shares": 226,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-13",
+    "views": 66633,
+    "likes": 5668,
+    "comments": 512,
+    "shares": 146,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-29",
+    "views": 359035,
+    "likes": 27090,
+    "comments": 1840,
+    "shares": 743,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-09-30",
+    "views": 185273,
+    "likes": 20089,
+    "comments": 1862,
+    "shares": 350,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-15",
+    "views": 189907,
+    "likes": 13149,
+    "comments": 234,
+    "shares": 333,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-09-26",
+    "views": 162581,
+    "likes": 2208,
+    "comments": 64,
+    "shares": 78,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-09-26",
+    "views": 191788,
+    "likes": 15299,
+    "comments": 258,
+    "shares": 703,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 7136.106777464723,
+   "high": 9654.73269892286
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s90-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-08",
+    "views": 45681,
+    "likes": 876,
+    "comments": 18,
+    "shares": 20,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-09-26",
+    "views": 51508,
+    "likes": 2370,
+    "comments": 44,
+    "shares": 38,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-09-24",
+    "views": 52890,
+    "likes": 3031,
+    "comments": 35,
+    "shares": 54,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-08",
+    "views": 28635,
+    "likes": 2858,
+    "comments": 188,
+    "shares": 58,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-29",
+    "views": 35543,
+    "likes": 513,
+    "comments": 8,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-12-09",
+    "views": 45733,
+    "likes": 2092,
+    "comments": 175,
+    "shares": 93,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-19",
+    "views": 36843,
+    "likes": 4122,
+    "comments": 378,
+    "shares": 93,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-06",
+    "views": 59540,
+    "likes": 6948,
+    "comments": 398,
+    "shares": 37,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-04",
+    "views": 47825,
+    "likes": 4344,
+    "comments": 421,
+    "shares": 73,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-11-04",
+    "views": 27604,
+    "likes": 2609,
+    "comments": 77,
+    "shares": 39,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 4250.0,
+   "high": 5750.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s93-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-14",
+    "views": 11468,
+    "likes": 334,
+    "comments": 25,
+    "shares": 11,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-15",
+    "views": 6268,
+    "likes": 410,
+    "comments": 40,
+    "shares": 2,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-12",
+    "views": 2837,
+    "likes": 190,
+    "comments": 8,
+    "shares": 9,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s96-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 60000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-28",
+    "views": 754319,
+    "likes": 79520,
+    "comments": 771,
+    "shares": 1273,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-16",
+    "views": 461986,
+    "likes": 37537,
+    "comments": 622,
+    "shares": 1168,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-12-05",
+    "views": 736786,
+    "likes": 50567,
+    "comments": 4693,
+    "shares": 1610,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-29",
+    "views": 633335,
+    "likes": 29460,
+    "comments": 970,
+    "shares": 322,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-10",
+    "views": 647034,
+    "likes": 68349,
+    "comments": 5620,
+    "shares": 74,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-23",
+    "views": 253843,
+    "likes": 12164,
+    "comments": 204,
+    "shares": 123,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-28",
+    "views": 349333,
+    "likes": 33675,
+    "comments": 199,
+    "shares": 1074,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-09-29",
+    "views": 776724,
+    "likes": 10725,
+    "comments": 386,
+    "shares": 293,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-11-15",
+    "views": 223756,
+    "likes": 8436,
+    "comments": 661,
+    "shares": 191,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-11-29",
+    "views": 410030,
+    "likes": 47840,
+    "comments": 4211,
+    "shares": 266,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-10-07",
+    "views": 394365,
+    "likes": 33691,
+    "comments": 452,
+    "shares": 301,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-12-01",
+    "views": 421411,
+    "likes": 44646,
+    "comments": 408,
+    "shares": 2132,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s99-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-16",
+    "views": 13800,
+    "likes": 225,
+    "comments": 2,
+    "shares": 4,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-02",
+    "views": 42830,
+    "likes": 2784,
+    "comments": 49,
+    "shares": 66,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-09-28",
+    "views": 22092,
+    "likes": 2597,
+    "comments": 218,
+    "shares": 17,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-28",
+    "views": 102921,
+    "likes": 8983,
+    "comments": 316,
+    "shares": 226,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-30",
+    "views": 29387,
+    "likes": 1667,
+    "comments": 47,
+    "shares": 77,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-14",
+    "views": 27498,
+    "likes": 2487,
+    "comments": 127,
+    "shares": 31,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-23",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-10-23",
+    "views": 72584,
+    "likes": 6099,
+    "comments": 405,
+    "shares": 107,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-07",
+    "views": 43272,
+    "likes": 4532,
+    "comments": 173,
+    "shares": 66,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 34000.0,
+   "high": 46000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s102-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-03",
+    "views": 247780,
+    "likes": 28530,
+    "comments": 1120,
+    "shares": 1020,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-30",
+    "views": 282285,
+    "likes": 3034,
+    "comments": 44,
+    "shares": 144,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-17",
+    "views": 797407,
+    "likes": 83068,
+    "comments": 745,
+    "shares": 3272,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-09-21",
+    "views": 230168,
+    "likes": 2395,
+    "comments": 194,
+    "shares": 38,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-07",
+    "views": 791903,
+    "likes": 55237,
+    "comments": 3268,
+    "shares": 270,
+    "isPinned": true
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-22",
+    "views": 379177,
+    "likes": 10969,
+    "comments": 508,
+    "shares": 329,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-11-18",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-11-15",
+    "views": 1665811,
+    "likes": 66649,
+    "comments": 1877,
+    "shares": 3152,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-12-04",
+    "views": 428901,
+    "likes": 35900,
+    "comments": 1239,
+    "shares": 200,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-11-22",
+    "views": 247963,
+    "likes": 20840,
+    "comments": 1842,
+    "shares": 807,
+    "isPinned": false
+   },
+   {
+    "postId": "p11",
+    "postDate": "2026-11-08",
+    "views": 470076,
+    "likes": 43205,
+    "comments": 886,
+    "shares": 1943,
+    "isPinned": false
+   },
+   {
+    "postId": "p12",
+    "postDate": "2026-11-24",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s105-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 1000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-11",
+    "views": 4317279,
+    "likes": 324496,
+    "comments": 27438,
+    "shares": 6950,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-16",
+    "views": 4673182,
+    "likes": 353646,
+    "comments": 25411,
+    "shares": 7807,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-31",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-19",
+    "views": 3790319,
+    "likes": 305768,
+    "comments": 28705,
+    "shares": 13846,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-12-03",
+    "views": 736177,
+    "likes": 7909,
+    "comments": 652,
+    "shares": 309,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-08",
+    "views": 1593023,
+    "likes": 103097,
+    "comments": 660,
+    "shares": 679,
+    "isPinned": true
+   },
+   {
+    "postId": "dup",
+    "postDate": "2026-12-11",
+    "views": 4317279,
+    "likes": 324496,
+    "comments": 27438,
+    "shares": 6950,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 236.37072193020742,
+   "high": 319.7956826114571
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s108-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 300000,
+   "deliverable": "video",
+   "rateIdr": 3000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-01",
+    "views": 2505902,
+    "likes": 70678,
+    "comments": 6303,
+    "shares": 2777,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-11-03",
+    "views": 940716,
+    "likes": 82347,
+    "comments": 1387,
+    "shares": 3925,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-02",
+    "views": 2104765,
+    "likes": 125411,
+    "comments": 4794,
+    "shares": 1135,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-11-23",
+    "views": 1385611,
+    "likes": 73682,
+    "comments": 4502,
+    "shares": 2456,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-11-01",
+    "views": 3841295,
+    "likes": 394214,
+    "comments": 2895,
+    "shares": 5776,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-09-20",
+    "views": 2186616,
+    "likes": 72153,
+    "comments": 6211,
+    "shares": 573,
+    "isPinned": false
+   },
+   {
+    "postId": "p7",
+    "postDate": "2026-10-19",
+    "views": 1390640,
+    "likes": 73886,
+    "comments": 6885,
+    "shares": 757,
+    "isPinned": false
+   },
+   {
+    "postId": "p8",
+    "postDate": "2026-09-28",
+    "views": 968109,
+    "likes": 115398,
+    "comments": 8630,
+    "shares": 1457,
+    "isPinned": false
+   },
+   {
+    "postId": "p9",
+    "postDate": "2026-10-16",
+    "views": 1601548,
+    "likes": 96999,
+    "comments": 5681,
+    "shares": 4265,
+    "isPinned": false
+   },
+   {
+    "postId": "p10",
+    "postDate": "2026-12-12",
+    "views": 580161,
+    "likes": 23904,
+    "comments": 2346,
+    "shares": 1159,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 1717.6235206111244,
+   "high": 2323.843586709168
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s111-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 8000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-11-30",
+    "views": 19259,
+    "likes": 279,
+    "comments": 7,
+    "shares": 9,
+    "isPinned": true
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-17",
+    "views": 33468,
+    "likes": 4009,
+    "comments": 330,
+    "shares": 22,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 212949.68873209145,
+   "high": 288108.40240224137
+  },
+  "marketBand": {
+   "low": 10000,
+   "high": 30000
+  },
+  "settings": {
+   "brandedFactor": 0.8,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s114-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 800000,
+   "deliverable": "video",
+   "rateIdr": 20000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-12-18",
+    "views": 885554,
+    "likes": 54445,
+    "comments": 1184,
+    "shares": 776,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-10-06",
+    "views": 1900398,
+    "likes": 151648,
+    "comments": 9214,
+    "shares": 906,
+    "isPinned": false
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-24",
+    "views": 850585,
+    "likes": 96830,
+    "comments": 9606,
+    "shares": 771,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-10-14",
+    "views": 1069950,
+    "likes": 90191,
+    "comments": 7092,
+    "shares": 27,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-10-31",
+    "views": 320849,
+    "likes": 8734,
+    "comments": 456,
+    "shares": 280,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-10-23",
+    "views": 479760,
+    "likes": 21120,
+    "comments": 743,
+    "shares": 660,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 39625.735571509,
+   "high": 53611.289302629826
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "s117-weak",
+  "quote": {
+   "platform": "tiktok",
+   "followers": 50000,
+   "deliverable": "video",
+   "rateIdr": 8000000
+  },
+  "posts": [
+   {
+    "postId": "p1",
+    "postDate": "2026-10-26",
+    "views": 52650,
+    "likes": 2872,
+    "comments": 168,
+    "shares": 1,
+    "isPinned": false
+   },
+   {
+    "postId": "p2",
+    "postDate": "2026-12-17",
+    "views": 536149,
+    "likes": 12630,
+    "comments": 19,
+    "shares": 326,
+    "isPinned": true
+   },
+   {
+    "postId": "p3",
+    "postDate": "2026-10-08",
+    "views": 242315,
+    "likes": 13529,
+    "comments": 940,
+    "shares": 379,
+    "isPinned": false
+   },
+   {
+    "postId": "p4",
+    "postDate": "2026-12-05",
+    "views": 249021,
+    "likes": 18030,
+    "comments": 1336,
+    "shares": 41,
+    "isPinned": false
+   },
+   {
+    "postId": "p5",
+    "postDate": "2026-12-17",
+    "views": 248722,
+    "likes": 27417,
+    "comments": 1993,
+    "shares": 1336,
+    "isPinned": false
+   },
+   {
+    "postId": "p6",
+    "postDate": "2026-11-29",
+    "views": 205573,
+    "likes": 10566,
+    "comments": 389,
+    "shares": 528,
+    "isPinned": false
+   }
+  ],
+  "targetBand": {
+   "low": 102000.0,
+   "high": 138000.0
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 0.6,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
+ },
+ {
+  "name": "q0-weak",
+  "quote": {
+   "platform": "instagram_reels",
+   "followers": 200000,
+   "deliverable": "reel",
+   "rateIdr": 6000000
+  },
+  "quick": {
+   "medianViews": 120000
+  },
+  "targetBand": {
+   "low": 17000,
+   "high": 23000
+  },
+  "marketBand": null,
+  "settings": {
+   "brandedFactor": 1,
+   "priceOn": "weak"
+  },
+  "asOf": "2026-12-18"
  }
 ]

@@ -1,6 +1,6 @@
 # RateLens — PRD
 
-- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) merged and live; Phase 4 (calibration, methodology page) in progress; calibration rules made precise (§7.7); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) merged and live; Phase 4 (calibration, methodology page) merged and live; Phase 5 (hardening, sponsored-post warning, weak-case pricing) in review; calibration rules made precise (§7.7); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
 - **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)
@@ -122,12 +122,15 @@ Evaluated in this order:
 (Initial assumptions; revisit with the calibration panel.)
 
 ### 7.5 Suggested fair rate and counteroffer (C9)
-- Fair rate range = `band_low × P50 views ÷ 1000` to `band_high × P50 views ÷ 1000` (Lens 1 band; Lens 3 if Lens 1 is empty; none if neither); suggested rate = `band_mid × P50 views ÷ 1000`.
-- **Only when the quote is above the suggested rate and the verdict is not Fair** (Overpriced or Borderline-over): counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
+- Fair rate range = `band_low × V ÷ 1000` to `band_high × V ÷ 1000` (Lens 1 band; Lens 3 if Lens 1 is empty; none if neither); suggested rate = `band_mid × V ÷ 1000`. `V` is the views the price is based on: **typical** (P50, default) or **weak case** (P25), a user setting (`priceOn`, added 2026-12-23). No fair rate when `V` = 0.
+- The setting moves the fair rate, suggested rate and the message only. Verdicts, prices and the value score don't change. In the weak case the message cites P25 views ("your quieter recent posts").
+- **Only when the quote is above the suggested rate and the verdict is Overpriced or Borderline-over**: counteroffer text from a fixed template (no LLM), copy button, e.g.: *"Based on your recent posts (median ~X views), our budget works out to IDR A–B for one {deliverable}. Could we agree on IDR C?"* If Lens 2 has own history, an optional sentence cites the creator's previous rate for the same deliverable.
 - When the quote is at or below the suggested rate: show "Accept — the quote is at or below the suggested rate" instead of a counteroffer (never ask a KOL for a higher price).
-- **Fair but above the suggested rate** (changed 2026-12-22): show "Fair — fine to accept; if you'd like to negotiate, try IDR C" instead of a counteroffer, so the advice never contradicts the verdict. The verdict used is the one from the lens whose band set the fair rate.
+- **Fair but above the suggested rate** (changed 2026-12-22): show "Fair — fine to accept; if you'd like to negotiate, try IDR C" instead of a counteroffer, so the advice never contradicts the verdict. The verdict used is the one from the lens whose band set the fair rate. Weak-case pricing can also put a Borderline-under quote above the suggested rate; it gets the same "fine to accept" advice.
 - The value score is not shown on the single check (the headline already states the same gap as "X% above/below the suggested rate"); it is kept for ranking the batch shortlist (§7.6).
 - Tone and language: English and Bahasa Indonesia templates.
+
+- **Sponsored-post warning** (added 2026-12-23): when the estimate uses the non-sponsored pool with the branded factor off (1.0) and there is usable reach, the result says that sponsored posts often get fewer views, so the quote may look fairer than it is. The shortlist says how many creators this applies to. Quick mode shows no warning, because the app can't know which posts the typed numbers came from.
 
 ### 7.6 Batch shortlist
 - **Inputs:** a **quotes CSV** (one row per creator: `creator_id`, `platform`, `followers`, `deliverable`, `rate_idr`), a **posts CSV** for all creators (`creator_id` required on every row), optional past deals (§7.3), and one target CPM with tolerance (Lens 1). The shortlist screen uses the default settings (§7.2); the engine accepts other settings and applies them to every row and to calibration.

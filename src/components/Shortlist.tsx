@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore, type ChangeEvent } from "react";
-import { bandFromTarget, message, runBatch, type BatchRow, type Calibration, type ValidationError, type VerdictResult } from "@/engine";
+import { bandFromTarget, message, runBatch, usesNormalPosts, type BatchRow, type Calibration, type ValidationError, type VerdictResult } from "@/engine";
 import { demoShortlist, DEMO_TARGET_CPM } from "@/lib/demo";
 import { shortlistCsv } from "@/lib/exportCsv";
 import { formatCount, formatCpm, formatIdr, orDash, type Lang } from "@/lib/format";
@@ -115,6 +115,8 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
     if (!r.ok) return { state: "errors" as const, errors: r.errors };
     return { state: "ok" as const, rows: r.rows, calibration: r.calibration, warnings: [...posts.warnings, ...r.warnings] };
   }, [files, target, tolerance, today]);
+
+  const normalPosts = computed.state === "ok" ? computed.rows.filter((r) => usesNormalPosts(r.check.reach)).length : 0;
 
   function exportCsv(rows: BatchRow[]) {
     const url = URL.createObjectURL(new Blob([shortlistCsv(rows)], { type: "text/csv;charset=utf-8" }));
@@ -269,6 +271,7 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
             <p className="note" style={{ margin: "-6px 0 12px" }}>
               {t.shortlistNote}
             </p>
+            {normalPosts > 0 && <p className="notice">{t.shortlistNormalPosts(normalPosts, computed.rows.length)}</p>}
             <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="shortlist-h">
               <table className="shortlist-table">
                 <thead>

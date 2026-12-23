@@ -1,4 +1,4 @@
-import type { FairRate, Quote, Reach, Verdict } from "../engine/index.ts";
+import type { FairRate, Quote, Reach, VerdictResult } from "../engine/index.ts";
 import { formatCount, formatIdr, type Lang } from "./format.ts";
 
 export type Recommendation =
@@ -8,8 +8,9 @@ export type Recommendation =
 
 /**
  * PRD §7.5: a counteroffer only when the quote is above the suggested rate and the verdict
- * (from the lens whose band set the fair rate) isn't Fair. A Fair quote above the suggested
- * rate gets "fine to accept, or try X", so the advice never contradicts the verdict.
+ * (from the lens whose band set the fair rate) is Overpriced or leans over. A Fair quote above
+ * the suggested rate (or, priced on the weak case, one that leans under) gets "fine to accept,
+ * or try X", so the advice never contradicts the verdict.
  * At or below the suggested rate: accept (never ask a KOL for a higher price).
  * Null when there is no fair rate (no band or no usable reach).
  */
@@ -17,7 +18,7 @@ export function recommend(
   quote: Quote,
   reach: Reach,
   fair: FairRate | null,
-  verdict: Verdict,
+  { verdict, lean }: Pick<VerdictResult, "verdict" | "lean">,
   lang: Lang,
   creatorName = "",
   /** The creator's latest clean rate from Lens 2, cited in a counteroffer (PRD §7.5). */
@@ -35,6 +36,14 @@ export function recommend(
     return { kind: "accept", text, suggested };
   }
 
+  const weak = fair.pricedOn === "weak";
+  if (weak && (verdict === "fair" || lean === "under")) {
+    const text =
+      lang === "id"
+        ? `Aman untuk diterima. Dengan views umumnya, ${formatIdr(quote.rateIdr, "id")} ${verdict === "fair" ? "masih dalam" : "di bawah"} rentang kamu. Untuk berjaga-jaga kalau postingannya sepi, kamu bisa coba ${formatIdr(suggested, "id")}.`
+        : `Fine to accept. At typical views, ${formatIdr(quote.rateIdr)} is ${verdict === "fair" ? "within" : "below"} your range. To allow for a weak post, you could try ${formatIdr(suggested)}.`;
+    return { kind: "accept", text, suggested };
+  }
   if (verdict === "fair") {
     const text =
       lang === "id"
@@ -43,12 +52,12 @@ export function recommend(
     return { kind: "accept", text, suggested };
   }
 
-  const views = formatCount(reach.views.p50);
+  const views = formatCount(weak ? reach.views.p25 : reach.views.p50);
   const deliverable = quote.deliverable.trim();
   const text =
     lang === "id"
-      ? `Halo${name ? ` ${name}` : ""}, terima kasih atas penawarannya. Konten terbaru kamu biasanya dapat sekitar ${views} views, jadi budget kami untuk 1 ${deliverable} ada di ${formatIdr(fair.low, "id")}–${formatIdr(fair.high, "id")}. Kalau di ${formatIdr(suggested, "id")}, apakah bisa?`
-      : `Hi${name ? ` ${name}` : ""}, thanks for the quote. Your recent posts typically get around ${views} views, so our budget for one ${deliverable} is ${formatIdr(fair.low)}–${formatIdr(fair.high)}. Would ${formatIdr(suggested)} work for you?`;
+      ? `Halo${name ? ` ${name}` : ""}, terima kasih atas penawarannya. ${weak ? "Konten terbaru kamu yang lebih sepi" : "Konten terbaru kamu biasanya"} dapat sekitar ${views} views, jadi budget kami untuk 1 ${deliverable} ada di ${formatIdr(fair.low, "id")}–${formatIdr(fair.high, "id")}. Kalau di ${formatIdr(suggested, "id")}, apakah bisa?`
+      : `Hi${name ? ` ${name}` : ""}, thanks for the quote. ${weak ? "Your quieter recent posts" : "Your recent posts typically"} get around ${views} views, so our budget for one ${deliverable} is ${formatIdr(fair.low)}–${formatIdr(fair.high)}. Would ${formatIdr(suggested)} work for you?`;
   const history = !own
     ? ""
     : lang === "id"

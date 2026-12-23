@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import Papa from "papaparse";
-import { runBatch, runLens2, type FairRate, type Quote, type Reach } from "@/engine";
+import { runBatch, runLens2, type FairRate, type Quote, type Reach, type Verdict } from "@/engine";
 import { DEMO_CREATORS, demoDealsCsv, demoShortlist } from "@/lib/demo";
 import { EXPORT_COLUMNS, shortlistCsv } from "@/lib/exportCsv";
 import { DEFAULT_FORM, formReducer } from "@/lib/formState";
 import { parseDealsCsv, parsePeriod, parsePlatform, parsePostsCsv, parseQuotesCsv } from "@/lib/parse";
 import { recommend } from "@/lib/recommendation";
 
+const rated = (verdict: Verdict) => ({ verdict, lean: null });
 const plain = (s?: string) => s?.replace(/\u00a0/g, " ");
 
 describe("deal and quote parsing", () => {
@@ -97,12 +98,12 @@ describe("demo shortlist and export", () => {
 describe("counteroffer with own history", () => {
   const quote: Quote = { platform: "tiktok", followers: 250_000, deliverable: "video", rateIdr: 15_000_000 };
   const reach = { views: { p25: 275_000, p50: 450_000, p75: 625_000 } } as Reach;
-  const fair: FairRate = { low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1" };
+  const fair: FairRate = { low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1", pricedOn: "typical" };
 
   it("cites the creator's latest clean rate", () => {
     const own = { rate: 10_000_000, period: "2026-09" };
-    expect(plain(recommend(quote, reach, fair, "overpriced", "en", "", own)?.text)).toMatch(/For reference, our last video together \(2026-09\) was Rp 10,000,000\.$/);
-    expect(plain(recommend(quote, reach, fair, "overpriced", "id", "", own)?.text)).toMatch(/Sebagai referensi, kerja sama video terakhir kita \(2026-09\) di harga Rp 10\.000\.000\.$/);
-    expect(recommend(quote, reach, fair, "overpriced", "en")?.text).not.toMatch(/For reference/);
+    expect(plain(recommend(quote, reach, fair, rated("overpriced"), "en", "", own)?.text)).toMatch(/For reference, our last video together \(2026-09\) was Rp 10,000,000\.$/);
+    expect(plain(recommend(quote, reach, fair, rated("overpriced"), "id", "", own)?.text)).toMatch(/Sebagai referensi, kerja sama video terakhir kita \(2026-09\) di harga Rp 10\.000\.000\.$/);
+    expect(recommend(quote, reach, fair, rated("overpriced"), "en")?.text).not.toMatch(/For reference/);
   });
 });

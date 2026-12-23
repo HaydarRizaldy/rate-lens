@@ -75,7 +75,7 @@ export function runCheck(input: CheckInput): CheckResult {
     prices,
     lens1: cpmVerdict(prices.cpm, target),
     lens3: cpmVerdict(prices.cpm, market),
-    fairRate: fairRate(reach, target, market),
+    fairRate: fairRate(reach, target, market, settings.priceOn),
     valueScore: valueScore(prices, target, market),
   };
 }

@@ -33,6 +33,9 @@ export function confidenceFor(mode: "full" | "quick", postsUsed: number, views: 
  * Full mode (PRD §7.2): clean → choose pool → trim → outliers → percentiles × factor.
  * Assumes posts are already validated.
  */
+/** True when nothing accounts for sponsored posts getting fewer views (PRD §7.5 warning). */
+export const usesNormalPosts = (r: Reach) => r.pool === "non_sponsored" && r.factor === 1 && r.views !== null;
+
 export function estimateReachFromPosts(posts: readonly Post[], asOf: string, s: Settings): Reach {
   const excluded: ExcludedPost[] = [];
   const withIds: IdPost[] = posts.map((p, index) => ({ ...p, id: p.postId ?? `row-${index + 1}`, index }));

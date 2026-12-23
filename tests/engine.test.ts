@@ -13,6 +13,7 @@ import {
   percentile,
   runCheck,
   tierOf,
+  usesNormalPosts,
   type Post,
   type Quote,
 } from "@/engine";
@@ -261,7 +262,7 @@ describe("runCheck", () => {
     expect(r.lens1.verdict).toBe("fair");
     expect(r.lens3.verdict).toBe("unrated");
     // P50 views 450K → ×450. low 10K·450 = 4.5M; mid 25K·450 = 11.25M; high 40K·450 = 18M
-    expect(r.fairRate).toEqual({ low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1" });
+    expect(r.fairRate).toEqual({ low: 4_500_000, suggested: 11_250_000, high: 18_000_000, bandSource: "lens1", pricedOn: "typical" });
     // 25,000 / 20,000
     expect(r.valueScore).toBeCloseTo(1.25, 9);
   });
@@ -356,5 +357,35 @@ describe("runCheck", () => {
       const r = runCheck({ quote: QUOTE, quick, asOf: AS_OF });
       expect(r.ok, JSON.stringify(quick)).toBe(false);
     }
+  });
+});
+
+describe("weak-case pricing and the sponsored-post warning", () => {
+  const input = { quote: QUOTE, quick: { medianViews: 450_000, lowViews: 275_000, highViews: 625_000 }, targetBand: { low: 10_000, high: 40_000 }, asOf: AS_OF };
+
+  it("prices on P25 and leaves the verdict alone", () => {
+    const typical = runCheck(input);
+    const weak = runCheck({ ...input, settings: { priceOn: "weak" } });
+    if (!typical.ok || !weak.ok) throw new Error("expected ok");
+    expect(weak.fairRate).toEqual({ low: 2_750_000, suggested: 6_875_000, high: 11_000_000, bandSource: "lens1", pricedOn: "weak" });
+    expect([weak.lens1, weak.valueScore]).toEqual([typical.lens1, typical.valueScore]);
+  });
+
+  it("never suggests Rp 0", () => {
+    const zero = runCheck({ ...input, quick: { medianViews: 450_000, lowViews: 0 }, settings: { priceOn: "weak" } });
+    expect(zero.ok && zero.fairRate).toBeNull();
+  });
+
+  it("warns only for unadjusted non-sponsored posts", () => {
+    const check = (posts: Post[], brandedFactor = 1) => {
+      const r = runCheck({ quote: QUOTE, posts, asOf: AS_OF, settings: { brandedFactor } });
+      if (!r.ok) throw new Error("expected ok");
+      return usesNormalPosts(r.reach);
+    };
+    const normal = Array.from({ length: 6 }, (_, i) => post(i + 10, 1000));
+    expect(check(normal)).toBe(true);
+    expect(check(normal, 0.8)).toBe(false);
+    expect(check(normal.map((p) => ({ ...p, isSponsored: true })))).toBe(false);
+    expect(check([])).toBe(false);
   });
 });

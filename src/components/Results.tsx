@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Band, CheckResult, Deal, Lens2Result, Post, Quote, VerdictResult } from "@/engine";
+import { usesNormalPosts, type Band, type CheckResult, Deal, Lens2Result, Post, Quote, VerdictResult } from "@/engine";
 import { formatCount, formatCpm, formatIdr, formatSmallIdr, orDash, type Lang } from "@/lib/format";
 import { deliverableLabel, messageText, type Strings } from "@/lib/i18n";
 import { recommend } from "@/lib/recommendation";
@@ -104,7 +104,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
           ? t.agreeAll(lenses.length, verdictText(lenses[0].v, t))
           : t.disagree(lenses.map((l) => l.says(verdictText(l.v, t))).join(", "));
 
-  const bandVerdict = result.fairRate?.bandSource === "lens3" ? result.lens3.verdict : result.lens1.verdict;
+  const bandVerdict = result.fairRate?.bandSource === "lens3" ? result.lens3 : result.lens1;
   const own = lens2?.ownHistory ?? null;
   const reco = recommend(quote, reach, result.fairRate, bandVerdict, lang, creatorName, own && { rate: own.latest.rate, period: own.latest.period });
   // Lens 1 leads; then the market range; then past deals.
@@ -132,7 +132,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         ? t.unratedBecause(lead.reason ? messageText(lead.reason, ui) : t.notEnoughData)
         : t.setTargetFirst
       : fair
-        ? `${gapText(quote.rateIdr, fair.suggested, t, ui)}${prices.cpm.p50 !== null ? t.typicalCost(formatCpm(prices.cpm.p50, ui)) : ""}`
+        ? `${gapText(quote.rateIdr, fair.suggested, t, ui)}${fair.pricedOn === "weak" ? t.gapWeak : ""}${prices.cpm.p50 !== null ? t.typicalCost(formatCpm(prices.cpm.p50, ui)) : ""}`
         : "";
   const byId = new Map(posts.map((p, i) => [p.postId ?? `row-${i + 1}`, p]));
   const excludedRows = [
@@ -177,6 +177,8 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         </div>
       </section>
 
+      {usesNormalPosts(reach) && <p className="notice span-6">{t.normalPostsWarning}</p>}
+
       <div className="card stat span-2 tint-yellow">
         <div className="k">{t.quoted}</div>
         <div className="v">{formatIdr(quote.rateIdr, ui)}</div>
@@ -185,7 +187,7 @@ export function Results({ quote, result, target, market, posts, creatorName, onT
         </div>
       </div>
       <div className="card stat span-2 tint-blue">
-        <div className="k">{t.suggestedRate}</div>
+        <div className="k">{fair?.pricedOn === "weak" ? t.suggestedRateWeak : t.suggestedRate}</div>
         <div className="v">{fair ? formatIdr(fair.suggested, ui) : "—"}</div>
         <div className="s">{fair ? t.rangeOf(`Rp\u00a0${formatCount(fair.low)}`, formatCount(fair.high)) : t.needsBand}</div>
       </div>

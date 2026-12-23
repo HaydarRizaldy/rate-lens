@@ -1,6 +1,6 @@
 // Everything typed into the single-check form, as one object with one reducer. Keeping it in one
 // place is what makes the saved draft and the shareable link cheap: both are just this object.
-import { DEFAULT_KEYWORDS, DEFAULT_LENS2, DEFAULT_SETTINGS, PLATFORMS, type Platform } from "../engine/index.ts";
+import { DEFAULT_KEYWORDS, DEFAULT_LENS2, DEFAULT_SETTINGS, PLATFORMS, type Platform, type Settings } from "../engine/index.ts";
 import { DEMO_CREATORS, DEMO_TARGET_CPM, demoDealsCsv, demoPostsCsv } from "./demo.ts";
 import { choiceAfterPlatformChange, DELIVERABLES, OTHER, toChoice } from "./deliverables.ts";
 
@@ -26,6 +26,7 @@ export type FormState = {
   marketHigh: string;
   maturityDays: string;
   factor: string;
+  priceOn: Settings["priceOn"];
   asOfOverride: string;
   includeOutlierIds: string[];
   dealsText: string;
@@ -59,6 +60,7 @@ export const DEFAULT_FORM: FormState = {
   marketHigh: "",
   maturityDays: String(DEFAULT_SETTINGS.maturityDays),
   factor: String(DEFAULT_SETTINGS.brandedFactor),
+  priceOn: DEFAULT_SETTINGS.priceOn,
   asOfOverride: "",
   includeOutlierIds: [],
   dealsText: "",
@@ -149,6 +151,7 @@ export function sanitizeForm(raw: unknown): FormState {
   if (!PLATFORMS.includes(out.platform)) out.platform = DEFAULT_FORM.platform;
   if (out.mode !== "full" && out.mode !== "quick") out.mode = DEFAULT_FORM.mode;
   if (out.targetMode !== "single" && out.targetMode !== "range") out.targetMode = DEFAULT_FORM.targetMode;
+  if (out.priceOn !== "typical" && out.priceOn !== "weak") out.priceOn = DEFAULT_FORM.priceOn;
   if (out.deliverableChoice !== OTHER && !DELIVERABLES[out.platform].includes(out.deliverableChoice)) {
     const d = toChoice(out.platform, out.deliverableChoice);
     out.deliverableChoice = d.choice;

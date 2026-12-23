@@ -117,6 +117,7 @@ export function Checker() {
     marketHigh,
     maturityDays,
     factor,
+    priceOn,
     asOfOverride,
     includeOutlierIds,
     dealsText,
@@ -252,6 +253,7 @@ export function Checker() {
       settings: {
         maturityDays: parseNumber(maturityDays),
         brandedFactor: parseNumber(factor),
+        priceOn,
         includeOutlierIds,
       },
     });
@@ -291,6 +293,7 @@ export function Checker() {
     deliverable,
     maturityDays,
     factor,
+    priceOn,
     includeOutlierIds,
     parsedDeals,
     dealCreatorId,
@@ -593,8 +596,17 @@ export function Checker() {
                   {t.asOf}
                   <input type="date" value={asOfOverride || today || ""} onChange={(e) => set({ asOfOverride: e.target.value })} />
                 </label>
+                <label>
+                  {t.priceOn}
+                  <span className="assume">{t.assumption}</span>
+                  <select value={priceOn} onChange={(e) => set({ priceOn: e.target.value as FormState["priceOn"] })}>
+                    <option value="typical">{t.priceTypical}</option>
+                    <option value="weak">{t.priceWeak}</option>
+                  </select>
+                </label>
               </div>
               <p className="hint">{t.settingsHint}</p>
+              <p className="hint">{t.priceOnHint}</p>
             </div>
           </details>
         </div>
