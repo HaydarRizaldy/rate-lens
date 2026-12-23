@@ -27,8 +27,9 @@ createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let file = normalize(join(root, path));
   if (!file.startsWith(root)) return res.writeHead(403).end();
-  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
-  if (!existsSync(file) && existsSync(`${file}.html`)) file = `${file}.html`;
+  // A route like /methodology exports as methodology.html plus a methodology/ data folder; the page wins.
+  if (existsSync(`${file}.html`)) file = `${file}.html`;
+  else if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   const found = existsSync(file);
   if (!found) file = join(root, "404.html");
   for (const rule of rules) if (matches(rule.source, path)) for (const h of rule.headers) res.setHeader(h.key, h.value);

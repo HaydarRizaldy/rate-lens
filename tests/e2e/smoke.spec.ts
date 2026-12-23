@@ -180,3 +180,22 @@ test("the shortlist ranks the demo and exports a CSV", async ({ page }) => {
   await page.getByRole("button", { name: "Single check" }).click();
   await expect(page.getByLabel("Try an example (synthetic data)")).toBeVisible();
 });
+
+test("the shortlist shows a calibration check, labelled as synthetic on the demo", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Shortlist" }).click();
+  await page.getByRole("button", { name: "Load the demo shortlist" }).click();
+  await expect(page.getByRole("heading", { name: "Calibration check" })).toBeVisible();
+  await expect(page.getByText(/This is the synthetic demo/)).toBeVisible();
+  await expect(page.getByRole("rowheader", { name: "All platforms" })).toBeVisible();
+});
+
+test("the methodology page loads from the footer link", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+  await open(page);
+  await page.getByRole("link", { name: "How it works (English)" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "How RateLens works" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "7. Calibration check" })).toBeVisible();
+  expect(problems).toEqual([]);
+});

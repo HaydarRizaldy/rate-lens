@@ -175,6 +175,81 @@ batch = [batch_scenario("b-one-creator", 1), batch_scenario("b-one-creator-no-po
          batch_scenario("b-tie-1", 5, ties=True, no_posts_share=0), batch_scenario("b-tie-no-target", 3, ties=True, target=False)]
 batch += [batch_scenario(f"b-r{k:02d}", rng.randint(2, 7)) for k in range(25 - len(batch))]
 
+
+# ---- Calibration (PRD §7.7): creators built to hit each rule; appended so the scenarios above keep their seed ----
+def cal_post(cid, j, days, views, pinned=False, spon=None):
+    likes = int(views * rng.uniform(0.01, 0.12))
+    p = {"creatorId": variant(cid), "postDate": (AS_OF - timedelta(days=days)).isoformat(), "views": views, "likes": likes,
+         "comments": int(likes * rng.uniform(0, 0.1)), "shares": int(likes * rng.uniform(0, 0.05)), "isPinned": pinned}
+    if rng.random() < 0.7:
+        p["postId"] = f"{cid}-p{j}"
+    if spon is not None:
+        p["isSponsored"] = spon
+    return p
+
+
+def cal_creator(cid, kind, base):
+    """(days, views, pinned, sponsored) per post; days >= 10 are mature under both maturity settings."""
+    days = sorted(rng.sample(range(10, 150), 18))
+    tight = lambda: max(1, int(base * rng.uniform(0.85, 1.15)))
+    wide = lambda: int(rng.lognormvariate(0, 0.7) * base)
+    if kind in ("n6", "n7", "n8"):  # exactly 6 / 7 / 8 used posts (6 is ineligible)
+        spec = [(d, tight(), False, None) for d in days[: int(kind[1])]]
+    elif kind == "tie":  # 2-3 posts on the newest date: the first in the posts file is hidden
+        spec = [(d, wide(), False, None) for d in days[: rng.randint(7, 11)]]
+        spec += [(days[0], wide(), False, None) for _ in range(rng.randint(1, 2))]
+    elif kind == "masked":  # newest posts are pinned or too recent (day 5 is used only with maturityDays 3)
+        spec = [(d, wide(), False, None) for d in days[: rng.randint(6, 10)]]
+        spec += [(8, wide(), True, None), (2, wide(), False, None), (5, wide(), False, None)]
+    elif kind == "sponsored":  # >= 3 clean sponsored: the pool is sponsored, non-sponsored posts are ignored
+        spec = [(d, wide(), False, True) for d in days[: rng.randint(3, 10)]]
+        spec += [(d, wide() * 3, False, rng.choice([False, None])) for d in days[10:14]]
+    elif kind == "nonsponsored":  # 1-2 sponsored posts only: the pool is non-sponsored, factor applies to reach
+        spec = [(d, wide(), False, rng.choice([False, None])) for d in days[: rng.randint(7, 11)]]
+        spec += [(d, wide(), False, True) for d in days[12: 12 + rng.randint(1, 2)]]
+    elif kind == "outlier":  # IQR rule fires in the full run and/or the run without the hidden post
+        spec = [(d, tight(), False, None) for d in days[: rng.randint(7, 10)]]
+        spec += [(d, base * rng.choice([8, 20, 50]), False, None) for d in rng.sample(days[:12], rng.randint(1, 2))]
+        if rng.random() < 0.5:
+            spec.append((rng.choice(days[:12]), int(base * 0.05), False, None))
+    elif kind == "long":  # more than 12 clean posts: the run without the hidden post pulls in the 13th
+        spec = [(d, wide(), False, None) for d in days[: rng.randint(13, 16)]]
+    elif kind in ("p25", "p75"):  # hidden views equal the prediction's P25 / P75 exactly (9 others: index 2 / 6)
+        rest = sorted(int(base * f) for f in (0.8, 0.9, 0.95, 1.0, 1.05, 1.1, 1.2, 1.3, 1.5))
+        spec = [(days[0], rest[2 if kind == "p25" else 6], False, None)] + [(d, v, False, None) for d, v in zip(days[1:], rng.sample(rest, 9))]
+    elif kind == "zero":  # P50 = 0: error is null
+        spec = [(d, 0, False, None) for d in days[: rng.randint(8, 11)]]
+        spec += [(d, rng.choice([0, 5, 40]), False, None) for d in days[11: 11 + rng.randint(0, 3)]]
+    else:  # random mix
+        spec = [(d, wide(), rng.random() < 0.08, rng.choice([None, None, False, True])) for d in days[: rng.randint(5, 15)]]
+    return [cal_post(cid, j + 1, *x) for j, x in enumerate(spec)]
+
+
+CAL_KINDS = ["n6", "n7", "n8", "tie", "masked", "sponsored", "nonsponsored", "outlier", "long", "p25", "p75", "zero", "random"]
+
+
+def cal_scenario(name, settings, kinds):
+    quotes, posts = [], []
+    for k, kind in enumerate(kinds):
+        cid = f"cr-{k + 1:03d}"
+        platform = rng.choice(list(PLATFORMS))
+        t = rng.choice(list(TIER_FOLLOWERS))
+        quotes.append({"creatorId": rng.choice([cid, cid, cid.upper()]), "platform": platform, "followers": rng.randint(*TIER_FOLLOWERS[t]),
+                       "deliverable": PLATFORMS[platform], "rateIdr": round(TIER_RATE[t] * rng.uniform(0.4, 2.2), -3)})
+        posts += cal_creator(cid, kind, TIER_VIEWS[t])
+    rng.shuffle(posts)
+    mid = rng.uniform(5_000, 60_000)
+    sc = {"name": name, "quotes": quotes, "posts": posts, "deals": [], "targetBand": {"low": mid * 0.85, "high": mid * 1.15},
+          "marketBand": None, "asOf": AS_OF.isoformat()}
+    if settings:
+        sc["settings"] = settings
+    return sc
+
+
+SETTINGS = [None, {"brandedFactor": 0.7}, {"maturityDays": 3}, {"maturityDays": 3, "brandedFactor": 0.7}]
+for k in range(20):
+    batch.append(cal_scenario(f"b-cal-{k:02d}", SETTINGS[k % 4], CAL_KINDS[k % 4:] + rng.sample(CAL_KINDS, 2) if k < 18 else ["zero", "p25", "p75"]))
+
 with open("tests/fixtures/batch-scenarios.json", "w") as f:
     json.dump(batch, f, indent=1)
 print(f"wrote {len(lens2)} lens 2 scenarios and {len(batch)} batch scenarios")
