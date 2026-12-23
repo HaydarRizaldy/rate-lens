@@ -1,4 +1,4 @@
-"""Independent reference implementation of PRD §7.2–7.6 (single check, Lens 2, batch), written in Python with
+"""Independent reference implementation of PRD §7.2–7.7 (single check, Lens 2, batch, calibration), written in Python with
 numpy.percentile, compared against the TypeScript engine's output.
 
 It re-derives every number from the PRD instead of translating the TypeScript,
@@ -22,7 +22,8 @@ def pct(vals):
     return {"p25": float(np.percentile(a, 25)), "p50": float(np.percentile(a, 50)), "p75": float(np.percentile(a, 75))}
 
 
-def reach_full(posts, as_of, s):
+def used_posts(posts, as_of, s):
+    """The posts the engine uses (newest first, file order on a date tie) and the factor of their pool."""
     ref = date.fromisoformat(as_of)
     clean, seen = [], set()
     for i, p in enumerate(posts):
@@ -42,6 +43,11 @@ def reach_full(posts, as_of, s):
         q1, q3 = np.percentile(v, 25), np.percentile(v, 75)
         lo, hi = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
         used = [p for p in pool if lo <= p["views"] <= hi]
+    return used, factor
+
+
+def reach_full(posts, as_of, s):
+    used, factor = used_posts(posts, as_of, s)
     if not used:
         return None, None, 0
     views = {k: x * factor for k, x in pct([p["views"] for p in used]).items()}
@@ -210,7 +216,8 @@ def batch(sc):
     for q in sc["quotes"]:
         # Rows keep their order in the whole posts file, so reach_full's newest-first tie-break is unchanged.
         posts = [p for p in sc["posts"] if norm(p["creatorId"]) == norm(q["creatorId"])]
-        r = reference({"quote": q, "posts": posts, "targetBand": sc["targetBand"], "marketBand": sc["marketBand"], "asOf": sc["asOf"]})
+        r = reference({"quote": q, "posts": posts, "targetBand": sc["targetBand"], "marketBand": sc["marketBand"], "asOf": sc["asOf"],
+                       "settings": sc.get("settings", {})})
         l2 = lens2(q, q["creatorId"], sc["deals"])
         rows.append({"creatorId": q["creatorId"], "valueScore": r["valueScore"], "usedCount": r["usedCount"],
                      "p50Views": r["views"]["p50"] if r["views"] else None, "lens1": r["lens1"], "lens2": l2["verdict"],
@@ -220,6 +227,38 @@ def batch(sc):
     for i, r in enumerate(rows):
         r["rank"] = i + 1
     return {"ignoredPosts": sum(norm(p["creatorId"]) not in ids for p in sc["posts"]), "rows": rows}
+
+
+# ---- Calibration panel (PRD §7.7) ----
+PLATFORMS = ["tiktok", "instagram_reels", "instagram_feed", "youtube"]
+MIN_ELIGIBLE = 7
+
+
+def cal_group(platform, rows):
+    errs = [r["error"] for r in rows if r["error"] is not None]
+    return {"platform": platform, "n": len(rows), "coverage": sum(r["inside"] for r in rows) / len(rows),
+            "medianError": median(errs) if errs else None}
+
+
+def calibration(sc):
+    s = {**S, **sc.get("settings", {})}
+    # Ids come from the row in the WHOLE posts list (§7.6), so name them before splitting by creator.
+    named = [{**p, "postId": p.get("postId") or f"row-{i + 1}"} for i, p in enumerate(sc["posts"])]
+    rows = []
+    for q in sc["quotes"]:
+        posts = [p for p in named if norm(p["creatorId"]) == norm(q["creatorId"])]
+        used, _ = used_posts(posts, sc["asOf"], s)
+        if len(used) < MIN_ELIGIBLE:
+            continue
+        hidden = min(used, key=lambda p: (-date.fromisoformat(p["postDate"]).toordinal(), p["idx"]))
+        # Only the hidden row is removed (an exact duplicate row of it, if any, stays); views before the factor.
+        views, _, _ = reach_full([p for i, p in enumerate(posts) if i != hidden["idx"]], sc["asOf"], {**s, "brandedFactor": 1.0})
+        v = hidden["views"]
+        rows.append({"creatorId": q["creatorId"], "platform": q["platform"], "hiddenId": hidden["id"], "actual": v, **views,
+                     "inside": views["p25"] <= v <= views["p75"],
+                     "error": (v - views["p50"]) / views["p50"] if views["p50"] != 0 else None})
+    groups = [cal_group(pf, [r for r in rows if r["platform"] == pf]) for pf in PLATFORMS if any(r["platform"] == pf for r in rows)]
+    return {"rows": rows, "groups": groups, "overall": cal_group("all", rows) if rows else None}
 
 
 def load_pair(scen_file, res_file):
@@ -263,6 +302,14 @@ def check_batch(failures):
     rows = [r for e in exp_all.values() for r in e["rows"]]
     print(f"batch: {len(scen)} scenarios, {len(rows)} creators · null value scores {sum(r['valueScore'] is None for r in rows)}"
           f" · lens 2 mix {dict(sorted((v, sum(r['lens2'] == v for r in rows)) for v in {r['lens2'] for r in rows}))}")
+    exp_cal = {n: calibration(s) for n, s in scen.items()}
+    cal = [r for c in exp_cal.values() for r in c["rows"]]
+    used = [r["usedCount"] for r in rows]
+    by_pf = {pf: cal_group(pf, [r for r in cal if r["platform"] == pf]) for pf in PLATFORMS if any(r["platform"] == pf for r in cal)}
+    print(f"calibration: {len(cal)} eligible creators · used 6/7/8: {used.count(6)}/{used.count(7)}/{used.count(8)}"
+          f" · coverage {cal_group('all', cal)['coverage']:.3f} ({', '.join(f'{k} {g['coverage']:.2f} n={g['n']}' for k, g in by_pf.items())})"
+          f" · hidden = P25/P75: {sum(r['actual'] == r['p25'] for r in cal)}/{sum(r['actual'] == r['p75'] for r in cal)}"
+          f" · P50 = 0: {sum(r['p50'] == 0 for r in cal)}")
     if engine is None:
         return
     for row in engine:
@@ -281,6 +328,21 @@ def check_batch(failures):
             for k, v in e.items():
                 if not close(v, g.get(k)):
                     failures.append(f"batch {name}[{e['creatorId']}].{k}: python={v} engine={g.get(k)}")
+        ec, gc = exp_cal[name], got.get("calibration")
+        if gc is None:
+            failures.append(f"batch {name}.calibration: missing in engine output")
+            continue
+        ids = [r["creatorId"] for r in ec["rows"]], [r["creatorId"] for r in gc["rows"]]
+        if ids[0] != ids[1]:
+            failures.append(f"batch {name}.calibration: rows python={ids[0]} engine={ids[1]}")
+        else:
+            for e, g in zip(ec["rows"], gc["rows"]):
+                for k, v in e.items():
+                    if not close(v, g.get(k)):
+                        failures.append(f"batch {name}.calibration[{e['creatorId']}].{k}: python={v} engine={g.get(k)}")
+        for k in ("groups", "overall"):
+            if not close(ec[k], gc.get(k)) or (ec[k] is not None and len(ec[k]) != len(gc[k])):
+                failures.append(f"batch {name}.calibration.{k}: python={ec[k]} engine={gc.get(k)}")
     if len(engine) != len(scen):
         failures.append(f"batch: {len(scen)} scenarios but {len(engine)} engine results")
 

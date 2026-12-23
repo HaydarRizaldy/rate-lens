@@ -1,4 +1,4 @@
-# Formulas and rules (engine v1, Phases 1 and 3)
+# Formulas and rules (engine v1, Phases 1, 3 and 4)
 
 Everything the pricing engine computes, in the order it computes it. Code: `src/engine/`. Spec: `PRD.md` §7. Every default below can be changed by the user; defaults that are assumptions rather than sourced facts are marked **(assumption)**.
 
@@ -130,11 +130,23 @@ Code: `src/engine/batch.ts`. Spec: PRD §7.6.
 - **Ranking:** value score (§7), highest first; no value score goes last; ties by `creator_id` as written (plain string order).
 - **Export** (`src/lib/exportCsv.ts`): `rank, creator_id, platform, deliverable, followers, tier, rate_idr, posts_used, data_quality, p50_views, p50_cpm, lens1, lens2, own_history, lens3, fair_low, suggested_rate, fair_high, value_score`. Money is rounded to IDR 1,000, CPM to IDR 100, views to whole numbers and the value score to 2 decimals. Borderline verdicts are written as `borderline-over` / `borderline-under`.
 
-## 12. How the numbers are verified
+## 12. Calibration check (Phase 4)
+
+Code: `src/engine/calibration.ts`, run inside the batch. Spec: PRD §7.7.
+
+1. **Eligible:** run the reach engine (§2) on a creator's posts; eligible when it used **7 or more** posts.
+2. **Hide** the newest used post (by date; a tie goes to the first in the file).
+3. **Predict** with the same engine on the other posts, same settings but branded factor 1: P25 / P50 / P75 views.
+4. **Inside** when `P25 ≤ hidden views ≤ P75`. **Error** = `(hidden views − P50) ÷ P50`, empty when P50 = 0.
+5. **Report** per platform and overall: eligible creators, coverage (share inside) and median error. A well-calibrated P25–P75 catches about half; fewer than 5 creators is flagged as too few to read.
+
+**Worked example** (`tests/calibration.test.ts`): eight posts with views 200 (newest), 100, 110, … 160. Hidden: 200. The other seven give P25 = 110 + 0.5 × 10 = 115, P50 = 130, P75 = 140 + 0.5 × 10 = 145. 200 is outside; error = (200 − 130) ÷ 130 = +54%.
+
+## 13. How the numbers are verified
 
 - **Unit tests** (`tests/engine.test.ts`, `tests/lens2.test.ts`): every rule above, with expected values worked out by hand in the comments.
-- **Independent cross-check** (`scripts/crosscheck.py`): a separate Python implementation written from the PRD with `numpy.percentile` recomputes seeded synthetic scenarios and must match the TypeScript engine on every field to within 1e-9. It covers 123 single checks (`scripts/make-fixtures.py`), 120 Lens 2 scenarios and 25 shortlists with 111 creators (`scripts/make-fixtures-phase3.py`). The Lens 2 and batch reference was written from the PRD, without reference to the TypeScript. CI runs it on every push.
+- **Independent cross-check** (`scripts/crosscheck.py`): a separate Python implementation written from the PRD with `numpy.percentile` recomputes seeded synthetic scenarios and must match the TypeScript engine on every field to within 1e-9. It covers 123 single checks (`scripts/make-fixtures.py`), 120 Lens 2 scenarios, and 45 shortlists with 362 creators of whom 218 are eligible for calibration (`scripts/make-fixtures-phase3.py`). The Lens 2, batch and calibration reference was written from the PRD, without reference to the TypeScript. CI runs it on every push.
 
-## 13. Not yet
+## 14. Not yet
 
-Calibration (Phase 4). Display rounding (money to IDR 1,000, CPM to IDR 100) happens in the UI; the engine keeps full precision.
+Hardening (Phase 5). Display rounding (money to IDR 1,000, CPM to IDR 100) happens in the UI; the engine keeps full precision.

@@ -70,7 +70,9 @@ export function App() {
         <Checker />
       </div>
       {view === "shortlist" && <Shortlist state={shortlist} onChange={setShortlist} />}
-      <footer className="footer">{t.footer}</footer>
+      <footer className="footer">
+        {t.footer} <a href="/methodology">{t.howItWorks}</a>
+      </footer>
     </main>
   );
 }

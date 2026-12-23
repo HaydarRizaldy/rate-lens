@@ -19,7 +19,36 @@
      "ownFlag": null,
      "peerCount": 1
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-056",
+      "platform": "tiktok",
+      "hiddenId": "cr-056-p8",
+      "actual": 418668,
+      "p25": 397623.25,
+      "p50": 518892,
+      "p75": 617212.25,
+      "inside": true,
+      "error": -0.19315001965726972
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.19315001965726972
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 1,
+     "medianError": -0.19315001965726972
+    }
+   }
   }
  },
  {
@@ -42,7 +71,12 @@
      "ownFlag": "above",
      "peerCount": 0
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -107,7 +141,36 @@
      "ownFlag": "below",
      "peerCount": 6
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-079",
+      "platform": "tiktok",
+      "hiddenId": "cr-079-p7",
+      "actual": 55807,
+      "p25": 94545,
+      "p50": 122315,
+      "p75": 328607.5,
+      "inside": false,
+      "error": -0.5437436128030086
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": -0.5437436128030086
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 0,
+     "medianError": -0.5437436128030086
+    }
+   }
   }
  },
  {
@@ -172,7 +235,12 @@
      "ownFlag": "above",
      "peerCount": 4
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -265,7 +333,47 @@
      "ownFlag": null,
      "peerCount": 5
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "KOL 19",
+      "platform": "tiktok",
+      "hiddenId": "kol19-p3",
+      "actual": 2735411,
+      "p25": 1131763.25,
+      "p50": 1615835,
+      "p75": 2114517.5,
+      "inside": false,
+      "error": 0.6928776762478842
+     },
+     {
+      "creatorId": "cr-060",
+      "platform": "tiktok",
+      "hiddenId": "cr-060-p5",
+      "actual": 969588,
+      "p25": 524270,
+      "p50": 710611,
+      "p75": 1080394,
+      "inside": true,
+      "error": 0.3644427119760319
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": 0.5286601941119581
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 2,
+     "coverage": 0.5,
+     "medianError": 0.5286601941119581
+    }
+   }
   }
  },
  {
@@ -330,7 +438,12 @@
      "ownFlag": "above",
      "peerCount": 2
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -367,7 +480,12 @@
      "ownFlag": "below",
      "peerCount": 2
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -446,7 +564,36 @@
      "ownFlag": "below",
      "peerCount": 4
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "kol 35",
+      "platform": "tiktok",
+      "hiddenId": "kol35-p2",
+      "actual": 337511,
+      "p25": 483277.5,
+      "p50": 512155.5,
+      "p75": 597913.5,
+      "inside": false,
+      "error": -0.3409989739444368
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": -0.3409989739444368
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 0,
+     "medianError": -0.3409989739444368
+    }
+   }
   }
  },
  {
@@ -525,7 +672,36 @@
      "ownFlag": null,
      "peerCount": 0
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-058",
+      "platform": "tiktok",
+      "hiddenId": "cr-058-p9",
+      "actual": 2071538,
+      "p25": 2248571.5,
+      "p50": 3139500,
+      "p75": 4165073,
+      "inside": false,
+      "error": -0.3401694537346711
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": -0.3401694537346711
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 0,
+     "medianError": -0.3401694537346711
+    }
+   }
   }
  },
  {
@@ -576,7 +752,12 @@
      "ownFlag": "above",
      "peerCount": 0
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -683,7 +864,36 @@
      "ownFlag": "above",
      "peerCount": 1
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "kol 18",
+      "platform": "tiktok",
+      "hiddenId": "kol18-p9",
+      "actual": 271002,
+      "p25": 386913,
+      "p50": 545213,
+      "p75": 761722.75,
+      "inside": false,
+      "error": -0.5029428865415901
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": -0.5029428865415901
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 0,
+     "medianError": -0.5029428865415901
+    }
+   }
   }
  },
  {
@@ -776,7 +986,58 @@
      "ownFlag": "within",
      "peerCount": 3
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "kol 15",
+      "platform": "tiktok",
+      "hiddenId": "kol15-p11",
+      "actual": 432451,
+      "p25": 132712.5,
+      "p50": 143491,
+      "p75": 172946.5,
+      "inside": false,
+      "error": 2.0137848366796525
+     },
+     {
+      "creatorId": "KOL 91",
+      "platform": "tiktok",
+      "hiddenId": "row-10",
+      "actual": 314540,
+      "p25": 135822,
+      "p50": 169647,
+      "p75": 314540,
+      "inside": true,
+      "error": 0.8540852476023744
+     },
+     {
+      "creatorId": "kol 66",
+      "platform": "tiktok",
+      "hiddenId": "kol66-p9",
+      "actual": 1860600,
+      "p25": 1396022.25,
+      "p50": 2132051.5,
+      "p75": 3995505.5,
+      "inside": true,
+      "error": -0.12731939167510728
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.8540852476023744
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 3,
+     "coverage": 0.6666666666666666,
+     "medianError": 0.8540852476023744
+    }
+   }
   }
  },
  {
@@ -883,7 +1144,36 @@
      "ownFlag": "below",
      "peerCount": 4
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "kol 88",
+      "platform": "tiktok",
+      "hiddenId": "kol88-p3",
+      "actual": 229467,
+      "p25": 723799,
+      "p50": 791420,
+      "p75": 889116.75,
+      "inside": false,
+      "error": -0.7100566071112684
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": -0.7100566071112684
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 0,
+     "medianError": -0.7100566071112684
+    }
+   }
   }
  },
  {
@@ -948,7 +1238,12 @@
      "ownFlag": "below",
      "peerCount": 6
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -1055,7 +1350,36 @@
      "ownFlag": null,
      "peerCount": 5
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-052",
+      "platform": "tiktok",
+      "hiddenId": "row-6",
+      "actual": 136011,
+      "p25": 121667.75,
+      "p50": 176874.5,
+      "p75": 201102.5,
+      "inside": true,
+      "error": -0.2310310417838637
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.2310310417838637
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 1,
+     "medianError": -0.2310310417838637
+    }
+   }
   }
  },
  {
@@ -1120,7 +1444,12 @@
      "ownFlag": "below",
      "peerCount": 0
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -1171,7 +1500,12 @@
      "ownFlag": "within",
      "peerCount": 0
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -1264,7 +1598,47 @@
      "ownFlag": null,
      "peerCount": 2
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "kol 43",
+      "platform": "tiktok",
+      "hiddenId": "kol43-p4",
+      "actual": 2638,
+      "p25": 3828,
+      "p50": 4828,
+      "p75": 4835,
+      "inside": false,
+      "error": -0.4536039768019884
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "tiktok",
+      "hiddenId": "row-51",
+      "actual": 197902,
+      "p25": 114214.5,
+      "p50": 175356,
+      "p75": 217204.25,
+      "inside": true,
+      "error": 0.12857273204224548
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": -0.16251562237987144
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 2,
+     "coverage": 0.5,
+     "medianError": -0.16251562237987144
+    }
+   }
   }
  },
  {
@@ -1357,7 +1731,12 @@
      "ownFlag": "within",
      "peerCount": 2
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -1422,7 +1801,47 @@
      "ownFlag": "within",
      "peerCount": 1
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "KOL 57",
+      "platform": "tiktok",
+      "hiddenId": "kol57-p1",
+      "actual": 27421,
+      "p25": 29974,
+      "p50": 46067,
+      "p75": 68508,
+      "inside": false,
+      "error": -0.4047582868430764
+     },
+     {
+      "creatorId": "kol 78",
+      "platform": "tiktok",
+      "hiddenId": "kol78-p12",
+      "actual": 163013,
+      "p25": 113872,
+      "p50": 154338,
+      "p75": 186654.5,
+      "inside": true,
+      "error": 0.05620780365172543
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": -0.17427524159567548
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 2,
+     "coverage": 0.5,
+     "medianError": -0.17427524159567548
+    }
+   }
   }
  },
  {
@@ -1487,7 +1906,36 @@
      "ownFlag": "above",
      "peerCount": 7
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-003",
+      "platform": "tiktok",
+      "hiddenId": "row-21",
+      "actual": 4050,
+      "p25": 6841,
+      "p50": 7294,
+      "p75": 8212,
+      "inside": false,
+      "error": -0.44474910885659447
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": -0.44474910885659447
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 0,
+     "medianError": -0.44474910885659447
+    }
+   }
   }
  },
  {
@@ -1552,7 +2000,12 @@
      "ownFlag": "within",
      "peerCount": 1
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
   }
  },
  {
@@ -1645,7 +2098,58 @@
      "ownFlag": "below",
      "peerCount": 5
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "KOL 11",
+      "platform": "tiktok",
+      "hiddenId": "row-18",
+      "actual": 372256,
+      "p25": 101189.5,
+      "p50": 212783,
+      "p75": 270376.75,
+      "inside": false,
+      "error": 0.7494630680082526
+     },
+     {
+      "creatorId": "cr-097",
+      "platform": "tiktok",
+      "hiddenId": "cr-097-p8",
+      "actual": 23374,
+      "p25": 25211.5,
+      "p50": 42991.5,
+      "p75": 49279.25,
+      "inside": false,
+      "error": -0.4563111312701348
+     },
+     {
+      "creatorId": "CR-070",
+      "platform": "tiktok",
+      "hiddenId": "cr-070-p2",
+      "actual": 2614877,
+      "p25": 1359621.5,
+      "p50": 1620075,
+      "p75": 2120672.5,
+      "inside": false,
+      "error": 0.6140468805456537
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 0,
+      "medianError": 0.6140468805456537
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 3,
+     "coverage": 0,
+     "medianError": 0.6140468805456537
+    }
+   }
   }
  },
  {
@@ -1724,7 +2228,36 @@
      "ownFlag": "above",
      "peerCount": 6
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-086",
+      "platform": "tiktok",
+      "hiddenId": "row-16",
+      "actual": 5166,
+      "p25": 3550.75,
+      "p50": 4101.5,
+      "p75": 5805.75,
+      "inside": true,
+      "error": 0.25953919297817873
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 1,
+      "medianError": 0.25953919297817873
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 1,
+     "coverage": 1,
+     "medianError": 0.25953919297817873
+    }
+   }
   }
  },
  {
@@ -1775,7 +2308,6539 @@
      "ownFlag": "within",
      "peerCount": 6
     }
-   ]
+   ],
+   "calibration": {
+    "rows": [],
+    "groups": [],
+    "overall": null
+   }
+  }
+ },
+ {
+  "name": "b-cal-00",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-002",
+     "valueScore": 2.673415681008166,
+     "usedCount": 7,
+     "p50Views": 41364,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-011",
+     "valueScore": 2.485131306076055,
+     "usedCount": 10,
+     "p50Views": 161250,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-009",
+     "valueScore": 2.4325830370017805,
+     "usedCount": 11,
+     "p50Views": 474331,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "CR-010",
+     "valueScore": 2.3681142144461664,
+     "usedCount": 10,
+     "p50Views": 41000,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-015",
+     "valueScore": 2.295685091305069,
+     "usedCount": 8,
+     "p50Views": 2564292,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-007",
+     "valueScore": 1.83136013265333,
+     "usedCount": 7,
+     "p50Views": 1900303,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "CR-013",
+     "valueScore": 1.7972909231355356,
+     "usedCount": 3,
+     "p50Views": 111726,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-004",
+     "valueScore": 1.4113765229015889,
+     "usedCount": 10,
+     "p50Views": 584438,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "CR-003",
+     "valueScore": 0.9836158265621117,
+     "usedCount": 7,
+     "p50Views": 618694,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-008",
+     "valueScore": 0.9588099806576367,
+     "usedCount": 10,
+     "p50Views": 566304,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-006",
+     "valueScore": 0.7390240643572025,
+     "usedCount": 4,
+     "p50Views": 464773.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-014",
+     "valueScore": 0.5441718807859788,
+     "usedCount": 11,
+     "p50Views": 3581,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "CR-001",
+     "valueScore": 0.44019303061348364,
+     "usedCount": 6,
+     "p50Views": 5224.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-005",
+     "valueScore": 0.4337092066742125,
+     "usedCount": 5,
+     "p50Views": 108039,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 15,
+     "creatorId": "cr-012",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "cr-002-p1",
+      "actual": 43756,
+      "p25": 37902,
+      "p50": 40581,
+      "p75": 41774.25,
+      "inside": false,
+      "error": 0.07823858455927651
+     },
+     {
+      "creatorId": "CR-003",
+      "platform": "instagram_feed",
+      "hiddenId": "row-23",
+      "actual": 618694,
+      "p25": 595700.25,
+      "p50": 608491,
+      "p75": 622006.25,
+      "inside": true,
+      "error": 0.01676770897186647
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-004-p1",
+      "actual": 440253,
+      "p25": 436307,
+      "p50": 617324,
+      "p75": 1545059,
+      "inside": true,
+      "error": -0.28683641005371574
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-007-p1",
+      "actual": 337117,
+      "p25": 1153103.5,
+      "p50": 1975845,
+      "p75": 2616419,
+      "inside": false,
+      "error": -0.8293808471818387
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "instagram_reels",
+      "hiddenId": "row-104",
+      "actual": 591402,
+      "p25": 529536,
+      "p50": 545718,
+      "p75": 621708,
+      "inside": true,
+      "error": 0.08371356634745418
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "instagram_feed",
+      "hiddenId": "row-31",
+      "actual": 248121,
+      "p25": 317178.5,
+      "p50": 474331,
+      "p75": 562158.5,
+      "inside": false,
+      "error": -0.4769032595381706
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-010-p1",
+      "actual": 38000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-011",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-011-p1",
+      "actual": 180000,
+      "p25": 142500,
+      "p50": 157500,
+      "p75": 180000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-012-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-014",
+      "platform": "instagram_feed",
+      "hiddenId": "row-7",
+      "actual": 1370,
+      "p25": 3365,
+      "p50": 3766,
+      "p75": 7786,
+      "inside": false,
+      "error": -0.636218799787573
+     },
+     {
+      "creatorId": "cr-015",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-015-p1",
+      "actual": 1511039,
+      "p25": 1702227,
+      "p50": 2974904,
+      "p75": 4237454.5,
+      "inside": false,
+      "error": -0.4920713407894843
+     }
+    ],
+    "groups": [
+     {
+      "platform": "instagram_reels",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.08371356634745418
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 7,
+      "coverage": 0.5714285714285714,
+      "medianError": -0.38186983479594316
+     },
+     {
+      "platform": "youtube",
+      "n": 1,
+      "coverage": 0,
+      "medianError": 0.07823858455927651
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 11,
+     "coverage": 0.5454545454545454,
+     "medianError": -0.1910372526459055
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-01",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-008",
+     "valueScore": 2.944977170508242,
+     "usedCount": 10,
+     "p50Views": 1373162.7,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-010",
+     "valueScore": 1.8701305618485162,
+     "usedCount": 10,
+     "p50Views": 1505000,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-005",
+     "valueScore": 1.4701320179851598,
+     "usedCount": 8,
+     "p50Views": 2008621.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-001",
+     "valueScore": 1.2200852269378846,
+     "usedCount": 6,
+     "p50Views": 1302173.5999999999,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-006",
+     "valueScore": 1.2111633985388346,
+     "usedCount": 8,
+     "p50Views": 364053.89999999997,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-014",
+     "valueScore": 0.9957381386708404,
+     "usedCount": 6,
+     "p50Views": 1426664.4,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-007",
+     "valueScore": 0.9395955277567295,
+     "usedCount": 7,
+     "p50Views": 27344.1,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-004",
+     "valueScore": 0.9336195308282583,
+     "usedCount": 6,
+     "p50Views": 517090.69999999995,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-003",
+     "valueScore": 0.8198730463813064,
+     "usedCount": 8,
+     "p50Views": 2726.85,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "CR-009",
+     "valueScore": 0.7142995066996805,
+     "usedCount": 10,
+     "p50Views": 107625,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-002",
+     "valueScore": 0.532840591908315,
+     "usedCount": 8,
+     "p50Views": 27469.05,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-012",
+     "valueScore": 0.2956693374163193,
+     "usedCount": 3,
+     "p50Views": 3365,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "CR-013",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-011",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-002",
+      "platform": "tiktok",
+      "hiddenId": "cr-002-p1",
+      "actual": 41291,
+      "p25": 36351.5,
+      "p50": 37192,
+      "p75": 42282.5,
+      "inside": true,
+      "error": 0.11021187352118736
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_reels",
+      "hiddenId": "row-24",
+      "actual": 2549,
+      "p25": 3611,
+      "p50": 3985,
+      "p75": 4457,
+      "inside": false,
+      "error": -0.3603513174404015
+     },
+     {
+      "creatorId": "CR-005",
+      "platform": "youtube",
+      "hiddenId": "cr-005-p1",
+      "actual": 2199997,
+      "p25": 1433800,
+      "p50": 1817246,
+      "p75": 2352862.5,
+      "inside": true,
+      "error": 0.2106214568638478
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "tiktok",
+      "hiddenId": "row-49",
+      "actual": 195665,
+      "p25": 457968,
+      "p50": 553897,
+      "p75": 927991.5,
+      "inside": false,
+      "error": -0.6467484026813649
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "tiktok",
+      "hiddenId": "cr-007-p1",
+      "actual": 44962,
+      "p25": 37689.75,
+      "p50": 39003,
+      "p75": 42460.5,
+      "inside": false,
+      "error": 0.1527831192472374
+     },
+     {
+      "creatorId": "CR-008",
+      "platform": "tiktok",
+      "hiddenId": "cr-008-p1",
+      "actual": 2097301,
+      "p25": 998971,
+      "p50": 1743641,
+      "p75": 2474221,
+      "inside": true,
+      "error": 0.20282844920485352
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "youtube",
+      "hiddenId": "row-109",
+      "actual": 142500,
+      "p25": 142500,
+      "p50": 157500,
+      "p75": 180000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "instagram_reels",
+      "hiddenId": "row-20",
+      "actual": 2400000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-011-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-013",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-013-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 4,
+      "coverage": 0.5,
+      "medianError": 0.13149749638421238
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 4,
+      "coverage": 0.75,
+      "medianError": -0.1087470872916293
+     },
+     {
+      "platform": "youtube",
+      "n": 2,
+      "coverage": 1,
+      "medianError": 0.05769168081287629
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 10,
+     "coverage": 0.7,
+     "medianError": 0.12653450818916512
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-02",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-007",
+     "valueScore": 4.567618932345983,
+     "usedCount": 11,
+     "p50Views": 1661140,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-009",
+     "valueScore": 2.3093164173007885,
+     "usedCount": 10,
+     "p50Views": 2150000,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-006",
+     "valueScore": 1.8016767623847099,
+     "usedCount": 9,
+     "p50Views": 2079423,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-011",
+     "valueScore": 1.534975303350895,
+     "usedCount": 4,
+     "p50Views": 52861.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-001",
+     "valueScore": 1.3946435053405017,
+     "usedCount": 8,
+     "p50Views": 40727,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-002",
+     "valueScore": 1.2991685104779795,
+     "usedCount": 8,
+     "p50Views": 1907331.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-013",
+     "valueScore": 1.005875087899802,
+     "usedCount": 11,
+     "p50Views": 40903,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-012",
+     "valueScore": 0.940933393891625,
+     "usedCount": 6,
+     "p50Views": 39577,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-005",
+     "valueScore": 0.6926532794701609,
+     "usedCount": 7,
+     "p50Views": 152592,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-003",
+     "valueScore": 0.5974443955218298,
+     "usedCount": 7,
+     "p50Views": 110789,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-004",
+     "valueScore": 0.5117886891847736,
+     "usedCount": 5,
+     "p50Views": 5703,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-008",
+     "valueScore": 0.4742207148577263,
+     "usedCount": 10,
+     "p50Views": 5125,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-010",
+     "valueScore": null,
+     "usedCount": 10,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "youtube",
+      "hiddenId": "row-7",
+      "actual": 45273,
+      "p25": 38483.25,
+      "p50": 40198.5,
+      "p75": 40968,
+      "inside": false,
+      "error": 0.12623605358408896
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_feed",
+      "hiddenId": "row-17",
+      "actual": 1864119,
+      "p25": 1480831.5,
+      "p50": 1950544,
+      "p75": 2290034.5,
+      "inside": true,
+      "error": -0.04430815198221624
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_feed",
+      "hiddenId": "row-4",
+      "actual": 26109,
+      "p25": 97157,
+      "p50": 133588.5,
+      "p75": 165781.75,
+      "inside": false,
+      "error": -0.8045565299408257
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "instagram_reels",
+      "hiddenId": "row-15",
+      "actual": 161400,
+      "p25": 88775.75,
+      "p50": 132073,
+      "p75": 156729.75,
+      "inside": false,
+      "error": 0.2220514412484005
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-006-p1",
+      "actual": 2217617,
+      "p25": 1831944,
+      "p50": 2017317.5,
+      "p75": 2194849.75,
+      "inside": false,
+      "error": 0.09929002251752637
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "youtube",
+      "hiddenId": "row-93",
+      "actual": 830480,
+      "p25": 1250748.5,
+      "p50": 1661140,
+      "p75": 2166317.5,
+      "inside": false,
+      "error": -0.5000541796597517
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "cr-008-p1",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "youtube",
+      "hiddenId": "row-3",
+      "actual": 2400000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-010",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-010-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-013",
+      "platform": "youtube",
+      "hiddenId": "row-114",
+      "actual": 17798,
+      "p25": 33419,
+      "p50": 45764,
+      "p75": 56928,
+      "inside": false,
+      "error": -0.6110916877895289
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.09523809523809523
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 2,
+      "coverage": 0,
+      "medianError": 0.16067073188296344
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": -0.424432340961521
+     },
+     {
+      "platform": "youtube",
+      "n": 4,
+      "coverage": 0.25,
+      "medianError": -0.1869090630378314
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 10,
+     "coverage": 0.4,
+     "medianError": -0.04430815198221624
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-03",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-005",
+     "valueScore": 0.9142273997824977,
+     "usedCount": 9,
+     "p50Views": 1398257,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-003",
+     "valueScore": 0.8966697677625842,
+     "usedCount": 5,
+     "p50Views": 1375605,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-001",
+     "valueScore": 0.8908603387199394,
+     "usedCount": 10,
+     "p50Views": 70086.79999999999,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-002",
+     "valueScore": 0.7985475109943044,
+     "usedCount": 11,
+     "p50Views": 3980.8999999999996,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-011",
+     "valueScore": 0.7790779962485508,
+     "usedCount": 7,
+     "p50Views": 113098.29999999999,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-006",
+     "valueScore": 0.5722669721057287,
+     "usedCount": 12,
+     "p50Views": 39534.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-010",
+     "valueScore": 0.5002854553812537,
+     "usedCount": 3,
+     "p50Views": 116346.29999999999,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-007",
+     "valueScore": 0.4859518062323687,
+     "usedCount": 10,
+     "p50Views": 28699.999999999996,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-008",
+     "valueScore": 0.2448882718398976,
+     "usedCount": 10,
+     "p50Views": 3762.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-004",
+     "valueScore": 0.20040602623003026,
+     "usedCount": 10,
+     "p50Views": 3477.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-009",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-012",
+     "valueScore": null,
+     "usedCount": 8,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_feed",
+      "hiddenId": "row-14",
+      "actual": 64140,
+      "p25": 86874.25,
+      "p50": 100124,
+      "p75": 132558,
+      "inside": false,
+      "error": -0.3593943510047541
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "cr-002-p13",
+      "actual": 7733,
+      "p25": 3169.5,
+      "p50": 5285.5,
+      "p75": 9155,
+      "inside": true,
+      "error": 0.4630593132154006
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "tiktok",
+      "hiddenId": "row-123",
+      "actual": 7987,
+      "p25": 3767,
+      "p50": 4289,
+      "p75": 6316,
+      "inside": false,
+      "error": 0.862205642340872
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "youtube",
+      "hiddenId": "cr-005-p1",
+      "actual": 1887320,
+      "p25": 1998389.5,
+      "p50": 2007562,
+      "p75": 2033149.75,
+      "inside": false,
+      "error": -0.05989453874899007
+     },
+     {
+      "creatorId": "CR-006",
+      "platform": "tiktok",
+      "hiddenId": "cr-006-p1",
+      "actual": 57935,
+      "p25": 36746.25,
+      "p50": 56478,
+      "p75": 68569.25,
+      "inside": true,
+      "error": 0.025797655724352844
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "youtube",
+      "hiddenId": "cr-007-p1",
+      "actual": 38000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "cr-008-p1",
+      "actual": 6000,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "tiktok",
+      "hiddenId": "cr-009-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-011",
+      "platform": "youtube",
+      "hiddenId": "cr-011-p1",
+      "actual": 352131,
+      "p25": 125585,
+      "p50": 140405,
+      "p75": 161569,
+      "inside": false,
+      "error": 1.5079662405185001
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-012-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 4,
+      "coverage": 0.75,
+      "medianError": 0.14285714285714285
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": -0.3593943510047541
+     },
+     {
+      "platform": "youtube",
+      "n": 4,
+      "coverage": 0.5,
+      "medianError": 0.2015823872332053
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 10,
+     "coverage": 0.6,
+     "medianError": 0.08432739929074784
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-04",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-013",
+     "valueScore": 2.7622607861794837,
+     "usedCount": 5,
+     "p50Views": 247893,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-008",
+     "valueScore": 2.581073846290983,
+     "usedCount": 9,
+     "p50Views": 534797,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-009",
+     "valueScore": 1.9397534502571685,
+     "usedCount": 10,
+     "p50Views": 630486,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-003",
+     "valueScore": 1.8210488419052946,
+     "usedCount": 8,
+     "p50Views": 2075182,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-001",
+     "valueScore": 1.5689902633622808,
+     "usedCount": 6,
+     "p50Views": 1886639.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-010",
+     "valueScore": 1.4327984227989976,
+     "usedCount": 10,
+     "p50Views": 5125,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "CR-011",
+     "valueScore": 0.9184148896450719,
+     "usedCount": 10,
+     "p50Views": 43000,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-004",
+     "valueScore": 0.869822504002328,
+     "usedCount": 9,
+     "p50Views": 211036,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "CR-002",
+     "valueScore": 0.822098224019722,
+     "usedCount": 7,
+     "p50Views": 40929,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-014",
+     "valueScore": 0.7615318351858347,
+     "usedCount": 7,
+     "p50Views": 150658,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-015",
+     "valueScore": 0.734118590059435,
+     "usedCount": 6,
+     "p50Views": 4654,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-007",
+     "valueScore": 0.6919194341437167,
+     "usedCount": 8,
+     "p50Views": 32556.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "CR-005",
+     "valueScore": 0.483496765198579,
+     "usedCount": 8,
+     "p50Views": 432272.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-006",
+     "valueScore": 0.2769915052617859,
+     "usedCount": 3,
+     "p50Views": 3802,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 15,
+     "creatorId": "cr-012",
+     "valueScore": null,
+     "usedCount": 12,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-002",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-002-p1",
+      "actual": 43886,
+      "p25": 39360.75,
+      "p50": 40765.5,
+      "p75": 42935.25,
+      "inside": false,
+      "error": 0.07654757086261667
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "tiktok",
+      "hiddenId": "cr-003-p1",
+      "actual": 2110265,
+      "p25": 1913478.5,
+      "p50": 2040099,
+      "p75": 2146120.5,
+      "inside": true,
+      "error": 0.03439342894634035
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-004-p10",
+      "actual": 239924,
+      "p25": 109856,
+      "p50": 209785,
+      "p75": 225001,
+      "inside": false,
+      "error": 0.14366613437567033
+     },
+     {
+      "creatorId": "CR-005",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-005-p1",
+      "actual": 554948,
+      "p25": 311822,
+      "p50": 406031,
+      "p75": 555608,
+      "inside": true,
+      "error": 0.36676263635042644
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "tiktok",
+      "hiddenId": "cr-007-p1",
+      "actual": 6650,
+      "p25": 24123.5,
+      "p50": 32626,
+      "p75": 88143.5,
+      "inside": false,
+      "error": -0.7961748298902716
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "cr-008-p1",
+      "actual": 533743,
+      "p25": 522474,
+      "p50": 537928.5,
+      "p75": 565651.75,
+      "inside": true,
+      "error": -0.007780773838902382
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "youtube",
+      "hiddenId": "cr-009-p2",
+      "actual": 505959,
+      "p25": 453405,
+      "p50": 625648,
+      "p75": 663356.5,
+      "inside": true,
+      "error": -0.19130405595478608
+     },
+     {
+      "creatorId": "cr-010",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-010-p1",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-011",
+      "platform": "youtube",
+      "hiddenId": "row-45",
+      "actual": 48000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "youtube",
+      "hiddenId": "cr-012-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-014",
+      "platform": "tiktok",
+      "hiddenId": "row-71",
+      "actual": 160686,
+      "p25": 145588.25,
+      "p50": 149521.5,
+      "p75": 159568,
+      "inside": false,
+      "error": 0.07466819153098384
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 4,
+      "coverage": 0.5,
+      "medianError": 0.013306327553718984
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 1,
+      "coverage": 1,
+      "medianError": 0.36676263635042644
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 3,
+      "coverage": 0.3333333333333333,
+      "medianError": 0.07654757086261667
+     },
+     {
+      "platform": "youtube",
+      "n": 3,
+      "coverage": 1,
+      "medianError": -0.024223456548821604
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 11,
+     "coverage": 0.6363636363636364,
+     "medianError": 0.05453081023866209
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-05",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-010",
+     "valueScore": 2.633714139039283,
+     "usedCount": 10,
+     "p50Views": 451500,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-005",
+     "valueScore": 2.2199216456246176,
+     "usedCount": 6,
+     "p50Views": 2215023.5,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-004",
+     "valueScore": 1.489146251556001,
+     "usedCount": 8,
+     "p50Views": 1242470.95,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-007",
+     "valueScore": 1.4668240756038968,
+     "usedCount": 10,
+     "p50Views": 410176.89999999997,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-009",
+     "valueScore": 1.0343181417801353,
+     "usedCount": 10,
+     "p50Views": 3587.4999999999995,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-002",
+     "valueScore": 0.7318618660116705,
+     "usedCount": 8,
+     "p50Views": 404219.55,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-008",
+     "valueScore": 0.6686557843932788,
+     "usedCount": 12,
+     "p50Views": 3404.7999999999997,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "CR-013",
+     "valueScore": 0.4898215819411167,
+     "usedCount": 7,
+     "p50Views": 112219.79999999999,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "CR-006",
+     "valueScore": 0.4558804641845395,
+     "usedCount": 7,
+     "p50Views": 68933.9,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-012",
+     "valueScore": 0.4298793443525298,
+     "usedCount": 3,
+     "p50Views": 4481,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-003",
+     "valueScore": 0.35092513832143535,
+     "usedCount": 9,
+     "p50Views": 55271.299999999996,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-014",
+     "valueScore": 0.32462739675236296,
+     "usedCount": 10,
+     "p50Views": 3587.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-001",
+     "valueScore": 0.2653540892136683,
+     "usedCount": 7,
+     "p50Views": 3113.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-011",
+     "valueScore": null,
+     "usedCount": 8,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_reels",
+      "hiddenId": "row-66",
+      "actual": 4448,
+      "p25": 4329.5,
+      "p50": 4695,
+      "p75": 5092.75,
+      "inside": true,
+      "error": -0.05260915867944622
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-002-p1",
+      "actual": 615191,
+      "p25": 540819,
+      "p50": 567365,
+      "p75": 593274.5,
+      "inside": false,
+      "error": 0.08429494240920747
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "youtube",
+      "hiddenId": "cr-003-p9",
+      "actual": 300849,
+      "p25": 41591,
+      "p50": 78494,
+      "p75": 89277,
+      "inside": false,
+      "error": 2.8327642877162584
+     },
+     {
+      "creatorId": "CR-004",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-004-p1",
+      "actual": 979764,
+      "p25": 1338325,
+      "p50": 2096573,
+      "p75": 2977014,
+      "inside": false,
+      "error": -0.5326830976073812
+     },
+     {
+      "creatorId": "CR-006",
+      "platform": "youtube",
+      "hiddenId": "row-131",
+      "actual": 50031,
+      "p25": 73940.75,
+      "p50": 102917,
+      "p75": 155597.75,
+      "inside": false,
+      "error": -0.5138704004197557
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "youtube",
+      "hiddenId": "cr-007-p1",
+      "actual": 536254,
+      "p25": 570560,
+      "p50": 588221,
+      "p75": 662451,
+      "inside": false,
+      "error": -0.08834604680893746
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "cr-008-p1",
+      "actual": 8414,
+      "p25": 2275.25,
+      "p50": 4864,
+      "p75": 7787.5,
+      "inside": false,
+      "error": 0.7298519736842105
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "tiktok",
+      "hiddenId": "cr-009-p1",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "youtube",
+      "hiddenId": "cr-010-p1",
+      "actual": 720000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "tiktok",
+      "hiddenId": "cr-011-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-013",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-013-p1",
+      "actual": 160314,
+      "p25": 146316.5,
+      "p50": 159027,
+      "p75": 166291.75,
+      "inside": true,
+      "error": 0.008092965345507366
+     },
+     {
+      "creatorId": "cr-014",
+      "platform": "tiktok",
+      "hiddenId": "row-72",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 4,
+      "coverage": 0.75,
+      "medianError": -0.09523809523809523
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": -0.05260915867944622
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 1,
+      "coverage": 0,
+      "medianError": 0.08429494240920747
+     },
+     {
+      "platform": "youtube",
+      "n": 4,
+      "coverage": 0.25,
+      "medianError": 0.027255548024102697
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 12,
+     "coverage": 0.5,
+     "medianError": -0.05260915867944622
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-06",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-001",
+     "valueScore": 0.6681801054254176,
+     "usedCount": 7,
+     "p50Views": 565791,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-009",
+     "valueScore": 0.5431051810092152,
+     "usedCount": 10,
+     "p50Views": 2150000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-012",
+     "valueScore": 0.477644878758208,
+     "usedCount": 9,
+     "p50Views": 4235474,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-011",
+     "valueScore": 0.2860565247221339,
+     "usedCount": 3,
+     "p50Views": 47262,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-013",
+     "valueScore": 0.23384944184576484,
+     "usedCount": 12,
+     "p50Views": 1947237.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-005",
+     "valueScore": 0.16592985503767774,
+     "usedCount": 8,
+     "p50Views": 3212.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-002",
+     "valueScore": 0.1537294708107281,
+     "usedCount": 10,
+     "p50Views": 122571,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-003",
+     "valueScore": 0.14654775962801725,
+     "usedCount": 8,
+     "p50Views": 4045,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-008",
+     "valueScore": 0.11590983357914816,
+     "usedCount": 10,
+     "p50Views": 5125,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "CR-006",
+     "valueScore": 0.11187795108084052,
+     "usedCount": 10,
+     "p50Views": 40349.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-007",
+     "valueScore": 0.08340904316529116,
+     "usedCount": 12,
+     "p50Views": 32231.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-004",
+     "valueScore": 0.058136009127742486,
+     "usedCount": 6,
+     "p50Views": 3764.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "CR-010",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-001-p1",
+      "actual": 555881,
+      "p25": 565625.5,
+      "p50": 581674,
+      "p75": 613005.5,
+      "inside": false,
+      "error": -0.0443427074271843
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "row-16",
+      "actual": 118234,
+      "p25": 112539,
+      "p50": 126908,
+      "p75": 202778,
+      "inside": true,
+      "error": -0.06834872506067387
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "youtube",
+      "hiddenId": "cr-003-p10",
+      "actual": 2096,
+      "p25": 2706.5,
+      "p50": 4513,
+      "p75": 12275.5,
+      "inside": false,
+      "error": -0.535563926434744
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "youtube",
+      "hiddenId": "row-51",
+      "actual": 638,
+      "p25": 2189.5,
+      "p50": 3512,
+      "p75": 4985.5,
+      "inside": false,
+      "error": -0.8183371298405467
+     },
+     {
+      "creatorId": "CR-006",
+      "platform": "tiktok",
+      "hiddenId": "row-76",
+      "actual": 44603,
+      "p25": 36469,
+      "p50": 39612,
+      "p75": 41201,
+      "inside": false,
+      "error": 0.12599717257396748
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "instagram_reels",
+      "hiddenId": "row-71",
+      "actual": 67486,
+      "p25": 24769.25,
+      "p50": 32231.5,
+      "p75": 46917.75,
+      "inside": false,
+      "error": 1.0937902362595597
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "row-85",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "youtube",
+      "hiddenId": "cr-009-p1",
+      "actual": 2400000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "tiktok",
+      "hiddenId": "cr-010-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "youtube",
+      "hiddenId": "cr-012-p1",
+      "actual": 4235474,
+      "p25": 1611595,
+      "p50": 3415287,
+      "p75": 5075518.25,
+      "inside": true,
+      "error": 0.2401517061377272
+     },
+     {
+      "creatorId": "cr-013",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-013-p1",
+      "actual": 4131387,
+      "p25": 1114306.5,
+      "p50": 1947237.5,
+      "p75": 4623100,
+      "inside": true,
+      "error": 1.1216656930651756
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.015379538667936121
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 3,
+      "coverage": 0.3333333333333333,
+      "medianError": 1.0937902362595597
+     },
+     {
+      "platform": "youtube",
+      "n": 5,
+      "coverage": 0.6,
+      "medianError": -0.06834872506067387
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 11,
+     "coverage": 0.5454545454545454,
+     "medianError": 0.04082723257339159
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-07",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-008",
+     "valueScore": 0.9652745972434715,
+     "usedCount": 10,
+     "p50Views": 1505000,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-003",
+     "valueScore": 0.9572261201827779,
+     "usedCount": 6,
+     "p50Views": 2372057.5,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-010",
+     "valueScore": 0.8355582066257413,
+     "usedCount": 4,
+     "p50Views": 54492,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "CR-012",
+     "valueScore": 0.7020977251715852,
+     "usedCount": 10,
+     "p50Views": 30099.999999999996,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-006",
+     "valueScore": 0.4483146442733456,
+     "usedCount": 12,
+     "p50Views": 167615,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-002",
+     "valueScore": 0.36184710245709123,
+     "usedCount": 7,
+     "p50Views": 3038,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-007",
+     "valueScore": 0.22658306265141395,
+     "usedCount": 10,
+     "p50Views": 3587.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "CR-005",
+     "valueScore": 0.22041781557017565,
+     "usedCount": 7,
+     "p50Views": 3533.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-011",
+     "valueScore": 0.2158854010748407,
+     "usedCount": 5,
+     "p50Views": 3989,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-004",
+     "valueScore": 0.19625550034360406,
+     "usedCount": 10,
+     "p50Views": 54121.899999999994,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-001",
+     "valueScore": 0.16636957668795022,
+     "usedCount": 10,
+     "p50Views": 3629.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-009",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-001-p1",
+      "actual": 6345,
+      "p25": 4108,
+      "p50": 4911,
+      "p75": 6872,
+      "inside": true,
+      "error": 0.2919975565058033
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_reels",
+      "hiddenId": "row-115",
+      "actual": 5317,
+      "p25": 3310,
+      "p50": 4340,
+      "p75": 8951,
+      "inside": true,
+      "error": 0.2251152073732719
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "youtube",
+      "hiddenId": "cr-004-p1",
+      "actual": 57300,
+      "p25": 68014,
+      "p50": 80139,
+      "p75": 274851,
+      "inside": false,
+      "error": -0.28499232583386364
+     },
+     {
+      "creatorId": "CR-005",
+      "platform": "tiktok",
+      "hiddenId": "cr-005-p1",
+      "actual": 5415,
+      "p25": 4713,
+      "p50": 4922.5,
+      "p75": 5074.25,
+      "inside": false,
+      "error": 0.10005078720162519
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "instagram_feed",
+      "hiddenId": "row-43",
+      "actual": 167291,
+      "p25": 121621.5,
+      "p50": 236533,
+      "p75": 448104.75,
+      "inside": true,
+      "error": -0.29273716563862123
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "tiktok",
+      "hiddenId": "cr-007-p1",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "youtube",
+      "hiddenId": "cr-008-p1",
+      "actual": 2400000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "instagram_feed",
+      "hiddenId": "row-49",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-012",
+      "platform": "youtube",
+      "hiddenId": "cr-012-p1",
+      "actual": 48000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": 0.14285714285714285
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": 0.002406345981764979
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 1,
+      "coverage": 1,
+      "medianError": 0.2251152073732719
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 3,
+      "coverage": 1,
+      "medianError": -0.0003698045664089489
+     },
+     {
+      "platform": "youtube",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.14285714285714285
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 9,
+     "coverage": 0.7777777777777778,
+     "medianError": 0.12145396502938402
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-08",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-009",
+     "valueScore": 0.4480760193087231,
+     "usedCount": 12,
+     "p50Views": 1276251.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-014",
+     "valueScore": 0.4392917083465513,
+     "usedCount": 8,
+     "p50Views": 623836.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-010",
+     "valueScore": 0.4240249228702903,
+     "usedCount": 10,
+     "p50Views": 41000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-006",
+     "valueScore": 0.4214061403938101,
+     "usedCount": 10,
+     "p50Views": 677797.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-013",
+     "valueScore": 0.3954724941239282,
+     "usedCount": 2,
+     "p50Views": 48616.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-002",
+     "valueScore": 0.39143800059691175,
+     "usedCount": 7,
+     "p50Views": 2143758,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "CR-008",
+     "valueScore": 0.37773041874123214,
+     "usedCount": 8,
+     "p50Views": 1935659,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-011",
+     "valueScore": 0.3731960962250519,
+     "usedCount": 10,
+     "p50Views": 2150000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-004",
+     "valueScore": 0.35219644958601926,
+     "usedCount": 10,
+     "p50Views": 1362159.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-015",
+     "valueScore": 0.3197718683796095,
+     "usedCount": 7,
+     "p50Views": 2127673,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-007",
+     "valueScore": 0.3104915693723432,
+     "usedCount": 8,
+     "p50Views": 4977.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-003",
+     "valueScore": 0.2252229617742483,
+     "usedCount": 8,
+     "p50Views": 155767,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-005",
+     "valueScore": 0.16593557850242077,
+     "usedCount": 7,
+     "p50Views": 134784,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-001",
+     "valueScore": 0.14882869559689182,
+     "usedCount": 6,
+     "p50Views": 152771.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 15,
+     "creatorId": "CR-012",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "cr-002-p1",
+      "actual": 2143758,
+      "p25": 1834297.5,
+      "p50": 2065619,
+      "p75": 2266807.75,
+      "inside": true,
+      "error": 0.037828370091483474
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "youtube",
+      "hiddenId": "cr-003-p1",
+      "actual": 170844,
+      "p25": 138171.5,
+      "p50": 153497,
+      "p75": 162775.5,
+      "inside": false,
+      "error": 0.11301198069017636
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "tiktok",
+      "hiddenId": "row-74",
+      "actual": 1173106,
+      "p25": 1251789,
+      "p50": 1381756,
+      "p75": 2359777,
+      "inside": false,
+      "error": -0.15100350568407156
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "youtube",
+      "hiddenId": "cr-005-p1",
+      "actual": 271925,
+      "p25": 79743,
+      "p50": 85509,
+      "p75": 134784,
+      "inside": false,
+      "error": 2.180074612029143
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-006-p1",
+      "actual": 950762,
+      "p25": 424106,
+      "p50": 578058,
+      "p75": 970804,
+      "inside": true,
+      "error": 0.644751910707922
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "youtube",
+      "hiddenId": "cr-007-p1",
+      "actual": 7536,
+      "p25": 4026,
+      "p50": 4831,
+      "p75": 5353.5,
+      "inside": false,
+      "error": 0.5599254812668185
+     },
+     {
+      "creatorId": "CR-008",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-008-p1",
+      "actual": 2290442,
+      "p25": 1878404.5,
+      "p50": 1918898,
+      "p75": 1972663,
+      "inside": false,
+      "error": 0.19362363189705759
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-009-p1",
+      "actual": 1055036,
+      "p25": 1178387.25,
+      "p50": 1335026.5,
+      "p75": 2668573,
+      "inside": false,
+      "error": -0.20972654849922454
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "tiktok",
+      "hiddenId": "cr-010-p1",
+      "actual": 38000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "youtube",
+      "hiddenId": "row-85",
+      "actual": 2400000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-012",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-012-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-014",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-014-p1",
+      "actual": 632600,
+      "p25": 581504,
+      "p50": 615073,
+      "p75": 654482,
+      "inside": true,
+      "error": 0.028495804563035607
+     },
+     {
+      "creatorId": "cr-015",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-015-p1",
+      "actual": 1238191,
+      "p25": 1681085.5,
+      "p50": 2193180,
+      "p75": 2332005.5,
+      "inside": false,
+      "error": -0.435435759946744
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": -0.1231208004610834
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 3,
+      "coverage": 0.3333333333333333,
+      "medianError": -0.20972654849922454
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.41918777130248985
+     },
+     {
+      "platform": "youtube",
+      "n": 5,
+      "coverage": 0.4,
+      "medianError": 0.14285714285714285
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 13,
+     "coverage": 0.46153846153846156,
+     "medianError": 0.07542017539082992
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-09",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-005",
+     "valueScore": 1.3311226888529968,
+     "usedCount": 8,
+     "p50Views": 129015.5,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-007",
+     "valueScore": 1.1957495012460801,
+     "usedCount": 7,
+     "p50Views": 1471955.0999999999,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-003",
+     "valueScore": 0.8922613680210343,
+     "usedCount": 10,
+     "p50Views": 79787.4,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-014",
+     "valueScore": 0.8089976222940056,
+     "usedCount": 10,
+     "p50Views": 29305.85,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-001",
+     "valueScore": 0.5396887483263129,
+     "usedCount": 7,
+     "p50Views": 451388.69999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-010",
+     "valueScore": 0.5339083832023295,
+     "usedCount": 10,
+     "p50Views": 30099.999999999996,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "CR-009",
+     "valueScore": 0.5230578522891459,
+     "usedCount": 10,
+     "p50Views": 430500,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-008",
+     "valueScore": 0.4217077807308654,
+     "usedCount": 11,
+     "p50Views": 3556.7,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-006",
+     "valueScore": 0.3029335886972212,
+     "usedCount": 10,
+     "p50Views": 3172.75,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-012",
+     "valueScore": 0.2715495360643995,
+     "usedCount": 4,
+     "p50Views": 21973.35,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-004",
+     "valueScore": 0.2615818736356385,
+     "usedCount": 6,
+     "p50Views": 25597.25,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-002",
+     "valueScore": 0.21485849584078484,
+     "usedCount": 8,
+     "p50Views": 3624.2499999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-013",
+     "valueScore": 0.15642359611280823,
+     "usedCount": 7,
+     "p50Views": 3449.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "CR-011",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-001-p1",
+      "actual": 565732,
+      "p25": 625620,
+      "p50": 646369.5,
+      "p75": 678864,
+      "inside": false,
+      "error": -0.12475449413996174
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-002-p1",
+      "actual": 4774,
+      "p25": 4893,
+      "p50": 5361,
+      "p75": 5502,
+      "inside": false,
+      "error": -0.10949449729528073
+     },
+     {
+      "creatorId": "CR-003",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-003-p1",
+      "actual": 72892,
+      "p25": 85074,
+      "p50": 137626,
+      "p75": 170837,
+      "inside": false,
+      "error": -0.47036170491040935
+     },
+     {
+      "creatorId": "CR-005",
+      "platform": "tiktok",
+      "hiddenId": "cr-005-p1",
+      "actual": 111778,
+      "p25": 89226.5,
+      "p50": 146253,
+      "p75": 194264.5,
+      "inside": true,
+      "error": -0.23572166041038475
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "instagram_reels",
+      "hiddenId": "row-55",
+      "actual": 9593,
+      "p25": 3480.25,
+      "p50": 4147.5,
+      "p75": 4899.5,
+      "inside": false,
+      "error": 1.312959614225437
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "youtube",
+      "hiddenId": "cr-007-p1",
+      "actual": 1810925,
+      "p25": 1941453,
+      "p50": 2107387.5,
+      "p75": 2194634.25,
+      "inside": false,
+      "error": -0.14067773487315455
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "instagram_reels",
+      "hiddenId": "row-18",
+      "actual": 10040,
+      "p25": 4325,
+      "p50": 5081,
+      "p75": 7577.5,
+      "inside": false,
+      "error": 0.97598897854753
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "youtube",
+      "hiddenId": "cr-009-p1",
+      "actual": 570000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-010-p1",
+      "actual": 48000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-011",
+      "platform": "instagram_reels",
+      "hiddenId": "row-61",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-013",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-013-p1",
+      "actual": 4928,
+      "p25": 4594,
+      "p50": 4806,
+      "p75": 4997,
+      "inside": true,
+      "error": 0.025384935497295046
+     },
+     {
+      "creatorId": "cr-014",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-014-p12",
+      "actual": 52071,
+      "p25": 38143,
+      "p50": 43325.5,
+      "p75": 67080.75,
+      "inside": true,
+      "error": 0.20185572007247463
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.23572166041038475
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 5,
+      "coverage": 0.4,
+      "medianError": 0.5889223493100023
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 4,
+      "coverage": 0.5,
+      "medianError": -0.04205478089899284
+     },
+     {
+      "platform": "youtube",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": -0.11795791505562489
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 12,
+     "coverage": 0.5,
+     "medianError": -0.09523809523809523
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-10",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "CR-005",
+     "valueScore": 1.0649046248901717,
+     "usedCount": 11,
+     "p50Views": 605738,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-008",
+     "valueScore": 1.0240742398602498,
+     "usedCount": 10,
+     "p50Views": 615000,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-009",
+     "valueScore": 0.9691338922350762,
+     "usedCount": 10,
+     "p50Views": 2150000,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-013",
+     "valueScore": 0.8103074617504842,
+     "usedCount": 8,
+     "p50Views": 1876383.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-012",
+     "valueScore": 0.7920036287681351,
+     "usedCount": 5,
+     "p50Views": 1429059,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-004",
+     "valueScore": 0.775239875058789,
+     "usedCount": 5,
+     "p50Views": 6417,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-001",
+     "valueScore": 0.6257247302791016,
+     "usedCount": 8,
+     "p50Views": 600580.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-003",
+     "valueScore": 0.5684847927594857,
+     "usedCount": 6,
+     "p50Views": 1783421.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "CR-007",
+     "valueScore": 0.4358345263390435,
+     "usedCount": 11,
+     "p50Views": 122516,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-006",
+     "valueScore": 0.3125543395555879,
+     "usedCount": 10,
+     "p50Views": 40540.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-011",
+     "valueScore": 0.28487856083754076,
+     "usedCount": 5,
+     "p50Views": 148651,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-002",
+     "valueScore": 0.2585647221435348,
+     "usedCount": 11,
+     "p50Views": 32030,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-010",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-001-p1",
+      "actual": 584926,
+      "p25": 519298.5,
+      "p50": 616235,
+      "p75": 662504,
+      "inside": true,
+      "error": -0.05080691619268623
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-002-p1",
+      "actual": 69508,
+      "p25": 28303,
+      "p50": 32030,
+      "p75": 63845.5,
+      "inside": false,
+      "error": 1.1700905401186388
+     },
+     {
+      "creatorId": "CR-005",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-005-p1",
+      "actual": 886406,
+      "p25": 372338.25,
+      "p50": 590373,
+      "p75": 846629.75,
+      "inside": false,
+      "error": 0.5014338392846557
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "tiktok",
+      "hiddenId": "cr-006-p1",
+      "actual": 39160,
+      "p25": 38967,
+      "p50": 41089,
+      "p75": 44132,
+      "inside": true,
+      "error": -0.046946871425442335
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "instagram_reels",
+      "hiddenId": "row-121",
+      "actual": 351054,
+      "p25": 88125,
+      "p50": 122516,
+      "p75": 245928.5,
+      "inside": false,
+      "error": 1.8653726860165203
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-008-p1",
+      "actual": 570000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "instagram_feed",
+      "hiddenId": "row-105",
+      "actual": 2400000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-010",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-010-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-013",
+      "platform": "tiktok",
+      "hiddenId": "cr-013-p2",
+      "actual": 1935116,
+      "p25": 1755920,
+      "p50": 1817651,
+      "p75": 4020795,
+      "inside": true,
+      "error": 0.06462461715697898
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 1,
+      "medianError": 0.008838872865768323
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 2,
+      "coverage": 0,
+      "medianError": 1.5177316130675795
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 5,
+      "coverage": 0.8,
+      "medianError": 0.046025113332228314
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 9,
+     "coverage": 0.6666666666666666,
+     "medianError": 0.10374088000706091
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-11",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-006",
+     "valueScore": 1.3162858947730165,
+     "usedCount": 12,
+     "p50Views": 2185122.8,
+     "lens1": [
+      "borderline",
+      "under"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-001",
+     "valueScore": 1.0796027587597137,
+     "usedCount": 11,
+     "p50Views": 168998.9,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-012",
+     "valueScore": 0.9135634673257608,
+     "usedCount": 12,
+     "p50Views": 42046.2,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-010",
+     "valueScore": 0.8280350104326464,
+     "usedCount": 10,
+     "p50Views": 348106.5,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-002",
+     "valueScore": 0.5957517391145613,
+     "usedCount": 9,
+     "p50Views": 36425.899999999994,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-011",
+     "valueScore": 0.5542194569453208,
+     "usedCount": 10,
+     "p50Views": 112875,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-005",
+     "valueScore": 0.5013576379622007,
+     "usedCount": 9,
+     "p50Views": 418640.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-003",
+     "valueScore": 0.4080367336004228,
+     "usedCount": 6,
+     "p50Views": 4096.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-007",
+     "valueScore": 0.38692561524022423,
+     "usedCount": 10,
+     "p50Views": 107625,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-008",
+     "valueScore": 0.35526359984859285,
+     "usedCount": 10,
+     "p50Views": 3762.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-004",
+     "valueScore": 0.2228172064327115,
+     "usedCount": 11,
+     "p50Views": 2868.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-009",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-001",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-001-p11",
+      "actual": 270641,
+      "p25": 124338.75,
+      "p50": 198741.5,
+      "p75": 304376.75,
+      "inside": true,
+      "error": 0.3617739626600383
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "cr-002-p11",
+      "actual": 100461,
+      "p25": 30665.75,
+      "p50": 48661,
+      "p75": 57366,
+      "inside": false,
+      "error": 1.0645075111485585
+     },
+     {
+      "creatorId": "CR-004",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-004-p1",
+      "actual": 7742,
+      "p25": 3417,
+      "p50": 4098,
+      "p75": 4798,
+      "inside": false,
+      "error": 0.8892142508540751
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "youtube",
+      "hiddenId": "cr-005-p1",
+      "actual": 609628,
+      "p25": 555042.75,
+      "p50": 590070.5,
+      "p75": 620180.75,
+      "inside": true,
+      "error": 0.03314434461644837
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-006-p1",
+      "actual": 3744605,
+      "p25": 1774999.25,
+      "p50": 3121604,
+      "p75": 4012639.75,
+      "inside": true,
+      "error": 0.1995772045397174
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-007-p1",
+      "actual": 142500,
+      "p25": 142500,
+      "p50": 157500,
+      "p75": 180000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "cr-008-p1",
+      "actual": 6000,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "youtube",
+      "hiddenId": "cr-009-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-010",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-010-p1",
+      "actual": 448351,
+      "p25": 309639,
+      "p50": 546239,
+      "p75": 808247,
+      "inside": true,
+      "error": -0.179203608676788
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "tiktok",
+      "hiddenId": "row-3",
+      "actual": 180000,
+      "p25": 142500,
+      "p50": 157500,
+      "p75": 180000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "tiktok",
+      "hiddenId": "cr-012-p1",
+      "actual": 30606,
+      "p25": 29700,
+      "p50": 60066,
+      "p75": 115122,
+      "inside": true,
+      "error": -0.4904604934571971
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 1,
+      "medianError": 0.14285714285714285
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.1995772045397174
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 2,
+      "coverage": 1,
+      "medianError": 0.09128517699162517
+     },
+     {
+      "platform": "youtube",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.5488259278825034
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 11,
+     "coverage": 0.8181818181818182,
+     "medianError": 0.14285714285714285
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-12",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-007",
+     "valueScore": 0.4382143473647301,
+     "usedCount": 8,
+     "p50Views": 52618.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-011",
+     "valueScore": 0.38620248643599975,
+     "usedCount": 10,
+     "p50Views": 645000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-006",
+     "valueScore": 0.2529530671800192,
+     "usedCount": 7,
+     "p50Views": 1409410,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "CR-004",
+     "valueScore": 0.24049946714972478,
+     "usedCount": 10,
+     "p50Views": 31448,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-010",
+     "valueScore": 0.23430208327335658,
+     "usedCount": 10,
+     "p50Views": 615000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-001",
+     "valueScore": 0.21881671722476617,
+     "usedCount": 6,
+     "p50Views": 593410.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-005",
+     "valueScore": 0.18586929447770192,
+     "usedCount": 8,
+     "p50Views": 101300,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "CR-015",
+     "valueScore": 0.18516302464994314,
+     "usedCount": 3,
+     "p50Views": 17123,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "CR-008",
+     "valueScore": 0.16713597222976584,
+     "usedCount": 8,
+     "p50Views": 39223.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "CR-002",
+     "valueScore": 0.15162881000377698,
+     "usedCount": 7,
+     "p50Views": 5078,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-003",
+     "valueScore": 0.10996111380745664,
+     "usedCount": 7,
+     "p50Views": 5200,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "cr-009",
+     "valueScore": 0.10211581126465542,
+     "usedCount": 12,
+     "p50Views": 4829,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-013",
+     "valueScore": 0.09802913327311769,
+     "usedCount": 6,
+     "p50Views": 4594.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-014",
+     "valueScore": 0.09281411328891633,
+     "usedCount": 6,
+     "p50Views": 4764,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 15,
+     "creatorId": "CR-012",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-002",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-002-p1",
+      "actual": 5460,
+      "p25": 4780.25,
+      "p50": 5076.5,
+      "p75": 5279,
+      "inside": false,
+      "error": 0.07554417413572344
+     },
+     {
+      "creatorId": "CR-003",
+      "platform": "instagram_reels",
+      "hiddenId": "row-7",
+      "actual": 5570,
+      "p25": 5105,
+      "p50": 5189,
+      "p75": 5200,
+      "inside": false,
+      "error": 0.07342455193678936
+     },
+     {
+      "creatorId": "CR-004",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-004-p12",
+      "actual": 96850,
+      "p25": 26989,
+      "p50": 31448,
+      "p75": 39594,
+      "inside": false,
+      "error": 2.0796871025184434
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-005-p1",
+      "actual": 307475,
+      "p25": 48672.5,
+      "p50": 75269.5,
+      "p75": 106318.5,
+      "inside": false,
+      "error": 3.084987943323657
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "tiktok",
+      "hiddenId": "cr-006-p1",
+      "actual": 460338,
+      "p25": 1178070.25,
+      "p50": 1555472,
+      "p75": 6593502.75,
+      "inside": false,
+      "error": -0.7040525319645741
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "youtube",
+      "hiddenId": "row-124",
+      "actual": 72303,
+      "p25": 44634,
+      "p50": 52021,
+      "p75": 59197,
+      "inside": false,
+      "error": 0.38988100959228006
+     },
+     {
+      "creatorId": "CR-008",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-008-p1",
+      "actual": 34479,
+      "p25": 37265.5,
+      "p50": 40757,
+      "p75": 44270,
+      "inside": false,
+      "error": -0.15403488971219667
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "youtube",
+      "hiddenId": "row-49",
+      "actual": 4063,
+      "p25": 3551.5,
+      "p50": 4829,
+      "p75": 7250.25,
+      "inside": true,
+      "error": -0.15862497411472354
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "instagram_feed",
+      "hiddenId": "row-25",
+      "actual": 570000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "tiktok",
+      "hiddenId": "cr-011-p1",
+      "actual": 720000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-012",
+      "platform": "tiktok",
+      "hiddenId": "cr-012-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": -0.28059769455371564
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 1,
+      "coverage": 0,
+      "medianError": 0.07342455193678936
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 5,
+      "coverage": 0.2,
+      "medianError": 0.07554417413572344
+     },
+     {
+      "platform": "youtube",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": 0.11562801773877829
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 11,
+     "coverage": 0.36363636363636365,
+     "medianError": 0.0744843630362564
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-13",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-006",
+     "valueScore": 0.4893893226600187,
+     "usedCount": 9,
+     "p50Views": 428345.39999999997,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-012",
+     "valueScore": 0.44769295874837234,
+     "usedCount": 5,
+     "p50Views": 7457,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-003",
+     "valueScore": 0.3731807146424791,
+     "usedCount": 11,
+     "p50Views": 30965.899999999998,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-009",
+     "valueScore": 0.3038180298337603,
+     "usedCount": 10,
+     "p50Views": 1435000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-007",
+     "valueScore": 0.2712036628351905,
+     "usedCount": 9,
+     "p50Views": 100288.29999999999,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-002",
+     "valueScore": 0.18174934665597464,
+     "usedCount": 8,
+     "p50Views": 27494.6,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "CR-008",
+     "valueScore": 0.14866110348397088,
+     "usedCount": 10,
+     "p50Views": 312710.3,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "CR-004",
+     "valueScore": 0.1458227086357214,
+     "usedCount": 6,
+     "p50Views": 5334.7,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-001",
+     "valueScore": 0.13829510397376377,
+     "usedCount": 7,
+     "p50Views": 30134.999999999996,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-005",
+     "valueScore": 0.13017109269012023,
+     "usedCount": 6,
+     "p50Views": 79500.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-013",
+     "valueScore": 0.11715981101882288,
+     "usedCount": 8,
+     "p50Views": 3412.85,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-010",
+     "valueScore": 0.10199878667844765,
+     "usedCount": 10,
+     "p50Views": 3762.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-011",
+     "valueScore": null,
+     "usedCount": 8,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-014",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "tiktok",
+      "hiddenId": "cr-001-p1",
+      "actual": 38468,
+      "p25": 42339,
+      "p50": 43643,
+      "p75": 45077.5,
+      "inside": false,
+      "error": -0.1185757166097656
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "cr-002-p1",
+      "actual": 45062,
+      "p25": 36397.5,
+      "p50": 37791,
+      "p75": 43047.5,
+      "inside": false,
+      "error": 0.19240030695139054
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "tiktok",
+      "hiddenId": "cr-003-p10",
+      "actual": 39421,
+      "p25": 25036.25,
+      "p50": 49334.5,
+      "p75": 69717.25,
+      "inside": true,
+      "error": -0.20094457225673718
+     },
+     {
+      "creatorId": "cr-006",
+      "platform": "youtube",
+      "hiddenId": "cr-006-p1",
+      "actual": 611922,
+      "p25": 443039.5,
+      "p50": 609003.5,
+      "p75": 762500.25,
+      "inside": true,
+      "error": 0.004792254888518703
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "instagram_reels",
+      "hiddenId": "row-106",
+      "actual": 165488,
+      "p25": 135112.25,
+      "p50": 142096.5,
+      "p75": 149965,
+      "inside": false,
+      "error": 0.16461700323371792
+     },
+     {
+      "creatorId": "CR-008",
+      "platform": "youtube",
+      "hiddenId": "cr-008-p1",
+      "actual": 190746,
+      "p25": 412066.5,
+      "p50": 539470.5,
+      "p75": 671043.75,
+      "inside": false,
+      "error": -0.646419961795872
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "instagram_feed",
+      "hiddenId": "row-86",
+      "actual": 1900000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "tiktok",
+      "hiddenId": "cr-010-p1",
+      "actual": 6000,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-011-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-013",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-013-p1",
+      "actual": 4920,
+      "p25": 4721,
+      "p50": 4831,
+      "p75": 5171.5,
+      "inside": true,
+      "error": 0.018422686814324157
+     },
+     {
+      "creatorId": "cr-014",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-014-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": -0.1185757166097656
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": 0.16461700323371792
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 2,
+      "coverage": 1,
+      "medianError": -0.03840770421188554
+     },
+     {
+      "platform": "youtube",
+      "n": 3,
+      "coverage": 0.3333333333333333,
+      "medianError": 0.004792254888518703
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 11,
+     "coverage": 0.6363636363636364,
+     "medianError": 0.004792254888518703
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-14",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-009",
+     "valueScore": 0.5117864353521687,
+     "usedCount": 10,
+     "p50Views": 43000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-008",
+     "valueScore": 0.4366048863062933,
+     "usedCount": 10,
+     "p50Views": 2050000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-003",
+     "valueScore": 0.42326312686165335,
+     "usedCount": 9,
+     "p50Views": 2048252,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-004",
+     "valueScore": 0.40770869927860465,
+     "usedCount": 8,
+     "p50Views": 727890,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-001",
+     "valueScore": 0.4048924066239293,
+     "usedCount": 8,
+     "p50Views": 1972483.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-006",
+     "valueScore": 0.27354352405112803,
+     "usedCount": 7,
+     "p50Views": 42438,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-011",
+     "valueScore": 0.15890497825995134,
+     "usedCount": 3,
+     "p50Views": 186617,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-012",
+     "valueScore": 0.15820546325483806,
+     "usedCount": 3,
+     "p50Views": 1234919,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-005",
+     "valueScore": 0.11732342043401098,
+     "usedCount": 6,
+     "p50Views": 132554,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-002",
+     "valueScore": 0.08414377594820759,
+     "usedCount": 8,
+     "p50Views": 4088,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "CR-007",
+     "valueScore": 0.05298462992665526,
+     "usedCount": 11,
+     "p50Views": 2886,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-010",
+     "valueScore": null,
+     "usedCount": 12,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-013",
+     "valueScore": null,
+     "usedCount": 8,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-001-p1",
+      "actual": 1966330,
+      "p25": 1783700,
+      "p50": 1978637,
+      "p75": 2020381.5,
+      "inside": true,
+      "error": -0.006219938270637818
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-002-p1",
+      "actual": 7851,
+      "p25": 3343,
+      "p50": 4024,
+      "p75": 4718.5,
+      "inside": false,
+      "error": 0.9510437375745527
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_reels",
+      "hiddenId": "row-81",
+      "actual": 970460,
+      "p25": 1793655.5,
+      "p50": 2514459,
+      "p75": 3596244.25,
+      "inside": false,
+      "error": -0.6140481908832078
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "instagram_reels",
+      "hiddenId": "row-72",
+      "actual": 992481,
+      "p25": 424462.5,
+      "p50": 576006,
+      "p75": 915662,
+      "inside": false,
+      "error": 0.7230393433401735
+     },
+     {
+      "creatorId": "CR-006",
+      "platform": "tiktok",
+      "hiddenId": "cr-006-p1",
+      "actual": 44267,
+      "p25": 41984,
+      "p50": 42211,
+      "p75": 42898.5,
+      "inside": false,
+      "error": 0.04870768283148942
+     },
+     {
+      "creatorId": "CR-007",
+      "platform": "youtube",
+      "hiddenId": "cr-007-p1",
+      "actual": 2886,
+      "p25": 1958,
+      "p50": 3306,
+      "p75": 4778,
+      "inside": true,
+      "error": -0.12704174228675136
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "youtube",
+      "hiddenId": "row-30",
+      "actual": 1900000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "youtube",
+      "hiddenId": "cr-009-p1",
+      "actual": 48000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "tiktok",
+      "hiddenId": "cr-010-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-013",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-013-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": 0.04870768283148942
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 4,
+      "coverage": 0.25,
+      "medianError": 0.35840970253476784
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 1,
+      "coverage": 1,
+      "medianError": null
+     },
+     {
+      "platform": "youtube",
+      "n": 3,
+      "coverage": 1,
+      "medianError": -0.09523809523809523
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 10,
+     "coverage": 0.6,
+     "medianError": 0.0212438722804258
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-15",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-005",
+     "valueScore": 3.044961780108157,
+     "usedCount": 7,
+     "p50Views": 1415474.9,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-003",
+     "valueScore": 1.5636352118347634,
+     "usedCount": 5,
+     "p50Views": 358884,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-008",
+     "valueScore": 1.0959402870918853,
+     "usedCount": 10,
+     "p50Views": 451500,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-002",
+     "valueScore": 1.0445343653541461,
+     "usedCount": 6,
+     "p50Views": 317694.3,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-011",
+     "valueScore": 1.0145404288162645,
+     "usedCount": 12,
+     "p50Views": 4398.099999999999,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-012",
+     "valueScore": 0.8882859241229142,
+     "usedCount": 10,
+     "p50Views": 28699.999999999996,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-007",
+     "valueScore": 0.8336177383650483,
+     "usedCount": 10,
+     "p50Views": 430500,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "CR-006",
+     "valueScore": 0.5589692996641514,
+     "usedCount": 11,
+     "p50Views": 134787.1,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "CR-010",
+     "valueScore": 0.4576385799137461,
+     "usedCount": 3,
+     "p50Views": 338632,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-004",
+     "valueScore": 0.3717720016921,
+     "usedCount": 7,
+     "p50Views": 111881,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-001",
+     "valueScore": 0.3635477214273251,
+     "usedCount": 10,
+     "p50Views": 21219.449999999997,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-009",
+     "valueScore": null,
+     "usedCount": 12,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "youtube",
+      "hiddenId": "cr-001-p10",
+      "actual": 21567,
+      "p25": 27507,
+      "p50": 30596,
+      "p75": 46434,
+      "inside": false,
+      "error": -0.2951039351549222
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "youtube",
+      "hiddenId": "cr-004-p1",
+      "actual": 233794,
+      "p25": 65943,
+      "p50": 120762,
+      "p75": 159830,
+      "inside": false,
+      "error": 0.9359897981153011
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "youtube",
+      "hiddenId": "cr-005-p1",
+      "actual": 1942120,
+      "p25": 1938415.25,
+      "p50": 2025767,
+      "p75": 2049748.25,
+      "inside": true,
+      "error": -0.04129152069314981
+     },
+     {
+      "creatorId": "CR-006",
+      "platform": "youtube",
+      "hiddenId": "cr-006-p1",
+      "actual": 109581,
+      "p25": 135230,
+      "p50": 192553,
+      "p75": 236838.5,
+      "inside": false,
+      "error": -0.43090473791631395
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "tiktok",
+      "hiddenId": "cr-007-p1",
+      "actual": 570000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-008",
+      "platform": "youtube",
+      "hiddenId": "cr-008-p1",
+      "actual": 720000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-009-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "youtube",
+      "hiddenId": "cr-011-p2",
+      "actual": 6157,
+      "p25": 4812,
+      "p50": 6409,
+      "p75": 8723.5,
+      "inside": true,
+      "error": -0.03931970666250585
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-012-p1",
+      "actual": 38000,
+      "p25": 38000,
+      "p50": 42000,
+      "p75": 48000,
+      "inside": true,
+      "error": -0.09523809523809523
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.09523809523809523
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.09523809523809523
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 1,
+      "coverage": 1,
+      "medianError": null
+     },
+     {
+      "platform": "youtube",
+      "n": 6,
+      "coverage": 0.5,
+      "medianError": -0.040305613677827826
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 9,
+     "coverage": 0.6666666666666666,
+     "medianError": -0.06826480796562252
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-16",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-015",
+     "valueScore": 0.3321484780403099,
+     "usedCount": 9,
+     "p50Views": 1986006,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "CR-002",
+     "valueScore": 0.29388586983476195,
+     "usedCount": 7,
+     "p50Views": 656060,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-007",
+     "valueScore": 0.27649368534099356,
+     "usedCount": 9,
+     "p50Views": 782860,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "CR-011",
+     "valueScore": 0.23168018606077223,
+     "usedCount": 10,
+     "p50Views": 645000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "cr-010",
+     "valueScore": 0.21642014345393348,
+     "usedCount": 10,
+     "p50Views": 2050000,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "cr-003",
+     "valueScore": 0.21377033195918005,
+     "usedCount": 7,
+     "p50Views": 38262,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-004",
+     "valueScore": 0.18514097146088848,
+     "usedCount": 9,
+     "p50Views": 583496,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "CR-009",
+     "valueScore": 0.165473023102139,
+     "usedCount": 12,
+     "p50Views": 4003,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-008",
+     "valueScore": 0.16082523198199908,
+     "usedCount": 7,
+     "p50Views": 5419,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-013",
+     "valueScore": 0.15489188410230034,
+     "usedCount": 3,
+     "p50Views": 411058,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-006",
+     "valueScore": 0.12062602102108363,
+     "usedCount": 4,
+     "p50Views": 48756.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-001",
+     "valueScore": 0.10558082360927872,
+     "usedCount": 6,
+     "p50Views": 5275.5,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-005",
+     "valueScore": 0.09270205295185242,
+     "usedCount": 7,
+     "p50Views": 4058,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-012",
+     "valueScore": null,
+     "usedCount": 8,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 15,
+     "creatorId": "cr-014",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-002",
+      "platform": "instagram_reels",
+      "hiddenId": "row-77",
+      "actual": 659091,
+      "p25": 571234.5,
+      "p50": 619394.5,
+      "p75": 657416.75,
+      "inside": false,
+      "error": 0.06408920324607338
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_feed",
+      "hiddenId": "row-118",
+      "actual": 42112,
+      "p25": 37081,
+      "p50": 38042,
+      "p75": 38671.5,
+      "inside": false,
+      "error": 0.1069870143525577
+     },
+     {
+      "creatorId": "cr-004",
+      "platform": "tiktok",
+      "hiddenId": "cr-004-p1",
+      "actual": 948467,
+      "p25": 269812,
+      "p50": 557951,
+      "p75": 605532,
+      "inside": false,
+      "error": 0.6999109240775624
+     },
+     {
+      "creatorId": "cr-005",
+      "platform": "instagram_reels",
+      "hiddenId": "row-100",
+      "actual": 2050,
+      "p25": 3704.75,
+      "p50": 4422.5,
+      "p75": 4846.25,
+      "inside": false,
+      "error": -0.5364612775579424
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-007-p1",
+      "actual": 321027,
+      "p25": 516071.5,
+      "p50": 789124.5,
+      "p75": 845895.5,
+      "inside": false,
+      "error": -0.5931858661085798
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-008-p1",
+      "actual": 4824,
+      "p25": 4851.25,
+      "p50": 5441.5,
+      "p75": 5524,
+      "inside": false,
+      "error": -0.11347973904254342
+     },
+     {
+      "creatorId": "CR-009",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-009-p1",
+      "actual": 4316,
+      "p25": 3153,
+      "p50": 3690,
+      "p75": 5149.5,
+      "inside": true,
+      "error": 0.16964769647696476
+     },
+     {
+      "creatorId": "cr-010",
+      "platform": "instagram_reels",
+      "hiddenId": "row-128",
+      "actual": 1900000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-011",
+      "platform": "youtube",
+      "hiddenId": "cr-011-p1",
+      "actual": 720000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-012",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-012-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-014",
+      "platform": "instagram_feed",
+      "hiddenId": "row-38",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-015",
+      "platform": "youtube",
+      "hiddenId": "row-4",
+      "actual": 964611,
+      "p25": 1956415.5,
+      "p50": 2036643,
+      "p75": 2593487,
+      "inside": false,
+      "error": -0.5263720740453777
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 1,
+      "coverage": 0,
+      "medianError": 0.6999109240775624
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 5,
+      "coverage": 0.2,
+      "medianError": -0.11347973904254342
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 4,
+      "coverage": 0.75,
+      "medianError": 0.13831735541476123
+     },
+     {
+      "platform": "youtube",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": -0.19175746559411744
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 12,
+     "coverage": 0.4166666666666667,
+     "medianError": -0.015574445996010933
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-17",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-009",
+     "valueScore": 1.831588704028242,
+     "usedCount": 10,
+     "p50Views": 430500,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-005",
+     "valueScore": 1.576243617094801,
+     "usedCount": 4,
+     "p50Views": 1934995,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-001",
+     "valueScore": 1.0983383054868427,
+     "usedCount": 7,
+     "p50Views": 432926.19999999995,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 4,
+     "creatorId": "cr-007",
+     "valueScore": 0.8738922685179592,
+     "usedCount": 7,
+     "p50Views": 100761.5,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 5,
+     "creatorId": "CR-010",
+     "valueScore": 0.7702947322819264,
+     "usedCount": 10,
+     "p50Views": 3762.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 6,
+     "creatorId": "CR-002",
+     "valueScore": 0.6517691285677986,
+     "usedCount": 7,
+     "p50Views": 1436987.2999999998,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 7,
+     "creatorId": "cr-008",
+     "valueScore": 0.5601384155205867,
+     "usedCount": 12,
+     "p50Views": 348440.39999999997,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 8,
+     "creatorId": "cr-014",
+     "valueScore": 0.5186480589450844,
+     "usedCount": 3,
+     "p50Views": 5776,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 9,
+     "creatorId": "cr-003",
+     "valueScore": 0.501215721408319,
+     "usedCount": 9,
+     "p50Views": 1888.6,
+     "lens1": [
+      "borderline",
+      "over"
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 10,
+     "creatorId": "cr-006",
+     "valueScore": 0.37253101046789927,
+     "usedCount": 6,
+     "p50Views": 2672.25,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 11,
+     "creatorId": "cr-004",
+     "valueScore": 0.34004562988363707,
+     "usedCount": 6,
+     "p50Views": 27125.699999999997,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 12,
+     "creatorId": "CR-013",
+     "valueScore": 0.32768955563494345,
+     "usedCount": 8,
+     "p50Views": 107715.65,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 13,
+     "creatorId": "cr-012",
+     "valueScore": 0.29271255201770335,
+     "usedCount": 3,
+     "p50Views": 5286,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 14,
+     "creatorId": "cr-011",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "youtube",
+      "hiddenId": "cr-001-p1",
+      "actual": 676578,
+      "p25": 600502,
+      "p50": 618371.5,
+      "p75": 655345.75,
+      "inside": false,
+      "error": 0.09412869124789872
+     },
+     {
+      "creatorId": "CR-002",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-002-p1",
+      "actual": 2030141,
+      "p25": 1938023,
+      "p50": 2052839,
+      "p75": 2144786,
+      "inside": true,
+      "error": -0.011056882687828904
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-003-p10",
+      "actual": 5659,
+      "p25": 2271.75,
+      "p50": 2528,
+      "p75": 3364.5,
+      "inside": false,
+      "error": 1.2385284810126582
+     },
+     {
+      "creatorId": "cr-007",
+      "platform": "youtube",
+      "hiddenId": "cr-007-p1",
+      "actual": 138535,
+      "p25": 136308.5,
+      "p50": 145528,
+      "p75": 157623.75,
+      "inside": true,
+      "error": -0.048052608432741464
+     },
+     {
+      "creatorId": "cr-008",
+      "platform": "tiktok",
+      "hiddenId": "row-48",
+      "actual": 292165,
+      "p25": 433539.5,
+      "p50": 610594.5,
+      "p75": 1358858.75,
+      "inside": false,
+      "error": -0.5215073178680778
+     },
+     {
+      "creatorId": "cr-009",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-009-p1",
+      "actual": 570000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "CR-010",
+      "platform": "tiktok",
+      "hiddenId": "cr-010-p1",
+      "actual": 6000,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": 0.14285714285714285
+     },
+     {
+      "creatorId": "cr-011",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-011-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "CR-013",
+      "platform": "tiktok",
+      "hiddenId": "cr-013-p1",
+      "actual": 151241,
+      "p25": 149549,
+      "p50": 155178,
+      "p75": 155948.5,
+      "inside": true,
+      "error": -0.025370864426658417
+     }
+    ],
+    "groups": [
+     {
+      "platform": "tiktok",
+      "n": 3,
+      "coverage": 0.6666666666666666,
+      "medianError": -0.025370864426658417
+     },
+     {
+      "platform": "instagram_reels",
+      "n": 2,
+      "coverage": 1,
+      "medianError": -0.011056882687828904
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": 0.5716451928872816
+     },
+     {
+      "platform": "youtube",
+      "n": 2,
+      "coverage": 0.5,
+      "medianError": 0.023038041407578633
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 9,
+     "coverage": 0.6666666666666666,
+     "medianError": -0.01821387355724366
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-18",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-003",
+     "valueScore": 1.8811387720959498,
+     "usedCount": 10,
+     "p50Views": 645000,
+     "lens1": [
+      "underpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-002",
+     "valueScore": 1.064357691250514,
+     "usedCount": 10,
+     "p50Views": 2050000,
+     "lens1": [
+      "fair",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "CR-001",
+     "valueScore": null,
+     "usedCount": 9,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "CR-001",
+      "platform": "youtube",
+      "hiddenId": "row-13",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "youtube",
+      "hiddenId": "cr-002-p1",
+      "actual": 1900000,
+      "p25": 1900000,
+      "p50": 2100000,
+      "p75": 2400000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_feed",
+      "hiddenId": "cr-003-p1",
+      "actual": 720000,
+      "p25": 570000,
+      "p50": 630000,
+      "p75": 720000,
+      "inside": true,
+      "error": 0.14285714285714285
+     }
+    ],
+    "groups": [
+     {
+      "platform": "instagram_feed",
+      "n": 1,
+      "coverage": 1,
+      "medianError": 0.14285714285714285
+     },
+     {
+      "platform": "youtube",
+      "n": 2,
+      "coverage": 1,
+      "medianError": -0.09523809523809523
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 3,
+     "coverage": 1,
+     "medianError": 0.023809523809523808
+    }
+   }
+  }
+ },
+ {
+  "name": "b-cal-19",
+  "result": {
+   "ok": true,
+   "ignoredPosts": 0,
+   "rows": [
+    {
+     "rank": 1,
+     "creatorId": "cr-002",
+     "valueScore": 0.5101394314870011,
+     "usedCount": 10,
+     "p50Views": 3587.4999999999995,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 2,
+     "creatorId": "cr-003",
+     "valueScore": 0.33444705487797977,
+     "usedCount": 10,
+     "p50Views": 112875,
+     "lens1": [
+      "overpriced",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    },
+    {
+     "rank": 3,
+     "creatorId": "cr-001",
+     "valueScore": null,
+     "usedCount": 11,
+     "p50Views": 0,
+     "lens1": [
+      "unrated",
+      null
+     ],
+     "lens2": "unrated",
+     "ownFlag": null,
+     "peerCount": 0
+    }
+   ],
+   "calibration": {
+    "rows": [
+     {
+      "creatorId": "cr-001",
+      "platform": "instagram_reels",
+      "hiddenId": "cr-001-p1",
+      "actual": 0,
+      "p25": 0,
+      "p50": 0,
+      "p75": 0,
+      "inside": true,
+      "error": null
+     },
+     {
+      "creatorId": "cr-002",
+      "platform": "instagram_feed",
+      "hiddenId": "row-19",
+      "actual": 4750,
+      "p25": 4750,
+      "p50": 5250,
+      "p75": 6000,
+      "inside": true,
+      "error": -0.09523809523809523
+     },
+     {
+      "creatorId": "cr-003",
+      "platform": "instagram_reels",
+      "hiddenId": "row-23",
+      "actual": 180000,
+      "p25": 142500,
+      "p50": 157500,
+      "p75": 180000,
+      "inside": true,
+      "error": 0.14285714285714285
+     }
+    ],
+    "groups": [
+     {
+      "platform": "instagram_reels",
+      "n": 2,
+      "coverage": 1,
+      "medianError": 0.14285714285714285
+     },
+     {
+      "platform": "instagram_feed",
+      "n": 1,
+      "coverage": 1,
+      "medianError": -0.09523809523809523
+     }
+    ],
+    "overall": {
+     "platform": "all",
+     "n": 3,
+     "coverage": 1,
+     "medianError": 0.023809523809523808
+    }
+   }
   }
  }
 ]

@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useSyncExternalStore, type ChangeEvent } from "react";
-import { bandFromTarget, message, runBatch, type BatchRow, type ValidationError, type VerdictResult } from "@/engine";
+import { bandFromTarget, message, runBatch, type BatchRow, type Calibration, type ValidationError, type VerdictResult } from "@/engine";
 import { demoShortlist, DEMO_TARGET_CPM } from "@/lib/demo";
 import { shortlistCsv } from "@/lib/exportCsv";
 import { formatCount, formatCpm, formatIdr, orDash, type Lang } from "@/lib/format";
-import { fieldLabel, messageText, type Strings } from "@/lib/i18n";
+import { fieldLabel, messageText, PLATFORM_LABEL, type Strings } from "@/lib/i18n";
 import { parseDealsCsv, parseNumber, parsePostsCsv, parseQuotesCsv } from "@/lib/parse";
 import { AlertIcon, DownloadIcon, LensMark, UploadIcon } from "./icons";
 import { usePrefs } from "./prefs";
@@ -19,8 +19,9 @@ function useToday(): string | null {
 }
 
 /** Kept by the parent, so switching to the single check and back keeps what was typed. */
-export type ShortlistState = { quotes: string; posts: string; deals: string; target: string; tolerance: string };
-export const EMPTY_SHORTLIST: ShortlistState = { quotes: "", posts: "", deals: "", target: "", tolerance: "15" };
+/** `demo` is true while the files are the untouched demo, so calibration can say it proves nothing about real accuracy. */
+export type ShortlistState = { quotes: string; posts: string; deals: string; target: string; tolerance: string; demo: boolean };
+export const EMPTY_SHORTLIST: ShortlistState = { quotes: "", posts: "", deals: "", target: "", tolerance: "15", demo: false };
 
 function CsvField({
   label,
@@ -89,7 +90,7 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
   function loadDemo() {
     if (!today) return;
     const d = demoShortlist(today);
-    onChange({ quotes: d.quotesCsv, posts: d.postsCsv, deals: d.dealsCsv, target: String(DEMO_TARGET_CPM), tolerance: "15" });
+    onChange({ quotes: d.quotesCsv, posts: d.postsCsv, deals: d.dealsCsv, target: String(DEMO_TARGET_CPM), tolerance: "15", demo: true });
   }
 
   const computed = useMemo(() => {
@@ -112,7 +113,7 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
 
     const r = runBatch({ quotes: quotes.quotes, posts: posts.posts, deals: deals?.deals ?? [], targetBand: band, asOf: today });
     if (!r.ok) return { state: "errors" as const, errors: r.errors };
-    return { state: "ok" as const, rows: r.rows, warnings: [...posts.warnings, ...r.warnings] };
+    return { state: "ok" as const, rows: r.rows, calibration: r.calibration, warnings: [...posts.warnings, ...r.warnings] };
   }, [files, target, tolerance, today]);
 
   function exportCsv(rows: BatchRow[]) {
@@ -145,7 +146,7 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
             t={t}
             label={t.pasteCsv}
             value={files.quotes}
-            onChange={(quotes) => set({ quotes })}
+            onChange={(quotes) => set({ quotes, demo: false })}
             template="/templates/quotes.csv"
             placeholder={"creator_id,platform,followers,deliverable,rate_idr\ncreator_a,tiktok,250000,video,9000000"}
             hint={t.quotesHint}
@@ -160,7 +161,7 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
             t={t}
             label={t.pasteCsv}
             value={files.posts}
-            onChange={(posts) => set({ posts })}
+            onChange={(posts) => set({ posts, demo: false })}
             template="/templates/posts.csv"
             placeholder={"creator_id,post_date,views,likes,comments,shares,is_pinned,is_sponsored\ncreator_a,2026-11-02,120000,5400,210,90,false,false"}
             hint={t.shortlistPostsHint}
@@ -206,7 +207,7 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
             t={t}
             label={t.pasteDeals}
             value={files.deals}
-            onChange={(deals) => set({ deals })}
+            onChange={(deals) => set({ deals, demo: false })}
             template="/templates/past-deals.csv"
             placeholder={"creator_id,platform,deliverable,rate_idr,period,brand,notes,followers"}
             hint={t.dealsHint}
@@ -311,8 +312,93 @@ export function Shortlist({ state, onChange }: { state: ShortlistState; onChange
               </table>
             </div>
           </section>
+          <CalibrationPanel c={computed.calibration} demo={state.demo} />
         </>
       )}
     </div>
+  );
+}
+
+const pct = (x: number, lang: Lang) => `${Math.round(x * 100).toLocaleString(lang === "id" ? "id-ID" : "en-US")}%`;
+const signedPct = (x: number | null, lang: Lang) =>
+  x === null ? "—" : `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(Math.round(x * 100)).toLocaleString(lang === "id" ? "id-ID" : "en-US")}%`;
+
+/** PRD §7.7: does the predicted P25–P75 catch each creator's newest post? */
+function CalibrationPanel({ c, demo }: { c: Calibration; demo: boolean }) {
+  const { t, lang } = usePrefs();
+  const groups = c.overall ? [...c.groups, c.overall] : [];
+  return (
+    <section className="card" aria-labelledby="calib-h" style={{ marginTop: 16 }}>
+      <h2 id="calib-h" className="section-title">
+        {t.calibTitle}
+      </h2>
+      <p className="note" style={{ margin: "-6px 0 12px" }}>
+        {t.calibIntro}
+      </p>
+      {demo && <p className="notice">{t.calibDemo}</p>}
+      {!c.overall ? (
+        <p className="empty">{t.calibNone}</p>
+      ) : (
+        <>
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="calib-h">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t.platform}</th>
+                  <th scope="col">{t.calibCreators}</th>
+                  <th scope="col">{t.calibCoverage}</th>
+                  <th scope="col">{t.calibMedianError}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {groups.map((g) => (
+                  <tr key={g.platform} className={g.platform === "all" ? "total" : undefined}>
+                    <th scope="row">{g.platform === "all" ? t.calibAll : PLATFORM_LABEL[lang][g.platform]}</th>
+                    <td>{g.n}</td>
+                    <td className="hl">
+                      {pct(g.coverage, lang)}
+                      {g.n < 5 && <small>{t.calibTooFew}</small>}
+                    </td>
+                    <td>{signedPct(g.medianError, lang)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">{t.calibRead}</p>
+          <details className="calib-rows">
+            <summary>{t.calibPerCreator(c.rows.length)}</summary>
+            <div className="table-wrap" tabIndex={0} role="region" aria-label={t.calibPerCreator(c.rows.length)}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{t.creator}</th>
+                    <th scope="col">{t.calibHidden}</th>
+                    <th scope="col">{t.views}</th>
+                    <th scope="col">{t.calibPredicted}</th>
+                    <th scope="col">{t.calibInside}</th>
+                    <th scope="col">{t.calibError}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.rows.map((r) => (
+                    <tr key={r.creatorId}>
+                      <th scope="row">{r.creatorId}</th>
+                      <td>{r.hiddenId}</td>
+                      <td>{formatCount(r.actual)}</td>
+                      <td>
+                        {formatCount(r.p25)} – {formatCount(r.p75)}
+                      </td>
+                      <td>{r.inside ? t.calibYes : t.calibNo}</td>
+                      <td>{signedPct(r.error, lang)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </>
+      )}
+    </section>
   );
 }

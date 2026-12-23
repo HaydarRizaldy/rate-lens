@@ -37,6 +37,7 @@ if (existsSync("tests/fixtures/batch-scenarios.json")) {
           ownFlag: row.lens2.ownHistory?.flag ?? null,
           peerCount: row.lens2.peerCount,
         })),
+        calibration: r.calibration,
       },
     };
   });

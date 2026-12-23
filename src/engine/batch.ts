@@ -1,5 +1,6 @@
 // Batch shortlist (PRD §7.6): one quote per creator, one posts file for everyone, optional deals.
 // Each creator gets the single check plus Lens 2; rows are ranked by value score.
+import { calibrateCreator, summariseCalibration, type Calibration } from "./calibration.ts";
 import { runCheck, type CheckResult } from "./check.ts";
 import { DEFAULT_LENS2, normaliseKey, runLens2, validateDeals, type Deal, type Lens2Result, type Lens2Settings } from "./lens2.ts";
 import { message, type Message } from "./messages.ts";
@@ -31,7 +32,7 @@ export type BatchRow = {
 
 export type BatchResult =
   | { ok: false; errors: ValidationError[] }
-  | { ok: true; rows: BatchRow[]; ignoredPosts: number; warnings: Message[] };
+  | { ok: true; rows: BatchRow[]; ignoredPosts: number; warnings: Message[]; calibration: Calibration };
 
 export function runBatch(input: BatchInput): BatchResult {
   const errors: ValidationError[] = [];
@@ -82,6 +83,11 @@ export function runBatch(input: BatchInput): BatchResult {
     return { rank: 0, creatorId, quote, check, lens2: lens2 as Lens2Result };
   });
 
+  // Calibration (PRD §7.7) in quote order, on the same posts and settings.
+  const calibration = summariseCalibration(
+    input.quotes.flatMap((q) => calibrateCreator(q.creatorId, q.platform, byCreator.get(normaliseKey(q.creatorId)) ?? [], input.asOf, settings) ?? []),
+  );
+
   rows.sort((a, b) => {
     const va = a.check.valueScore;
     const vb = b.check.valueScore;
@@ -93,5 +99,5 @@ export function runBatch(input: BatchInput): BatchResult {
   rows.forEach((r, i) => (r.rank = i + 1));
 
   const warnings: Message[] = ignoredPosts > 0 ? [message("warn_posts_ignored", { count: ignoredPosts })] : [];
-  return { ok: true, rows, ignoredPosts, warnings };
+  return { ok: true, rows, ignoredPosts, warnings, calibration };
 }

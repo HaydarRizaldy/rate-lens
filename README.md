@@ -4,7 +4,7 @@ Checks whether a KOL's quoted rate is fair for the views they're likely to get.
 
 Paste a quote and the creator's recent posts, and RateLens works out what you'd pay per view and per 1,000 views, then compares that with your own budget and, if you add them, your own past deals. Everything runs in your browser and nothing you paste is uploaded. The form is kept as a draft in your browser only, and "Copy link" puts a check in the link itself, after the `#`.
 
-Live at **https://ratelens-kol.vercel.app**. There are two screens. **Single check** judges one quote against your target CPM (Lens 1), your past deals (Lens 2) and an optional market range (Lens 3). **Shortlist** ranks many creators at once and exports the table as CSV. Ten synthetic demo creators, with synthetic deal history, show how it works. The calibration panel comes next; `PRD.md` has the plan.
+Live at **https://ratelens-kol.vercel.app**. There are two screens. **Single check** judges one quote against your target CPM (Lens 1), your past deals (Lens 2) and an optional market range (Lens 3). **Shortlist** ranks many creators at once and exports the table as CSV. The shortlist also runs a **calibration check**: for each creator it hides the newest post, predicts it from the rest and reports how often the real views land in the predicted range. Ten synthetic demo creators, with synthetic deal history, show how it works. [How it works](https://ratelens-kol.vercel.app/methodology) explains every rule in plain language; `PRD.md` has the plan.
 
 ## How it judges a quote
 

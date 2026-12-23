@@ -1331,6 +1331,85 @@ legend .sum-note {
   color: var(--muted);
 }
 
+/* Methodology page */
+.method {
+  max-width: 860px;
+}
+
+.method h1 {
+  margin: 8px 0 12px;
+}
+
+.method .lead {
+  font-size: 16px;
+  max-width: 70ch;
+  margin-bottom: 20px;
+}
+
+.method section {
+  margin-bottom: 16px;
+}
+
+.method section p,
+.method section li {
+  max-width: 72ch;
+  line-height: 1.55;
+}
+
+.method h2 {
+  margin: 0 0 10px;
+}
+
+.method h3 {
+  font-size: 15px;
+  margin: 18px 0 6px;
+}
+
+.method .toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.method th[scope="row"] {
+  text-align: left;
+}
+
+.method td {
+  text-align: left;
+}
+
+/* Calibration panel */
+tr.total > * {
+  font-weight: 700;
+  background: var(--surface-2);
+}
+
+td small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.calib-rows {
+  margin-top: 12px;
+}
+
+.calib-rows > summary {
+  justify-content: flex-start;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.calib-rows > summary::after {
+  margin-left: 4px;
+  width: 20px;
+  height: 20px;
+}
+
 /* Past deals (Lens 2) section */
 .deals-grid {
   display: grid;

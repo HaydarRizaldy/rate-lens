@@ -1,6 +1,6 @@
 # RateLens — PRD
 
-- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) built and in review (gate: owner reviews the preview); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) merged and live; Phase 4 (calibration, methodology page) in progress; calibration rules made precise (§7.7); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
 - **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)
@@ -130,7 +130,7 @@ Evaluated in this order:
 - Tone and language: English and Bahasa Indonesia templates.
 
 ### 7.6 Batch shortlist
-- **Inputs:** a **quotes CSV** (one row per creator: `creator_id`, `platform`, `followers`, `deliverable`, `rate_idr`), a **posts CSV** for all creators (`creator_id` required on every row), optional past deals (§7.3), and one target CPM with tolerance (Lens 1). Batch uses the default settings (§7.2).
+- **Inputs:** a **quotes CSV** (one row per creator: `creator_id`, `platform`, `followers`, `deliverable`, `rate_idr`), a **posts CSV** for all creators (`creator_id` required on every row), optional past deals (§7.3), and one target CPM with tolerance (Lens 1). The shortlist screen uses the default settings (§7.2); the engine accepts other settings and applies them to every row and to calibration.
 - **Validation:** quote rows follow the single-check quote rules, with row numbers. A `creator_id` that appears twice in the quotes (after normalising) is an error. Posts are matched to quotes by normalised `creator_id`; posts for creators with no quote are ignored, and the UI says how many. A creator with a quote but no posts is still listed, with no reach.
 - **Per creator:** the single-check engine (§7.2–7.5) runs on that creator's posts, and Lens 2 runs with the quote's `creator_id`. Posts without a `post_id` are named `row-<n>` by their row in the whole posts file.
 - **Value score** = `band_mid_cpm ÷ P50 CPM` (> 1 = better value than the target mid; same band choice as the fair rate; empty if no band or no reach).
@@ -138,12 +138,20 @@ Evaluated in this order:
 - **Ranked table:** rank, creator, verdicts per lens (Lens 2 with its own-history flag), data quality, P50 views, P50 CPM, suggested rate, value score. **Export CSV** with the same columns plus platform, deliverable, followers, tier, quoted rate and the fair-rate range; money rounded to IDR 1,000, CPM to IDR 100, views to whole numbers, value score to 2 decimals; empty cells for missing values.
 
 ### 7.7 Calibration panel (C6)
-- For every creator with ≥ 7 clean pool posts: hide the newest post, predict P25–P75 from the rest with the same engine (so ≥ 6 remain), check whether the hidden post's views land inside; error % = (actual − P50) ÷ P50.
-- Report coverage (share inside P25–P75; a well-calibrated range lands near 50%) and the median error %, per platform.
-- Runs in the browser on the user's own data; on the synthetic demo it is labelled as a code check, not proof of real-world accuracy.
+Rules made precise for Phase 4 (2026-12-23). It runs on the shortlist's data (quotes give each creator's platform; posts are grouped as in §7.6), with the shortlist's settings.
+- **Eligible creators:** run the reach engine (§7.2) on the creator's posts. A creator is eligible when the engine used **≥ 7 posts** (after cleaning, pool choice, the newest-12 trim and the outlier rule).
+- **Hidden post:** among the posts the engine used, the newest by `post_date`; on a date tie, the one that comes first in the posts file.
+- **Prediction:** run the same engine on the creator's posts **without the hidden post** (same as-of date and settings). The range is that run's P25 / P50 / P75 views, before the branded factor (calibration checks the views estimate, not the factor).
+- **Inside:** `P25 ≤ hidden views ≤ P75`, both ends included. **Error** = `(hidden views − P50) ÷ P50`; empty when P50 = 0.
+- **Report**, per platform and overall: eligible creators `n`, **coverage** = share inside, and **median error** (linear interpolation, over creators with an error). A well-calibrated P25–P75 range catches about half the hidden posts; much less means the range is too narrow (or biased), much more means it's too wide. Platforms with no eligible creator are not listed; with fewer than 5 eligible creators the UI says the sample is too small to read.
+- Runs in the browser on the user's own data. On the synthetic demo it is labelled a code check, not proof of real-world accuracy.
+- Clarified by the independent cross-check (2026-12-23): only the hidden row is removed for the prediction, so if the file has an exact duplicate of it, that duplicate is used in the prediction (§7.2 normally drops duplicates); creators with too few used posts are left out of every count.
 
 ### 7.8 Edge cases
 Empty file; all posts pinned or immature; zero views; P25 = 0; duplicate rows; non-IDR values; follower count missing; deals with no matching deliverable; one-creator batch; quick-mode low > high.
+
+### 7.9 Methodology page
+A separate page (`/methodology`), linked from the main screen, that explains in plain language: how reach is estimated, the three lenses and their verdict rules, data quality, the fair rate and counteroffer, the shortlist and calibration, every default (marking assumptions), and the limitations (§13, including C10). English only; the numbers and rules match `docs/FORMULAS.md`.
 
 ## 8. Benchmarks and tiers
 
@@ -200,7 +208,7 @@ Benchmark research no longer blocks the engine (C1 + C11).
 
 - Prices bundles, usage rights, exclusivity and whitelisting as if they were a single deliverable (C10).
 - Reach is estimated from public-style metrics only; no audience geography or quality signals in v1.
-- Lens 2 is only as good as the user's records; tier peers need ≥ 5 deals.
+- Lens 2 is only as good as the user's records; it needs ≥ 5 distinct same-tier peer creators.
 - Default factors and tolerances are assumptions, labelled in the UI, until a cited source or calibration supports them.
 
 ## 14. Build decisions (2026-12-18)
