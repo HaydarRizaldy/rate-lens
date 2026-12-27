@@ -1,6 +1,6 @@
 # RateLens — PRD
 
-- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) merged and live; Phase 4 (calibration, methodology page) merged and live; Phase 5 (hardening, sponsored-post warning, weak-case pricing) in review; calibration rules made precise (§7.7); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
+- **Status:** v0.6 (2026-12-19). Phases 1–2 merged and live; Phase 3 (Lens 2, batch, export) merged and live; Phase 4 (calibration, methodology page) merged and live; Phase 5 (hardening, sponsored-post warning, weak-case pricing) merged and live; Phase 7 (launch) in progress; calibration rules made precise (§7.7); Lens 2 and batch rules made precise (§7.3, §7.6). Scope decisions C1–C11 applied (§12); engine rules made precise for Phase 1 (§7.2–7.6, §14); phase plan in §11.
 - **Name:** RateLens, a KOL quote fairness checker. Earlier working names: "Rate Card Checker", then "Quote Fairness Checker" (both 2026-12-18). The name reflects the three-lens design; the method and code are the owner's own
 - **Owner:** Haydar Rizaldy
 - **Type:** Personal portfolio project (standalone app, linked from the portfolio)
@@ -36,7 +36,7 @@ Output a verdict per lens (Underpriced / Fair / Borderline / Overpriced / Unrate
 
 ## 5. Constraints
 
-- **Zero cost:** GitHub (public repo), GitHub Actions, Vercel Hobby (personal account `haydarrizaldy`, `vercel-hr`), `*.vercel.app` domain, MIT-licensed libraries only.
+- **Zero cost:** GitHub (public repo), GitHub Actions, Vercel Hobby `*.vercel.app` domain, MIT-licensed libraries only.
 - **Safety:** all computation in the browser; pasted data never leaves the device.
 - **Honesty:** estimates labelled as estimates; verdicts shown as ranges with a confidence level; any default factor or benchmark is cited or ships switched off. No invented numbers.
 - **Confidentiality:** do not name the employer; no internal data, field names, IDs or screenshots.
@@ -187,7 +187,7 @@ Durations are estimates in focused days. Each phase ships on its own branch and 
 | 4 | Calibration panel + methodology page | ~2 d | Local preview review |
 | 5 | Hardening — Lighthouse, Playwright e2e, 5k-row CSV, CSP, README, MIT licence | ~2 d | Owner review |
 | 6 | Lens 3 research — cited public IDR bands (optional, any time after Phase 1) | ~2 d | Owner approves bands |
-| 7 | Launch — GitHub repo public, Vercel (`vercel-hr`), portfolio case study | ~1 d | Owner says "commit n push" |
+| 7 | Launch — GitHub repo public, Vercel, portfolio case study | ~1 d | Owner says "commit n push" |
 
 Benchmark research no longer blocks the engine (C1 + C11).
 
@@ -216,9 +216,8 @@ Benchmark research no longer blocks the engine (C1 + C11).
 
 ## 14. Build decisions (2026-12-18)
 
-- **Release:** stays local/private until Phase 5 is done; first public version is complete (no early v0.1).
+- **Release:** the repo goes public once Phase 5 is done.
 - **Percentiles:** linear interpolation (`PERCENTILE.INC`), so results can be checked in a spreadsheet.
 - **Language:** English UI; counteroffer templates in English and Bahasa Indonesia.
 - **Messages:** every engine, parser and form message carries a `code` plus values; the UI translates by code, and a code without an Indonesian text fails the type check (2026-12-22).
 - **Form state, draft and share link (2026-12-22):** the single-check form is one state object with one reducer. It is saved as a draft in the visitor's browser (localStorage) and survives a reload; "Clear form" resets it. "Copy link" puts the deflate-compressed form in the URL after `#`, which browsers never send to a server, with the as-of date pinned so the recipient sees the same result. The link holds the entered numbers, and the UI says so.
-- **Remote:** no GitHub repo or Vercel project is created until the owner asks; commits carry the owner's identity only.
