@@ -1338,6 +1338,32 @@ legend .sum-note {
 /* Methodology page */
 .method {
   max-width: 860px;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.method) {
+    scroll-behavior: smooth;
+  }
+}
+
+.method section {
+  scroll-margin-top: 16px;
+}
+
+/* A rail that starts below the first screen, so the sticky button only shows after scrolling. */
+.to-top {
+  position: absolute;
+  top: 120svh;
+  right: 16px;
+  bottom: 16px;
+  pointer-events: none;
+}
+
+.to-top .btn {
+  position: sticky;
+  top: calc(100svh - 60px);
+  pointer-events: auto;
 }
 
 .method h1 {

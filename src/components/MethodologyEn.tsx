@@ -206,6 +206,12 @@ export function MethodologyEn() {
           <li>Estimates are ranges, not guarantees. All demo data is synthetic.</li>
         </ul>
       </section>
+
+      <div className="to-top">
+        <a className="btn primary" href="#top">
+          ↑ To top
+        </a>
+      </div>
     </main>
   );
 }
