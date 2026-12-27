@@ -154,7 +154,7 @@ Rules made precise for Phase 4 (2026-12-23). It runs on the shortlist's data (qu
 Empty file; all posts pinned or immature; zero views; P25 = 0; duplicate rows; non-IDR values; follower count missing; deals with no matching deliverable; one-creator batch; quick-mode low > high.
 
 ### 7.9 Methodology page
-A separate page (`/methodology`), linked from the main screen, that explains in plain language: how reach is estimated, the three lenses and their verdict rules, data quality, the fair rate and counteroffer, the shortlist and calibration, every default (marking assumptions), and the limitations (§13, including C10). English only; the numbers and rules match `docs/FORMULAS.md`.
+A separate page (`/methodology`), linked from the main screen, that explains in plain language: how reach is estimated, the three lenses and their verdict rules, data quality, the fair rate and counteroffer, the shortlist and calibration, every default (marking assumptions), and the limitations (§13, including C10). In English and Bahasa Indonesia, following the interface language (changed 2026-12-27); the numbers and rules in both match `docs/FORMULAS.md`.
 
 ## 8. Benchmarks and tiers
 
