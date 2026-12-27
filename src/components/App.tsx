@@ -72,6 +72,11 @@ export function App() {
       {view === "shortlist" && <Shortlist state={shortlist} onChange={setShortlist} />}
       <footer className="footer">
         {t.footer} <a href="/methodology">{t.howItWorks}</a>
+        <p className="made-by">
+          {t.madeBy} Haydar Rizaldy · <a href="https://haydarrizaldy.vercel.app">{t.portfolio}</a> ·{" "}
+          <a href="https://github.com/HaydarRizaldy/rate-lens">GitHub</a> ·{" "}
+          <a href="https://www.linkedin.com/in/haydar-rizaldy/">LinkedIn</a>
+        </p>
       </footer>
     </main>
   );

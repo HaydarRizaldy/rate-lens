@@ -1633,6 +1633,10 @@ td small {
   color: var(--muted);
 }
 
+.made-by {
+  margin: 8px 0 0;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
