@@ -1,8 +1,7 @@
 # Deploying RateLens
 
 RateLens is a static site (`output: "export"`): `npm run build` writes plain files to `out/`, with no server or
-database at request time. It is hosted on Vercel Hobby under the owner's **personal** account (team `hy-zer`), never a
-work account.
+database at request time. It is hosted on Vercel Hobby.
 
 ## What is already in the repo
 
@@ -19,49 +18,18 @@ origin. This is what backs the "nothing is uploaded" promise, as a browser-enfor
 convention. `script-src` and `style-src` allow `'unsafe-inline'`, because the Next.js static export inlines its bootstrap
 scripts (their hashes change on every build) and the theme script must run before first paint.
 
-## First deployment (Git-connected; recommended)
+## Deploying
 
-Same setup as the portfolio site: Vercel builds every push, with no tokens or CLI.
+The Vercel project is connected to this GitHub repo. Every push to `main` deploys to
+https://ratelens-kol.vercel.app, and every other branch gets a preview URL. No build settings or environment variables
+are needed: Vercel detects Next.js and the static export on its own.
 
-1. **Merge to `main` first.** Vercel makes a project's first deployment of the production branch live, and production
-   follows `main`. Until PR #2 is merged, `main` has only the Phase 1 placeholder page.
-2. Vercel dashboard → personal account (`hy-zer`) → **Add New → Project** → import `HaydarRizaldy/rate-lens`.
-   The repo is private, so the Vercel GitHub app needs access to it (GitHub → Settings → Applications → Vercel →
-   Repository access).
-3. Settings: project name **`ratelens-kol`** (the site is then `https://ratelens-kol.vercel.app`), framework **Next.js** (auto-detected), and leave the build command, output directory and environment
-   variables empty. Deploy.
-4. In **Settings → Domains**, check that `ratelens-kol.vercel.app` is listed; add it if Vercel picked another name.
-5. Check the live site:
-   - `curl -sI https://ratelens-kol.vercel.app | grep -i content-security-policy` shows the policy;
-   - load a demo creator and switch the language and theme;
-   - `/anything` returns the 404 page.
+To host your own copy, import the repo in Vercel (**Add New → Project**) and keep the defaults, or serve `out/` from any
+static host that can send the headers in `vercel.json`.
 
-After that, every push to `main` deploys to production, and every other branch gets a preview URL. On Hobby, previews
-are behind Vercel login by default.
+## Checking a deployment
 
-## Alternative: CLI from this machine
-
-Plain `vercel` here is logged into the **work** account; use the personal wrapper `vercel-hr` (a zsh function that
-passes `--global-config ~/.vercel-haydarrizaldy`).
-
-```sh
-vercel-hr whoami            # must print: haydarrizaldy
-vercel-hr link --yes --scope hy-zer --project ratelens-kol   # creates .vercel/ (gitignored)
-vercel-hr deploy            # preview
-vercel-hr deploy --prod     # production
-```
-
-## Domain name
-
-**`ratelens-kol.vercel.app`** (chosen 2026-12-21). `rate-lens.vercel.app` and `ratelens.vercel.app` already belong to
-other sites.
-
-## Before making the repo public (PRD §11, Phase 5/7)
-
-- [x] Lens 2 (past deals), shortlist, calibration check and methodology page.
-- [x] LICENSE (MIT), README screenshots.
-- [x] Lighthouse ≥ 90 (2026-12-23, local build, median of repeated runs): performance 91 to 100, accessibility 100. Run it on
-      an idle machine: background load lowers the performance score.
-- [x] 5,000-row posts file (250 creators) ranks in under a second; kept as an e2e test.
-- [ ] Make the GitHub repo public.
-- [ ] Portfolio case study entry.
+- `curl -sI https://ratelens-kol.vercel.app | grep -i content-security-policy` shows the policy.
+- Load a demo creator, then switch the language and theme.
+- `/anything` returns the 404 page.
+- Lighthouse on the live site (mobile, 2026-12-23): performance 100, accessibility 100.
