@@ -250,3 +250,20 @@ test("the methodology page follows the Indonesian interface and has the same sec
   await page.getByRole("link", { name: "7. Cek kalibrasi" }).click();
   await expect(page).toHaveURL(/#calibration$/);
 });
+
+test("methodology sections scroll smoothly, and the To top button appears after scrolling", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/methodology");
+  const top = page.getByRole("link", { name: "To top" });
+  await expect(top).not.toBeInViewport();
+  await page.getByRole("link", { name: "7. Calibration check" }).click();
+  const early = await page.evaluate(() => scrollY);
+  await expect(page.locator("#calibration")).toBeInViewport();
+  await expect(top).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(early); // still moving after the click, so not a jump
+  await expect.poll(() => page.locator("#calibration").evaluate((e) => Math.round(e.getBoundingClientRect().top))).toBe(16);
+  await top.click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
+});

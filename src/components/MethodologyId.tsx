@@ -220,6 +220,12 @@ export function MethodologyId() {
           <li>Hasilnya berupa perkiraan dalam rentang, bukan jaminan. Semua data demo adalah data sintetis.</li>
         </ul>
       </section>
+
+      <div className="to-top">
+        <a className="btn primary" href="#top">
+          ↑ Ke atas
+        </a>
+      </div>
     </main>
   );
 }
