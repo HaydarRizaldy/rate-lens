@@ -612,6 +612,10 @@ input[type="radio"] {
   outline-offset: 2px;
 }
 
+a.btn {
+  text-decoration: none;
+}
+
 .btn.primary {
   background: var(--yellow);
   color: var(--on-color);
@@ -1368,9 +1372,8 @@ legend .sum-note {
 .method .toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: 10px;
   margin-bottom: 16px;
-  font-size: 14px;
 }
 
 .method th[scope="row"] {

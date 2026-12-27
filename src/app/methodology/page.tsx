@@ -13,7 +13,9 @@ export default function Methodology() {
   return (
     <main className="page method">
       <p>
-        <Link href="/">← Back to RateLens</Link>
+        <Link className="btn primary" href="/">
+          ← Back to RateLens
+        </Link>
       </p>
       <h1>How RateLens works</h1>
       <p className="lead">
@@ -23,15 +25,15 @@ export default function Methodology() {
       </p>
 
       <nav className="card toc" aria-label="On this page">
-        <a href="#reach">1. Expected views</a>
-        <a href="#prices">2. Price per view</a>
-        <a href="#lenses">3. The three lenses</a>
-        <a href="#quality">4. Data quality</a>
-        <a href="#fair">5. Suggested rate and counteroffer</a>
-        <a href="#shortlist">6. Shortlist</a>
-        <a href="#calibration">7. Calibration check</a>
-        <a href="#defaults">8. Defaults</a>
-        <a href="#limits">9. Limitations</a>
+        <a className="btn sm" href="#reach">1. Expected views</a>
+        <a className="btn sm" href="#prices">2. Price per view</a>
+        <a className="btn sm" href="#lenses">3. The three lenses</a>
+        <a className="btn sm" href="#quality">4. Data quality</a>
+        <a className="btn sm" href="#fair">5. Suggested rate and counteroffer</a>
+        <a className="btn sm" href="#shortlist">6. Shortlist</a>
+        <a className="btn sm" href="#calibration">7. Calibration check</a>
+        <a className="btn sm" href="#defaults">8. Defaults</a>
+        <a className="btn sm" href="#limits">9. Limitations</a>
       </nav>
 
       <section className="card" id="reach">
