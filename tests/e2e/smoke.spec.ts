@@ -194,7 +194,7 @@ test("the methodology page loads from the footer link", async ({ page }) => {
   const problems: string[] = [];
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   await open(page);
-  await page.getByRole("link", { name: "How it works (English)" }).click();
+  await page.getByRole("link", { name: "How it works" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "How RateLens works" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "7. Calibration check" })).toBeVisible();
   expect(problems).toEqual([]);
@@ -236,4 +236,17 @@ test("a 5,000-row posts file ranks 250 creators quickly", async ({ page }) => {
   const ms = Date.now() - start;
   console.log(`5,000 rows: ${ms} ms`);
   expect(ms).toBeLessThan(5000); // generous: CI machines are slow
+});
+
+test("the methodology page follows the Indonesian interface and has the same sections", async ({ page }) => {
+  await page.goto("/methodology");
+  const ids = () => page.locator("main section").evaluateAll((els) => els.map((e) => `${e.id}:${e.querySelectorAll("li, tr").length}`));
+  const english = await ids();
+  await open(page);
+  await page.getByRole("button", { name: "Bahasa Indonesia" }).click();
+  await page.getByRole("link", { name: "Cara kerjanya" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Cara kerja RateLens" })).toBeVisible();
+  expect(await ids()).toEqual(english);
+  await page.getByRole("link", { name: "7. Cek kalibrasi" }).click();
+  await expect(page).toHaveURL(/#calibration$/);
 });

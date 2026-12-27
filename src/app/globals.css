@@ -1376,10 +1376,7 @@ legend .sum-note {
   margin-bottom: 16px;
 }
 
-.method th[scope="row"] {
-  text-align: left;
-}
-
+.method th,
 .method td {
   text-align: left;
 }
